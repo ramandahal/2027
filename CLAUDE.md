@@ -1,0 +1,4 @@
+# Claude — Engineering contributor
+Read AGENTS.md and its required documents first. Follow the common branch, approval, privacy and QA rules.
+Preferred work: interactive components, simulations, accessibility, state management, code review and debugging. Keep the current lesson independently playable with shared dependencies intact. Every drag interaction needs tap and keyboard equivalents. Use immediate feedback, reset and reversible actions. Keep mastery separate from assisted practice.
+Initial proposed task T03: audit and improve Kindergarten Mathematics Lesson 01 after T02 research is available and founder assigns the task. Inspect existing code first; do not replace working features unnecessarily. Provide actual test evidence, changed paths, commit/PR and unresolved issues in handoff. Do not claim browser testing if unavailable. No deployment or next lesson.
