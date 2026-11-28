@@ -69,7 +69,7 @@
       "grade": 1,
       "subject": "Mathematics",
       "cycle": 1,
-      "status": "planned",
+      "status": "coded",
       "approval": "pending",
       "release": "unpublished",
       "title": "The Magic of Making Ten",
@@ -81,9 +81,24 @@
         "1.OA.C.6",
         "1.OA.A.1"
       ],
-      "standardsVerification": "pending authoritative review; addition subset",
-      "implementationStatus": "not-implemented",
-      "testing": "not-tested"
+      "standardsVerification": "1.OA.C.6 addition/make-ten subset; 1.OA.A.1 partial (add-to and put-together, result unknown). K.OA.A.4 is prerequisite/review, not a Grade 1 target. Independent standards review pending.",
+      "implementationStatus": "coded prototype; shared Learning Passport integration pending",
+      "testing": "Claude-reported tests passed; independent verification, screen-reader audit, and real-device testing pending",
+      "file": "site/my-teacher/lessons/MT-1-MATH-001.html",
+      "version": "0.1.0",
+      "interactiveActivities": [
+        "Ten-frame treasure prediction",
+        "Discover all 11 ordered pairs that make ten",
+        "Bridge to twenty with conserved counters",
+        "Compare board and reflection choices",
+        "Four independent mastery competencies"
+      ],
+      "implementedFeatures": [
+        "Lesson-local anonymous passport",
+        "Passport import/export/reset",
+        "Anonymous mastery certificate",
+        "SVG museum gallery"
+      ]
     },
     {
       "id": "MT-1-SCI-001",
