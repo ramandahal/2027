@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>My Teacher | The Magic of Making Ten</title>
+<link rel="stylesheet" href="MT-1-MATH-001/lesson.css">
+</head>
+<body>
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="mt-teal" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c9f7f1"/><stop offset=".45" stop-color="#1f9e94"/><stop offset="1" stop-color="#0a4744"/></radialGradient>
+    <linearGradient id="mt-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset=".5" stop-color="#e0a21b"/><stop offset="1" stop-color="#7f5205"/></linearGradient>
+    <pattern id="mt-stripes" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.2" height="6" fill="#fff" fill-opacity=".38"/></pattern>
+    <symbol id="gem-teal" viewBox="0 0 60 60">
+      <circle cx="30" cy="30" r="25" fill="url(#mt-teal)" stroke="#063b38" stroke-width="2"/>
+      <polygon points="30,14 41,19 46,30 41,41 30,46 19,41 14,30 19,19" fill="none" stroke="#e6fffb" stroke-opacity=".75" stroke-width="1.6"/>
+      <path d="M30 5V14M30 46V55M5 30H14M46 30H55M12 12L19 19M48 12L41 19M12 48L19 41M48 48L41 41" stroke="#e6fffb" stroke-opacity=".5" stroke-width="1.2"/>
+      <ellipse cx="22" cy="19" rx="6" ry="3.5" fill="#fff" fill-opacity=".65" transform="rotate(-30 22 19)"/>
+    </symbol>
+    <symbol id="gem-gold" viewBox="0 0 60 60">
+      <polygon points="30,4 56,30 30,56 4,30" fill="url(#mt-gold)" stroke="#5c3b02" stroke-width="2"/>
+      <polygon points="30,4 56,30 30,56 4,30" fill="url(#mt-stripes)"/>
+      <polygon points="30,16 44,30 30,44 16,30" fill="none" stroke="#fff6d6" stroke-opacity=".8" stroke-width="1.6"/>
+      <path d="M30 4V16M56 30H44M30 56V44M4 30H16" stroke="#fff6d6" stroke-opacity=".55" stroke-width="1.2"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to the lesson</a>
+<main id="main">
+  <header class="masthead">
+    <p class="brand">BILLIONPROMPTS.AI · MY TEACHER · GRADE 1 · MATHEMATICS</p>
+    <h1>The Magic of Making Ten</h1>
+    <p class="tagline">Learn · Build · Discover · Enjoy · Master</p>
+    <nav aria-label="Lesson parts">
+      <ol class="steps">
+        <li><a href="#treasure">1 · Treasure box</a></li>
+        <li><a href="#discover">2 · Discover ten</a></li>
+        <li><a href="#bridge">3 · Bridge to twenty</a></li>
+        <li><a href="#compare">4 · Compare ideas</a></li>
+        <li><a href="#mastery">5 · Show what you know</a></li>
+        <li><a href="#museum">6 · My museum</a></li>
+      </ol>
+    </nav>
+    <div class="tools">
+      <button type="button" id="calm" aria-pressed="false">Calm motion: off</button>
+      <button type="button" id="stop-voice" hidden>Stop reading</button>
+    </div>
+    <p class="legend"><span class="key"><svg aria-hidden="true"><use href="#gem-teal"/></svg> teal round gem</span> <span class="key"><svg aria-hidden="true"><use href="#gem-gold"/></svg> gold diamond gem</span> Both kinds count the same: one gem is one.</p>
+  </header>
+
+  <!-- 1 · Learn / Observe -->
+  <section id="treasure" aria-labelledby="treasure-title">
+    <h2 id="treasure-title">1 · The treasure box</h2>
+    <p class="say" id="treasure-say">Our treasure box has ten spaces. Seven gems are inside. How many more gems will fill it? Make a guess first.</p>
+    <button type="button" class="listen" data-read="treasure-say">Listen</button>
+    <div id="treasure-frame" class="frame-wrap"></div>
+    <fieldset class="choices" id="treasure-guess">
+      <legend>My guess</legend>
+    </fieldset>
+    <div class="tools">
+      <button type="button" id="treasure-fill" class="primary" disabled>Add one gold gem</button>
+      <button type="button" id="treasure-reset">Start again</button>
+    </div>
+    <p id="treasure-feedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 2 · Explore / Practice -->
+  <section id="discover" aria-labelledby="discover-title">
+    <h2 id="discover-title">2 · Discover ten</h2>
+    <p class="say" id="discover-say">Choose how many teal gems to start with. Then add gold gems until the ten-frame is full. Drag a gold gem, tap an empty space, or press Add.</p>
+    <button type="button" class="listen" data-read="discover-say">Listen</button>
+    <div class="stepper" role="group" aria-labelledby="discover-teal-label">
+      <span id="discover-teal-label">Teal gems</span>
+      <button type="button" id="teal-less" aria-label="One fewer teal gem">−</button>
+      <output id="teal-count" aria-live="polite">7</output>
+      <button type="button" id="teal-more" aria-label="One more teal gem">+</button>
+    </div>
+    <div id="discover-predict" class="predict">
+      <fieldset class="choices compact" id="discover-guess"><legend>Guess first: how many gold gems will fill the frame?</legend></fieldset>
+    </div>
+    <div class="board">
+      <div id="discover-frame" class="frame-wrap"></div>
+      <div class="tray" data-drop="tray">
+        <p class="tray-label">Gold gem tray</p>
+        <button type="button" id="gold-source" class="gem-source" aria-label="Add a gold gem to the ten-frame"><svg aria-hidden="true"><use href="#gem-gold"/></svg></button>
+      </div>
+    </div>
+    <p class="equation" id="discover-equation" aria-live="polite"></p>
+    <div class="tools">
+      <button type="button" id="gold-add" class="primary">Add a gold gem</button>
+      <button type="button" id="gold-remove">Take away a gold gem</button>
+      <button type="button" id="discover-undo">Undo</button>
+      <button type="button" id="discover-reset">Start again</button>
+    </div>
+    <p id="discover-feedback" class="feedback" role="status" aria-live="polite"></p>
+    <h3>Ways to make ten I found</h3>
+    <ul id="pair-collection" class="collection"></ul>
+    <p id="pair-summary" class="note"></p>
+  </section>
+
+  <!-- 3 · Bridge to twenty -->
+  <section id="bridge" aria-labelledby="bridge-title">
+    <h2 id="bridge-title">3 · Bridge to twenty</h2>
+    <p class="say" id="bridge-say">Two ten-frames. Move gold gems from the second frame into the first frame, one at a time, until the first frame is full. Then count what is left over.</p>
+    <button type="button" class="listen" data-read="bridge-say">Listen</button>
+    <div class="tools" role="group" aria-label="Choose a problem">
+      <button type="button" class="preset" data-a="7" data-b="5">7 + 5</button>
+      <button type="button" class="preset" data-a="8" data-b="6">8 + 6</button>
+      <button type="button" class="preset" data-a="9" data-b="7">9 + 7</button>
+      <button type="button" class="preset" data-a="7" data-b="9">7 + 9</button>
+    </div>
+    <div class="stepper-row">
+      <div class="stepper" role="group" aria-labelledby="bridge-a-label">
+        <span id="bridge-a-label">First frame</span>
+        <button type="button" id="bridge-a-less" aria-label="One fewer gem in the first frame">−</button>
+        <output id="bridge-a-out">8</output>
+        <button type="button" id="bridge-a-more" aria-label="One more gem in the first frame">+</button>
+      </div>
+      <div class="stepper" role="group" aria-labelledby="bridge-b-label">
+        <span id="bridge-b-label">Second frame</span>
+        <button type="button" id="bridge-b-less" aria-label="One fewer gem in the second frame">−</button>
+        <output id="bridge-b-out">6</output>
+        <button type="button" id="bridge-b-more" aria-label="One more gem in the second frame">+</button>
+      </div>
+    </div>
+    <p id="bridge-story" class="story"></p>
+    <div class="board two">
+      <div><p class="frame-title">First ten-frame</p><div id="bridge-frame-1" class="frame-wrap"></div></div>
+      <div><p class="frame-title">Second ten-frame</p><div id="bridge-frame-2" class="frame-wrap"></div></div>
+    </div>
+    <p class="equation" id="bridge-status" aria-live="polite"></p>
+    <p class="equation big" id="bridge-equation" aria-live="polite"></p>
+    <div class="tools">
+      <button type="button" id="bridge-move" class="primary">Move one gem</button>
+      <button type="button" id="bridge-back">Move one back</button>
+      <button type="button" id="bridge-undo">Undo</button>
+      <button type="button" id="bridge-reset">Start again</button>
+      <button type="button" id="bridge-swap">Swap the order</button>
+      <button type="button" id="bridge-counton">Count on instead</button>
+    </div>
+    <p id="bridge-feedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 4 · Neriage / Bansho -->
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">4 · Compare ideas</h2>
+    <p class="say" id="compare-say">Here is our class board. Look at the ways to make ten, and the bridges we built. Different ways can find the same answer.</p>
+    <button type="button" class="listen" data-read="compare-say">Listen</button>
+    <div class="bansho">
+      <div class="bansho-col">
+        <h3>Partners of ten</h3>
+        <ul id="bansho-pairs" class="mini-list"></ul>
+      </div>
+      <div class="bansho-col">
+        <h3>Bridges to twenty</h3>
+        <ul id="bansho-bridges" class="mini-list"></ul>
+        <p class="note">Making ten: 8 + 6 = 8 + 2 + 4 = 10 + 4 = 14.<br>Counting on: start at 8, then say 9, 10, 11, 12, 13, 14.<br>Both ways are good thinking.</p>
+      </div>
+    </div>
+    <fieldset class="choices" id="reflect-practice">
+      <legend>How did you solve 8 + 6? (Just for you. Nothing is saved.)</legend>
+    </fieldset>
+    <p id="reflect-feedback" class="feedback" role="status" aria-live="polite"></p>
+    <p class="note">Grown-ups: paper ten-frames and large counters work too. Please avoid small objects that could be a choking hazard.</p>
+  </section>
+
+  <!-- 5 · Mastery -->
+  <section id="mastery" aria-labelledby="mastery-title">
+    <h2 id="mastery-title">5 · Show what you know</h2>
+    <p class="say" id="mastery-say">Four challenges. There are no hints here, and no clock. Take your time. You will see how you did after you finish each challenge, and you can always try again with new questions.</p>
+    <button type="button" class="listen" data-read="mastery-say">Listen</button>
+    <ul id="competency-list" class="competencies"></ul>
+    <div id="form-area" class="form-area" hidden></div>
+    <p id="mastery-feedback" class="feedback" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 6 · Museum and passport -->
+  <section id="museum" aria-labelledby="museum-title">
+    <h2 id="museum-title">6 · My museum: the Ten-Frame Treasure Gallery</h2>
+    <p class="note">Your gallery and passport stay on this device. No account, no name.</p>
+    <div id="gallery" class="gallery" aria-live="polite"></div>
+    <div class="tools">
+      <button type="button" id="gallery-download">Save gallery picture</button>
+      <button type="button" id="certificate" disabled>Save my certificate</button>
+    </div>
+    <h3>Learning Passport</h3>
+    <p id="passport-status" role="status" aria-live="polite"></p>
+    <div class="tools">
+      <button type="button" id="passport-export">Export passport</button>
+      <label class="file-button">Import passport <input id="passport-import" type="file" accept=".json,application/json"></label>
+      <button type="button" id="passport-reset">Reset this lesson</button>
+      <span id="reset-confirm" hidden>
+        <button type="button" id="reset-yes">Yes, erase this lesson's record</button>
+        <button type="button" id="reset-no" class="primary">Keep it</button>
+      </span>
+    </div>
+  </section>
+  <p class="footer"><small>Learn at your own pace. No account needed. Works without the internet once loaded.</small></p>
+</main>
+<div id="caption" class="caption" aria-hidden="true" hidden></div>
+<div id="drag-ghost" class="drag-ghost" aria-hidden="true" hidden><svg><use href="#gem-gold"/></svg></div>
+<script src="MT-1-MATH-001/making-ten-core.js"></script>
+<script src="MT-1-MATH-001/lesson.js"></script>
+</body>
+</html>
