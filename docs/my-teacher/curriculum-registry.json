@@ -166,7 +166,7 @@
         "3.OA.B.5",
         "3.OA.C.7"
       ],
-      "standardsVerification": "official CCSS 3.OA wording and targeted subset checked; 3.OA.C.7 is partial strategy practice, not fluency evidence",
+      "standardsVerification": "official CCSS wording checked; 3.OA.A.3 multiplication word-problem subset only (division not assessed); 3.OA.C.7 partial strategy practice only (not fluency evidence)",
       "implementationStatus": "coded",
       "testing": "not-tested",
       "implementationFile": "site/my-teacher/lessons/MT-3-MATH-001.html",
