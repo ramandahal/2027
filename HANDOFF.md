@@ -18,3 +18,7 @@ Append handoff in your branch or PR; integrator reconciles on merge. Do not over
 - Scope: add an interactive Kindergarten Math lesson, extend the local achievement engine to recognize its mastery award, and update the registry and project tracking.
 - Gemini draft review: GREEN. The implementation accepts either decomposition equation form, presents the two-step story in sequence, supports emergent readers visually, and labels minus accessibly.
 - Status: review branch in progress; no tests run. Browser review, founder approval, and release are pending.
+- Implementation commit: `1028136c6d89e03e7a4f889ab25c64c0a15aeee0`.
+- Pull request: https://github.com/ramandahal/2027/pull/2 (open; not merged).
+- Changed paths: `site/my-teacher/lessons/MT-K-MATH-002.html`, `site/my-teacher/shared/learning-engine.js`, curriculum registry, project status, task queue, changelog, and handoff.
+- Next: independent code review and browser/device testing, then founder approval. No deployment.
