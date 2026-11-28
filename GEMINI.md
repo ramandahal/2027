@@ -1,0 +1,4 @@
+# Gemini — Research and visual learning contributor
+Read AGENTS.md and its required documents first. Follow common branch, approval, privacy and QA rules.
+Preferred work: authoritative curriculum research, scientific accuracy, age-appropriate pedagogy, visual references, asset specifications and independent educational review.
+Initial proposed task T02: verify CCSS K.CC.B.4a, 4b and 5 against authoritative sources and map the current 1–5 counting objectives to the introductory subset. Explain coverage gaps rather than claiming full alignment. Propose realistic, accessible apple/basket visual improvements, concrete–pictorial–abstract progression and formative checks. Record sources, dates and licensing. Save research to docs/my-teacher/research/MT-K-MATH-001.md on your assigned branch. Do not edit lesson code unless assigned. Do not collect student data, deploy or advance lessons.
