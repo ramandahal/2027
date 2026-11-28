@@ -12,3 +12,9 @@ Next recommended assignment: Gemini T02 standards and visual pedagogy research; 
 - Untested items, defects, blockers, dependencies
 - Next recommended action and approval needed
 Append handoff in your branch or PR; integrator reconciles on merge. Do not overwrite another contributor's record. Never include credentials or learner information.
+
+## 2026-11-28 — ChatGPT — MT-K-MATH-002
+- Branch: `ai/chatgpt/mt-k-math-002`; base SHA: `f29d4816c4ce428c68bf5b863e718aaea37180a4`.
+- Scope: add an interactive Kindergarten Math lesson, extend the local achievement engine to recognize its mastery award, and update the registry and project tracking.
+- Gemini draft review: GREEN. The implementation accepts either decomposition equation form, presents the two-step story in sequence, supports emergent readers visually, and labels minus accessibly.
+- Status: review branch in progress; no tests run. Browser review, founder approval, and release are pending.

@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "skillVersion": "1.0",
   "cycle": 1,
-  "nextLesson": "MT-K-MATH-001",
+  "nextLesson": "MT-K-MATH-002",
   "lessons": [
     {
       "id": "MT-K-MATH-001",
@@ -590,11 +590,11 @@
       "grade": "K",
       "subject": "Mathematics",
       "cycle": 2,
-      "status": "drafted",
+      "status": "in-development",
       "approval": "pending",
       "release": "unpublished",
       "title": "The Little Story Makers: Joining and Separating Groups",
-      "designStatus": "draft-saved; Cycle 002 Lesson 027",
+      "designStatus": "Gemini review GREEN; four implementation polish recommendations incorporated",
       "draftFile": "docs/my-teacher/drafts/MT-K-MATH-002.md",
       "draftVersion": "0.1.0",
       "draftCommit": "144b1552e47733ec64d39786a3b39456cb91b21e",
@@ -602,9 +602,31 @@
         "K.OA.A.1",
         "K.OA.A.2"
       ],
-      "standardsVerification": "checked against official Common Core source; final review pending",
-      "implementationStatus": "not-implemented",
-      "testing": "not-tested"
+      "standardsVerification": "verified against the official Common Core reference; independent code review pending",
+      "implementationStatus": "HTML coded on review branch; browser review pending",
+      "testing": "not-tested",
+      "extensionStandards": [
+        "K.OA.A.3"
+      ],
+      "standardsEvidenceUrl": "https://www.thecorestandards.org/Math/Content/K/OA/",
+      "standardsSubset": "Arithmetic is limited to 0–5 as a scoped subset of the within-10 expectation in K.OA.A.2.",
+      "file": "site/my-teacher/lessons/MT-K-MATH-002.html",
+      "version": "0.1.0",
+      "interactiveActivities": [
+        "Joining and take-away Story Meadow",
+        "Prediction before counter movement",
+        "Tap, keyboard, and optional drag counter movement",
+        "Guided story practice",
+        "Four-competency mastery check",
+        "Printable practice page"
+      ],
+      "objectives": [
+        "Model a joining story with groups and a matching number sentence",
+        "Model a take-away story and explain what remains",
+        "Solve a two-step story one step at a time",
+        "Show five in two different decompositions",
+        "Explain a strategy using a model or drawing"
+      ]
     },
     {
       "id": "MT-K-SCI-002",
