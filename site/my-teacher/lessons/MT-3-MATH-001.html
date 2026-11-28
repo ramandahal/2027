@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Power of Multiplication | My Teacher</title>
+<style>
+:root{--ink:#15394e;--teal:#176b70;--cream:#fffdf6;--line:#cfdee1;--gold:#e3a62f;--mint:#dff1e9;--rose:#f8e5da}
+*{box-sizing:border-box}body{margin:0;background:#edf5f6;color:var(--ink);font:18px/1.55 system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(18px,4vw,48px)}header{font-size:.75rem;font-weight:800;letter-spacing:.13em}.eyebrow{color:var(--teal);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}h1{font-size:clamp(2.4rem,7vw,4.8rem);line-height:1.05;margin:.3em 0}h2{line-height:1.2}section,.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,30px);margin:20px 0;box-shadow:0 10px 32px #15394e0d}.intro{background:linear-gradient(135deg,#fffdf6,#e4f3ef)}button,select,input{font:inherit}button{min-height:48px;padding:9px 16px;border:2px solid var(--teal);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}button:hover{background:#e9f5f2}button:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--gold);outline-offset:3px}.primary{background:var(--teal);color:#fff}.button-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}.count-control{display:inline-flex;align-items:center;gap:12px;margin:8px 14px 8px 0}.count-control output{min-width:2ch;text-align:center;font-weight:800;font-size:1.3em}.array-wrap{overflow-x:auto;padding:12px 2px}.array{display:grid;gap:7px;width:max-content;max-width:100%;margin:10px auto}.tile{width:clamp(30px,6vw,46px);height:clamp(30px,6vw,46px);display:grid;place-items:center;border-radius:50%;background:var(--mint);border:2px solid #287863;color:#174d43;font-size:.8rem;font-weight:800}.tile.alt{background:#f9e8be;border-color:#996318}.tile span{position:absolute}.equation{font-size:clamp(1.3rem,3vw,2rem);font-weight:800;text-align:center;margin:12px}.split-visual{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.mini-array{border:2px solid var(--line);border-radius:12px;padding:8px;background:#fbfcfa}.challenge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.challenge{background:#fffdf6;border:1px solid var(--line);border-radius:14px;padding:15px}.challenge p{margin:.3em 0}.status{min-height:2em;padding:8px 0;font-weight:650}fieldset{border:1px solid var(--line);border-radius:14px;margin:14px 0;padding:15px}legend{font-weight:750;padding:0 6px}.choice{display:block;margin:10px 0}.choice input{width:1.15em;height:1.15em;vertical-align:middle;margin-right:8px}.small{font-size:.86rem;color:#425d68}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.notice{border-left:5px solid var(--gold);padding:10px 14px;background:#fff8e8}.toolbar{display:flex;gap:10px;flex-wrap:wrap}.split-label{font-weight:700}.mastery-list li{margin:.35em 0}.back{color:var(--teal)}
+@media(max-width:580px){body{font-size:17px}.tile{width:30px;height:30px}.array{gap:4px}.count-control{margin-right:8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{body{background:#fff}button,.toolbar{display:none!important}section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>BILLIONPROMPTS.AI · MY TEACHER</header>
+<p class="eyebrow">Grade 3 mathematics · Lesson 007 · Cycle 001</p>
+<h1>The Power of Multiplication</h1>
+<p class="small">Learn · Build · Discover · Enjoy · Master</p>
+<section class="intro">
+<h2>A greenhouse puzzle</h2>
+<p>A gardener has 24 flowers. How could the gardener arrange them into equal rows, with none left over?</p>
+<p>Explore an array, compare ways to see the same total, then show what you know. Take your time.</p>
+</section>
+
+<section aria-labelledby="buildTitle">
+<p class="eyebrow">Learn · Build · Discover</p>
+<h2 id="buildTitle">Build an array</h2>
+<p>Choose how many <strong>rows</strong> and how many <strong>flowers in each row</strong>. An array has the same number in every row.</p>
+<div class="toolbar">
+<div class="count-control"><span>Rows</span><button id="rowMinus" aria-label="One fewer row">−</button><output id="rowsOut" aria-live="polite">3</output><button id="rowPlus" aria-label="One more row">+</button></div>
+<div class="count-control"><span>Flowers in each row</span><button id="colMinus" aria-label="One fewer flower in each row">−</button><output id="colsOut" aria-live="polite">8</output><button id="colPlus" aria-label="One more flower in each row">+</button></div>
+</div>
+<div class="button-row"><button id="rotate">Turn the array</button><button id="splitToggle">Explore a row split</button><button id="arrayReset">Reset array</button></div>
+<div id="arrayArea" class="array-wrap" aria-label="Flower array"></div>
+<p id="equation" class="equation"></p>
+<p id="arrayWords" class="small" aria-live="polite"></p>
+<div id="splitArea" hidden>
+<label class="split-label" for="splitRows">Split after this many rows:</label>
+<select id="splitRows" aria-label="Number of rows in first part"></select>
+<div id="splitVisual" class="split-visual"></div>
+<p id="splitEquation" class="equation"></p>
+<p class="small">Both parts together contain every flower in the original array exactly once.</p>
+</div>
+<p id="arrayStatus" class="status" role="status" aria-live="polite"></p>
+</section>
+
+<section aria-labelledby="tryTitle">
+<p class="eyebrow">Enjoy · Practice</p>
+<h2 id="tryTitle">Multiplication in a story</h2>
+<p>For each scene, choose the number of rows and flowers in each row. Then check the total.</p>
+<div class="challenge-grid" id="challenges"></div>
+</section>
+
+<section aria-labelledby="masterTitle">
+<p class="eyebrow">Master · Your turn</p>
+<h2 id="masterTitle">Show what you know</h2>
+<p>These are independent challenges. Choose an answer for each question, then check your work. If you retry, you’ll get a different form.</p>
+<div id="assessment"></div>
+<button id="submitMaster" class="primary">Check my answers</button>
+<p id="masterStatus" class="status" role="status" aria-live="polite"></p>
+<ul id="masteryList" class="mastery-list"></ul>
+<div id="awardArea" hidden>
+<h3>Array Garden Architect</h3>
+<p>You showed your multiplication thinking in knowledge, building, problem solving, and reflection.</p>
+<div class="button-row"><button id="certificate">Download certificate</button><button id="removeAward">Remove this lesson’s award from this device</button></div>
+</div>
+</section>
+<p class="small notice">This lesson practices multiplication strategies. Its activities do not claim mastery of the full Grade 3 multiplication fluency standard. Your anonymous Learning Passport stays on this device.</p>
+<p><a class="back" href="../index.html">Back to My Teacher</a></p>
+</main>
+<script src="../shared/learning-engine.js"></script>
+<script>
+"use strict";
+const byId=id=>document.getElementById(id);
+let rows=3,cols=8,splitOpen=false,formIndex=0,mastered=false;
+function makeTile(index,alt){const d=document.createElement("div");d.className="tile"+(alt?" alt":"");d.setAttribute("aria-hidden","true");d.textContent=String(index);return d}
+function makeArray(r,c,host,offset){const grid=document.createElement("div");grid.className="array";grid.style.gridTemplateColumns="repeat("+c+",minmax(0,1fr))";grid.setAttribute("role","img");grid.setAttribute("aria-label",r+" rows with "+c+" flowers in each row");for(let i=0;i<r*c;i++)grid.append(makeTile(offset+i+1,false));host.append(grid)}
+function refreshSplitOptions(){const select=byId("splitRows");const old=Number(select.value)||1;select.replaceChildren();for(let n=1;n<rows;n++){const o=document.createElement("option");o.value=String(n);o.textContent=String(n)+" row"+(n===1?"":"s")+" in first part";select.append(o)}select.value=String(Math.min(old,rows-1))}
+function draw(){byId("rowsOut").textContent=String(rows);byId("colsOut").textContent=String(cols);byId("arrayArea").replaceChildren();makeArray(rows,cols,byId("arrayArea"),0);byId("equation").textContent=rows+" × "+cols+" = "+(rows*cols);byId("arrayWords").textContent=rows+" equal groups of "+cols+" make "+(rows*cols)+". Repeated addition: "+Array(rows).fill(cols).join(" + ")+" = "+(rows*cols)+".";byId("splitToggle").disabled=rows<2;if(rows<2){splitOpen=false;byId("splitArea").hidden=true}if(splitOpen){byId("splitArea").hidden=false;refreshSplitOptions();drawSplit()}byId("arrayStatus").textContent="The array shows "+(rows*cols)+" flowers in "+rows+" equal rows."}
+function drawSplit(){if(rows<2)return;const s=Number(byId("splitRows").value)||1;const rest=rows-s;const host=byId("splitVisual");host.replaceChildren();const left=document.createElement("div");left.className="mini-array";makeArray(s,cols,left,0);left.setAttribute("aria-label","First part: "+s+" rows of "+cols);const right=document.createElement("div");right.className="mini-array";makeArray(rest,cols,right,s*cols);right.setAttribute("aria-label","Second part: "+rest+" rows of "+cols);host.append(left,right);byId("splitEquation").textContent=s+" × "+cols+" + "+rest+" × "+cols+" = "+(s*cols)+" + "+(rest*cols)+" = "+(rows*cols)}
+function step(key,delta){if(key==="rows")rows=Math.max(1,Math.min(10,rows+delta));else cols=Math.max(1,Math.min(10,cols+delta));draw()}
+byId("rowMinus").onclick=()=>step("rows",-1);byId("rowPlus").onclick=()=>step("rows",1);byId("colMinus").onclick=()=>step("cols",-1);byId("colPlus").onclick=()=>step("cols",1);
+byId("rotate").onclick=()=>{const old=rows;rows=cols;cols=old;draw();byId("arrayStatus").textContent="Turned the array: "+rows+" rows of "+cols+". The product is still "+(rows*cols)+"."};
+byId("splitToggle").onclick=()=>{splitOpen=!splitOpen;byId("splitArea").hidden=!splitOpen;if(splitOpen){refreshSplitOptions();drawSplit()}};
+byId("splitRows").onchange=drawSplit;
+byId("arrayReset").onclick=()=>{rows=3;cols=8;splitOpen=false;byId("splitArea").hidden=true;draw()};
+const stories=[{name:"Bakery trays",story:"4 trays hold 6 buns each.",r:4,c:6},{name:"Greenhouse rows",story:"3 equal rows hold 8 flowers each.",r:3,c:8},{name:"Drone staging pads",story:"5 rows hold 7 model drones each.",r:5,c:7}];
+stories.forEach((item,index)=>{const card=document.createElement("article");card.className="challenge";const h=document.createElement("h3");h.textContent=item.name;const p=document.createElement("p");p.textContent=item.story;const label=document.createElement("label");label.textContent="Rows ";const r=document.createElement("select");r.setAttribute("aria-label",item.name+" number of rows");for(let n=1;n<=10;n++){const o=document.createElement("option");o.value=String(n);o.textContent=String(n);r.append(o)}label.append(r);const label2=document.createElement("label");label2.textContent=" in each row ";const c=document.createElement("select");c.setAttribute("aria-label",item.name+" number in each row");for(let n=1;n<=10;n++){const o=document.createElement("option");o.value=String(n);o.textContent=String(n);c.append(o)}label2.append(c);const check=document.createElement("button");check.textContent="Check this array";check.onclick=()=>{const ok=Number(r.value)===item.r&&Number(c.value)===item.c;const result=card.querySelector(".result");result.textContent=ok?"That array matches the story. "+item.r+" × "+item.c+" = "+(item.r*item.c)+".":"Check both the number of equal groups and the amount in each group.";result.setAttribute("role","status")};const result=document.createElement("p");result.className="result small";card.append(h,p,label,label2,document.createElement("br"),check,result);byId("challenges").append(card)});
+const forms=[
+{knowledge:[["Three equal groups have 7 flowers each. What is the total?",["10","21","27"],1],["What repeated addition shows 4 × 5?",["4 + 5","5 + 5 + 5 + 5","4 + 4 + 4 + 4 + 4"],1]],application:[["Build 4 rows of 8. How many tiles are in the array?",["12","24","32"],2],["Build 6 rows of 3. How many tiles are in the array?",["9","18","63"],1]],problem:[["Seven bags have 4 apples in each bag. How many apples are there?",["11","28","74"],1],["Split 8 × 6 after 5 rows. What are the two partial products and total?",["30 + 18 = 48","40 + 8 = 48","30 + 6 = 36"],0]],reflection:[["When you turn a 3 by 8 array, what changes?",["The number of tiles doubles.","The rows and columns switch; the tile total stays 24.","The tiles disappear."],1],["A 7 × 6 array is split into 5 × 6 and 2 × 6. Why does the total stay the same?",["The two parts together contain every original tile once.","Only the larger part counts.","The split adds new tiles."],0]]},
+{knowledge:[["Five groups have 3 pencils each. How many pencils?",["8","15","53"],1],["Which repeated addition shows 3 × 6?",["3 + 6","6 + 6 + 6","3 + 3 + 3 + 3 + 3 + 3"],1]],application:[["Build 7 rows of 4. How many tiles?",["11","28","74"],1],["Build 2 rows of 9. How many tiles?",["11","18","29"],1]],problem:[["Six boxes have 7 pencils in each box. How many pencils?",["13","42","67"],1],["Split 9 × 4 after 5 rows. What are the two partial products and total?",["20 + 16 = 36","20 + 4 = 24","45 + 4 = 49"],0]],reflection:[["When an array is turned, what happens to its total?",["The total stays the same, though rows and columns switch.","The total doubles.","The total becomes zero."],0],["Why does splitting 9 × 4 into 5 × 4 and 4 × 4 keep the same total?",["The two parts include all original rows exactly once.","One part is ignored.","The split changes the size of each row."],0]]}
+];
+function drawAssessment(){const host=byId("assessment");host.replaceChildren();const form=forms[formIndex];Object.keys(form).forEach(group=>{const field=document.createElement("fieldset");const legend=document.createElement("legend");legend.textContent={knowledge:"Knowledge",application:"Build an array",problem:"Problem solving",reflection:"Explain your thinking"}[group];field.append(legend);form[group].forEach((q,i)=>{const box=document.createElement("div");const prompt=document.createElement("p");prompt.textContent=(i+1)+". "+q[0];box.append(prompt);q[1].forEach((answer,j)=>{const label=document.createElement("label");label.className="choice";const input=document.createElement("input");input.type="radio";input.name=group+i;input.value=String(j);label.append(input,document.createTextNode(answer));box.append(label)});field.append(box)});host.append(field)})}
+function submit(){const form=forms[formIndex],groups=Object.keys(form),results={};for(const group of groups){let right=0,answered=0;form[group].forEach((q,i)=>{const chosen=document.querySelector('input[name="'+group+i+'"]:checked');if(chosen){answered++;if(Number(chosen.value)===q[2])right++}});results[group]=answered===form[group].length&&right===form[group].length}const all=groups.every(group=>results[group]);byId("masteryList").replaceChildren();groups.forEach(group=>{const li=document.createElement("li");li.textContent={knowledge:"Knowledge",application:"Array building",problem:"Problem solving",reflection:"Reflection"}[group]+": "+(results[group]?"demonstrated":"keep practicing");byId("masteryList").append(li)});if(all){mastered=true;let saved=false;try{saved=MyTeacher.master("MT-3-MATH-001")}catch{}byId("masterStatus").textContent=saved?"All four areas demonstrated. Your anonymous achievement is saved on this device.":"All four areas demonstrated. Browser storage is unavailable, so this award is not saved.";byId("awardArea").hidden=false}else{byId("masterStatus").textContent="Some answers need another look. Review the array builder, then try a fresh form.";formIndex=(formIndex+1)%forms.length;drawAssessment();byId("awardArea").hidden=true}}
+byId("submitMaster").onclick=submit;
+byId("certificate").onclick=()=>MyTeacher.certificate("MT-3-MATH-001");
+byId("removeAward").onclick=()=>{try{MyTeacher.unmaster("MT-3-MATH-001")}catch{}byId("awardArea").hidden=true;byId("masterStatus").textContent="This lesson’s saved award was removed. Other lesson awards are kept."};
+draw();drawAssessment();
+</script>
+</body>
+</html>
