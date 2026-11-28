@@ -152,11 +152,11 @@
       "grade": 3,
       "subject": "Mathematics",
       "cycle": 1,
-      "status": "planned",
+      "status": "coded",
       "approval": "pending",
       "release": "unpublished",
       "title": "The Power of Multiplication",
-      "designStatus": "draft-saved; reconstructed from conversation summary",
+      "designStatus": "draft-saved; implementation prepared for review",
       "draftFile": "docs/my-teacher/drafts/MT-3-MATH-001.md",
       "draftVersion": "0.1.0",
       "draftCommit": "b451925cf79b12cb11a49239f883639135b5a8a1",
@@ -166,9 +166,11 @@
         "3.OA.B.5",
         "3.OA.C.7"
       ],
-      "standardsVerification": "pending authoritative review; 3.OA.C.7 partial practice",
-      "implementationStatus": "not-implemented",
-      "testing": "not-tested"
+      "standardsVerification": "official CCSS 3.OA wording and targeted subset checked; 3.OA.C.7 is partial strategy practice, not fluency evidence",
+      "implementationStatus": "coded",
+      "testing": "not-tested",
+      "implementationFile": "site/my-teacher/lessons/MT-3-MATH-001.html",
+      "implementationVersion": "0.1.0"
     },
     {
       "id": "MT-3-SCI-001",
