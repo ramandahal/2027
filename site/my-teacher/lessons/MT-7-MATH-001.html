@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematics Behind the Perfect Blueprint | My Teacher</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#15394e;--paper:#fff;--accent:#176368;--line:#a2babb;--wash:#eef5f5}
+body{margin:0;background:var(--wash);color:var(--ink);font:clamp(17px,1.25vw,25px)/1.55 system-ui,sans-serif}
+main{max-width:75rem;margin:auto;padding:clamp(12px,4vw,56px)}
+header{background:#10364a;color:white;padding:clamp(18px,5vw,56px);border-radius:18px}
+h1,h2,h3{line-height:1.17}h1{font-size:clamp(2rem,5vw,4rem);max-width:23ch;margin:.3em 0}
+h2{margin-top:0}a{color:inherit}nav,.row{display:flex;flex-wrap:wrap;align-items:end;gap:12px}
+nav{margin-top:22px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid #8eabb7;border-radius:8px}
+section{background:var(--paper);padding:clamp(14px,3vw,35px);margin-top:20px;border:1px solid var(--line);border-radius:14px}
+label{display:grid;gap:5px;max-width:100%;min-width:0}select,button{max-width:100%;min-width:0}figure{margin:16px 0 0}input,select,button,summary{font:inherit;color:inherit;min-height:44px}
+input,select,button{border:2px solid var(--accent);border-radius:8px;padding:5px 10px;background:white}
+input[type=number]{width:9ch}input[type=file]{width:min(100%,24rem)}button,summary{cursor:pointer}
+.primary{background:var(--accent);color:white}button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #a65305;outline-offset:3px}header :focus-visible{outline-color:#ffcb66}
+fieldset{margin:16px 0;border:1px solid var(--line);padding:12px;min-inline-size:0;border-radius:8px}
+legend{font-weight:700;padding:0 5px}
+.status{padding:10px 14px;background:var(--wash);border-left:4px solid var(--accent);min-height:3em}
+.diagram{display:block;width:min(100%,550px);height:auto;margin:14px 0;background:#f8fcfc;border:1px solid var(--line)}
+.diagram line,.diagram rect{vector-effect:non-scaling-stroke}
+table{border-collapse:collapse;margin:1rem 0}th,td{border:1px solid var(--line);padding:.3em .5em;text-align:center}
+.mode{margin:16px 0}.print-only{display:none}[hidden]{display:none!important}
+@media print{
+body{background:white;color:black;font:12pt/1.5 system-ui}
+main{margin:0;padding:0;max-width:none}
+main>*{display:none!important}
+body[data-print=worksheet] #worksheet,body[data-print=key] #answer-key,body[data-print=certificate] #certificate{display:block!important}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div>My Teacher · Grade 7 Mathematics</div>
+<h1>Mathematics Behind the Perfect Blueprint</h1>
+<p>Design a community park and make its blueprint fit on one sheet of paper.</p>
+<nav aria-label="Lesson stages"><a href="#learn">Learn</a><a href="#build">Build</a><a href="#discover">Discover</a><a href="#enjoy">Enjoy</a><a href="#master">Master</a></nav>
+</header>
+<div class="row mode">
+<label>Practice mode <select id="mode"><option value="guided">Guided</option><option value="independent">Independent</option></select></label>
+<button id="listen" type="button" hidden>Read the introduction</button>
+<button id="stop" type="button" hidden>Stop narration</button>
+</div>
+
+<section id="learn" aria-labelledby="learn-title">
+<h2 id="learn-title">Learn · Read a scale</h2>
+<p id="intro">A playground is 30 m long and 20 m wide. At a scale of 1:200, can you fit it on paper with 26 cm by 18 cm of usable space?</p>
+<details class="guidance"><summary>See the conversion and worked example</summary>
+<p>At 1:200, 1 cm on paper represents 200 cm, or 2 m, on the ground. Convert each actual length to centimeters, then divide by 200. The playground draws as 15 cm by 10 cm and fits both sides of the paper.</p>
+<p>The drawing covers 150 cm². To find actual area from the blueprint, convert both drawing sides to actual lengths first, then multiply. Here 30 m × 20 m gives 600 m².</p>
+</details>
+</section>
+
+<section id="build" aria-labelledby="build-title">
+<h2 id="build-title">Build · Blueprint lab</h2>
+<p>Try to draw a 45 m by 30 m park as large as possible on 26 cm by 18 cm paper. Keep the paper orientation fixed.</p>
+<form id="fit-form">
+<div class="row">
+<label>Actual length (m)<select id="length"></select></label>
+<label>Actual width (m)<select id="width"></select></label>
+<label>Drawing scale<select id="scale"></select></label>
+<label>Will it fit?<select id="prediction" required><option value="">Choose a prediction</option><option value="fit">It fits</option><option value="no">It does not fit</option></select></label>
+<button class="primary">Check prediction</button><button type="reset">Reset lab</button>
+</div>
+</form>
+<p class="status" id="fit-feedback" role="status"></p>
+<svg class="diagram" id="paper" viewBox="0 0 260 180" role="img" aria-label="Paper grid with 26 columns and 18 rows. Each square represents one drawing centimeter.">
+<defs><pattern id="paper-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#9ab5bf" stroke-width=".6"/></pattern></defs>
+<rect width="260" height="180" fill="url(#paper-grid)"/>
+<rect id="paper-plan" x="0" y="0" fill="#17636838" stroke="#10364a" stroke-width="2" hidden/>
+</svg>
+<p>Each square represents 1 cm on the drawing. The grid is schematic. Out-of-bounds plans are clipped at the paper edge.</p>
+<div class="guidance"><details><summary>Hint 1 · Compare units</summary><p>Use 100 cm for each actual meter.</p></details>
+<details><summary>Hint 2 · Make a ratio table</summary><p>At 1:200, 1 cm represents 2 m and 10 cm represents 20 m. What would 45 m need?</p></details>
+<details><summary>Hint 3 · Check both axes</summary><p>For a 50 m × 35 m park at 1:200, divide both sides by 2 meters per centimeter. Compare 25 cm to 26 cm and 17.5 cm to 18 cm.</p></details></div>
+<h3>Evidence board</h3>
+<p>Compare three strategies. Use a ruler or the grid to count drawing centimeters, divide actual centimeters by the scale denominator, or multiply actual meters by centimeters per meter on the plan. Which was easiest to verify?</p>
+<p id="fit-evidence">Check a prediction to add evidence.</p>
+</section>
+
+<section id="discover" aria-labelledby="discover-title">
+<h2 id="discover-title">Discover · How area changes</h2>
+<label>Multiply each side by<select id="factor"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+<svg class="diagram" id="tiles" viewBox="0 0 2 2" role="img" aria-label="Square tile model">
+<defs><pattern id="unit-tile" width="1" height="1" patternUnits="userSpaceOnUse"><rect x=".035" y=".035" width=".93" height=".93" fill="#176368"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#unit-tile)"/>
+</svg>
+<p class="status" id="area-feedback" role="status"></p>
+<form id="reproduce">
+<p>Redraw the 30 m × 20 m park at 1:500.</p>
+<div class="row"><label>Drawing length (cm)<input name="length" type="number" min="0" step="any" required></label><label>Drawing width (cm)<input name="width" type="number" min="0" step="any" required></label><button>Check dimensions</button></div>
+</form>
+<p class="status" id="reproduce-feedback" role="status"></p>
+<table><caption>Which drawing has a constant ratio?</caption>
+<thead><tr><th scope="col">Actual (m)</th><th scope="col">Drawing A (cm)</th><th scope="col">Drawing B (cm)</th></tr></thead>
+<tbody><tr><th scope="row">10</th><td>5</td><td>6</td></tr><tr><th scope="row">20</th><td>10</td><td>11</td></tr><tr><th scope="row">30</th><td>15</td><td>16</td></tr></tbody></table>
+<form id="ratio-form">
+<div class="row"><label>Proportional drawing<select name="table" required><option value="">Choose</option><option>A</option><option>B</option></select></label>
+<label>In d = ka, what is k (cm per m)?<input name="rate" type="number" step="any" required></label><button>Check ratio</button></div>
+</form>
+<p class="status" id="ratio-feedback" role="status"></p>
+</section>
+
+<section id="enjoy" aria-labelledby="enjoy-title">
+<h2 id="enjoy-title">Enjoy · Community park studio</h2>
+<p>Inside a 30 m × 20 m park, place a 10 m × 8 m play zone and an 8 m × 5 m garden without overlap. Coordinates describe each zone’s upper-left corner in meters. Edges may touch.</p>
+<form id="studio">
+<fieldset><legend>Play zone</legend><div class="row">
+<label>Play x (m)<input name="playX" type="number" min="0" max="20" step=".5" value="1" required></label>
+<label>Play y (m)<input name="playY" type="number" min="0" max="12" step=".5" value="1" required></label>
+</div></fieldset>
+<fieldset><legend>Garden</legend><div class="row">
+<label>Garden x (m)<input name="gardenX" type="number" min="0" max="22" step=".5" value="14" required></label>
+<label>Garden y (m)<input name="gardenY" type="number" min="0" max="15" step=".5" value="8" required></label>
+</div></fieldset>
+<div class="row"><label>Drawing scale<select name="scale"></select></label>
+<label>Why does the plan work?<select name="reason"><option value="">Choose evidence</option><option value="bounds">Both zones fit inside and do not overlap</option><option value="scale">A larger scale makes more land</option></select></label>
+<button id="collect" disabled>Save museum exhibit</button></div>
+</form>
+<svg class="diagram" id="park" viewBox="0 0 300 200" role="img" aria-label="Community park plan">
+<defs><pattern id="park-grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#9ab5bf" stroke-width=".6"/></pattern></defs>
+<rect width="300" height="200" fill="url(#park-grid)"/>
+<g id="zones"><rect id="play-zone" width="100" height="80" fill="#cbe4ee" stroke="#10364a"/><text id="play-label" font-size="14">Play</text>
+<rect id="garden-zone" width="80" height="50" fill="#d5e8cf" stroke="#10364a"/><text id="garden-label" font-size="14">Garden</text></g>
+</svg>
+<p class="status" id="park-feedback" role="status"></p>
+<p>Extension: redraw the same plan at another scale. Compare the drawing dimensions and explain why the actual area stays the same.</p>
+</section>
+
+<section id="master" aria-labelledby="master-title">
+<h2 id="master-title">Master · Independent challenge</h2>
+<p>Complete all four competencies to earn your Junior Architectural Engineer certificate. Enter each answer in the displayed unit. Use the provided dimensions to construct and reproduce the plan.</p>
+<form id="mastery">
+<div id="items"></div>
+<button class="primary">Submit mastery</button>
+<button id="fresh" type="button" hidden>Try a fresh challenge</button>
+</form>
+<p class="status" id="master-feedback" tabindex="-1" role="status"></p>
+</section>
+
+<section id="passport" aria-labelledby="passport-title">
+<h2 id="passport-title">Learning Passport</h2>
+<p id="award"></p>
+<div class="row">
+<button id="export">Export Grade 7 record</button>
+<label>Import Grade 7 record <input id="import" type="file" accept=".json,application/json"></label>
+<button id="reset-passport">Reset Grade 7 record</button>
+<button id="print-certificate" disabled>Print certificate</button>
+</div>
+<p class="status" id="passport-feedback" role="status">Records are anonymous and stored on this device. Imported records are self-reported.</p>
+<h3>The Architecture of Tomorrow</h3>
+<p id="exhibit"></p>
+<button id="download-exhibit" disabled>Download exhibit JSON</button>
+</section>
+
+<section aria-labelledby="resources-title">
+<h2 id="resources-title">Printable resources</h2>
+<div class="row"><button data-print="worksheet">Print worksheet</button><button data-print="key">Print answer key</button></div>
+</section>
+<article class="print-only" id="worksheet">
+<h1>Mathematics Behind the Perfect Blueprint</h1>
+<ol><li>A park is 30 m × 20 m. Draw it at 1:200. Label both drawing lengths.</li><li>Reproduce your plan at 1:500 and label the new drawing dimensions.</li><li>A drawing is 8 cm × 5 cm at 1:500. Find the actual dimensions and area.</li><li>A 45 m × 30 m park must fit 26 cm × 18 cm paper. Compare 1:100, 1:200 and 1:500. Choose the largest drawing that fits.</li><li>Sketch a 2 × 2 tile square and a square with triple the side lengths. How many times as many tiles does it use? Explain.</li><li>Sketch your 30 m × 20 m park with a 10 m × 8 m play zone and an 8 m × 5 m garden. Find the remaining actual area.</li></ol>
+</article>
+<article class="print-only" id="answer-key">
+<h1>Blueprint worksheet answer key</h1>
+<ol><li>15 cm × 10 cm.</li><li>6 cm × 4 cm.</li><li>40 m × 25 m, so 1,000 m².</li><li>1:100 gives 45 × 30 cm and fails. 1:200 gives 22.5 × 15 cm and fits. 1:500 gives 9 × 6 cm and fits. Choose 1:200.</li><li>36 tiles compared with 4, or 9 times as many. Both axes triple.</li><li>600 − 80 − 40 = 480 m². Accept any in-bounds, nonoverlapping placement.</li></ol>
+</article>
+<article class="print-only" id="certificate"><h1>Junior Architectural Engineer</h1><p>Certificate of Mastery · My Teacher</p><p>Mathematics Behind the Perfect Blueprint</p><p>Scale interpretation, application, problem solving and reflection</p><p>Anonymous local achievement</p></article>
+</main>
+<script src="MT-7-MATH-001.js" defer></script>
+</body>
+</html>
