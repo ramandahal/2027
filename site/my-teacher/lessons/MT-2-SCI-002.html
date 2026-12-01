@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Little Pollinator Engineers | My Teacher</title>
 <link rel="stylesheet" href="pollinators/lesson.css">
+<script defer src="../shared/learning-engine.js"></script>
 <script defer src="pollinators/lesson.js"></script>
+<script defer src="pollinators/prompt-lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#lesson">Skip to lesson</a>
@@ -20,14 +22,22 @@
 </section>
 <figure><img src="pollinators/bee-and-flowers.webp" alt="A bumblebee visiting the yellow center of a pink flower"><figcaption>A bumblebee visits a flower. AI-generated illustration.</figcaption></figure>
 </header>
-<nav aria-label="Lesson sections"><a href="#learn">Learn</a><a href="#observe">Observe</a><a href="#lab">Explore</a><a href="#compare">Practice</a><a href="#challenge">Demonstrate</a><a href="#check">Check</a></nav>
+<nav aria-label="Lesson sections">
+<a href="#learn">Learn</a><a href="#discover">Discover</a><a href="#lab">Demonstrate</a><a href="#challenge">Build</a><a href="#observe">Visualize</a><a href="#check">Practice</a><a href="#prompt-lab">My Prompt Lab</a><a href="#master">Master</a><a href="#reflect">Reflect</a>
+</nav>
 <section id="learn">
 <h2>How does pollen travel?</h2>
 <p>Pollen is made of tiny grains. A bee visiting a flower can brush against an <strong>anther</strong>, where pollen is made. Some grains stick to the bee. When it visits another flower of the same kind, some pollen can land on a part called the <strong>stigma</strong>.</p>
 <p>Moving pollen to a stigma is called <strong>pollination</strong>. It can help a plant make seeds. Wind and other animals can also move pollen.</p>
 </section>
+<section id="discover">
+<h2>Follow the pollen</h2>
+<p>Look at the bee above. If it touched the yellow center of this flower, where might we look for pollen next?</p>
+<details><summary>Look for a clue</summary><p>Look where the bee's body brushes the flower. What could move with the bee when it flies away?</p></details>
+<details><summary>Compare your idea</summary><p>Some grains could stick to the bee. If it visits another flower of the same kind, where might those grains land? Find that part in the flower diagram.</p></details>
+</section>
 <section id="observe">
-<h2>Find the flower parts</h2>
+<h2>Visualize a flower from the side</h2>
 <figure class="diagram">
 <svg viewBox="0 0 380 170" role="img" aria-labelledby="diagram-title">
 <title id="diagram-title">Simple side view of a flower. Yellow anthers sit on short stalks around a taller green stalk with a stigma on top.</title>
@@ -43,6 +53,10 @@
 </figure>
 <div class="buttons"><button type="button" data-part="anther">Anther</button><button type="button" data-part="stigma">Stigma</button></div>
 <p id="part-detail" role="status">Choose a flower part to see what it does.</p>
+<details><summary>See the pollination mind map</summary>
+<ul class="mind-map"><li><strong>Flowers</strong> make pollen at the anthers.</li><li><strong>Pollinators</strong> can carry pollen as they visit flowers.</li><li><strong>Pollination</strong> happens when pollen reaches a stigma.</li><li><strong>Seeds</strong> may develop after pollination and fertilization.</li></ul>
+</details>
+<p class="note"><strong>Follow one grain</strong> · First flower’s anther → animal → second flower’s stigma</p>
 </section>
 <section id="lab">
 <h2>Build and test a pollen carrier</h2>
@@ -56,10 +70,11 @@
 </div>
 <button class="primary">Attach pad and start</button>
 </form>
+<p>Drag the carrier to a flower, or use the touch buttons below.</p>
 <div class="board">
-<div><h3>First flower</h3><p>Anther</p><ol id="donor" aria-label="Pollen on first flower"></ol></div>
-<div><h3>Model animal</h3><p id="carrier-pad">Carrier pad</p><ol id="carrier" aria-label="Pollen on carrier"></ol></div>
-<div><h3>Second flower</h3><p>Stigma</p><ol id="receiver" aria-label="Pollen on second flower"></ol></div>
+<div data-drop="pickup"><h3>First flower</h3><p>Anther</p><ol id="donor" aria-label="Pollen on first flower"></ol></div>
+<div><h3>Model animal</h3><p id="carrier-pad">Carrier pad</p><button id="move-carrier" type="button" draggable="false" disabled>Move carrier</button><ol id="carrier" aria-label="Pollen on carrier"></ol></div>
+<div data-drop="deliver"><h3>Second flower</h3><p>Stigma</p><ol id="receiver" aria-label="Pollen on second flower"></ol></div>
 </div>
 <div class="buttons"><button id="pickup" type="button" disabled>Touch first flower</button><button id="deliver" type="button" disabled>Touch second flower</button><button id="undo" type="button" disabled>Undo last touch</button><button id="reset" type="button" disabled>Reset trial</button></div>
 <p id="lab-status" role="status">Attach a pad to start.</p>
@@ -71,7 +86,11 @@
 <p id="comparison" role="status">Try each pad with the same number of touches.</p>
 </section>
 <section id="challenge">
-<h2>Garden mission</h2>
+<h2>Build a pollinator garden</h2>
+<p>Pick a patch that gives visiting pollinators flowers in more than one season.</p>
+<div class="buttons"><button data-garden="mixed">Local native flowers that bloom at different times</button><button data-garden="single">Flowers that all bloom for the same week</button></div>
+<p id="garden-feedback" role="status"></p>
+<h3>Garden mission</h3>
 <p>Can you deliver at least two grains with one pickup touch? Build and test your design in the lab. Then explain which trial supports your choice.</p>
 <p id="mission" role="status"></p>
 <a href="#lab">Return to the model lab</a>
@@ -99,12 +118,56 @@
 <button class="primary">Check my work</button></form>
 <p id="knowledge-status" role="status"></p>
 </section>
-<details class="teacher">
-<summary>Teacher-led AI prompts</summary>
-<p>Optional. An adult can copy these into a school-approved tool, check the response, then discuss it with the class. Use only the example numbers and avoid entering student information.</p>
-<blockquote>Act as a Grade 2 science discussion partner. In our pretend pollination model, the smooth pad delivered 1 grain and the textured pad delivered 2. Both touched the first flower once. Ask one question that helps students explain why this is a fair comparison. Wait for the teacher’s response before explaining.</blockquote>
-<blockquote>Tell a three-sentence story about a bee picking up pollen at one flower and leaving some on the stigma of another flower of the same kind. Ask children to point to where the pollen started and where it landed. Use short sentences and avoid saying pollination always makes seeds.</blockquote>
-</details>
+<section id="prompt-lab">
+<h2>My Prompt Lab</h2>
+<p>This is an AI simulation. A prompt is a request. Choose one to see a reply prepared for this lesson.</p>
+<div class="buttons" id="prompt-choices" aria-label="Prepared prompts">
+<button type="button" data-prompt="butterfly" aria-pressed="false">Show me how a butterfly helps a flower.</button>
+<button type="button" data-prompt="bee" aria-pressed="false">Explain how a bee picks up pollen.</button>
+<button type="button" data-prompt="garden" aria-pressed="false">Tell me why a garden needs flowers that bloom at different times.</button>
+</div>
+<div class="prompt-area">
+<h3>AI Prompt Area</h3>
+<p id="selected-prompt" aria-live="polite">Choose a prompt above.</p>
+<button class="primary" id="submit-prompt" type="button" disabled>Submit Prompt</button>
+</div>
+<p id="prompt-status" role="status"></p>
+<div id="prompt-result" hidden>
+<h3 id="reply-heading" tabindex="-1">Prepared reply</h3>
+<p id="prompt-answer"></p>
+<p>Which idea did this reply explain?</p>
+<div class="buttons" id="match-options"></div>
+<p id="match-feedback" role="status"></p>
+</div>
+</section>
+<section id="master">
+<h2>Master</h2>
+<p>Complete both one-touch lab trials. Then answer on your own. You’ll see feedback after you submit.</p>
+<form id="mastery"></form>
+<p id="mastery-status" role="status"></p>
+<div id="remediation" hidden>
+<h3>Practice before another try</h3>
+<p id="reteach"></p>
+<button id="extra-practice" type="button"></button>
+<p id="extra-feedback" role="status"></p>
+<button id="retry-mastery" type="button" disabled>Try a different quiz</button>
+</div>
+</section>
+<section id="reflect">
+<h2>Reflect and see your Learning Passport</h2>
+<p>Tell someone how your model is like a pollinator. What would you change in a real garden to help pollinators find flowers?</p>
+<p id="progress"></p>
+<p id="badge"></p>
+<div class="buttons">
+<button type="button" id="certificate" disabled>Download certificate</button>
+<button type="button" id="export-passport">Export Passport</button>
+<button type="button" id="import-passport">Import Passport</button>
+<button type="button" id="replay">Replay lesson</button>
+<button type="button" id="reset-passport">Clear Passport</button>
+</div>
+<input id="passport-file" type="file" accept=".json,application/json" hidden>
+<p id="passport-status" role="status"></p>
+</section>
 <footer><a href="https://www.nextgenscience.org/pe/2-ls2-2-ecosystems-interactions-energy-and-dynamics">For teachers: NGSS 2-LS2-2</a></footer>
 </main>
 </body>
