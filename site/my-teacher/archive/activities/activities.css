@@ -1,0 +1,44 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f2f6f8;
+  color: #173449;
+  font: 1.125rem/1.6 system-ui, sans-serif;
+}
+
+main {
+  width: min(100% - 2rem, 44rem);
+  margin: 2rem auto;
+}
+
+a {
+  color: #16546b;
+}
+
+header {
+  margin-block: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  background: #12374b;
+  color: white;
+}
+
+h1 {
+  margin-block: 0;
+  line-height: 1.2;
+}
+
+ol > li {
+  margin-block: 1rem;
+}
+
+summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 0.4rem;
+  color: #16546b;
+  cursor: pointer;
+}
