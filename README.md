@@ -4,7 +4,7 @@ A BillionPrompts.ai K–12 interactive learning platform.
 
 **Learn · Build · Discover · Enjoy · Master**
 
-Development follows a 26-lesson cycle: Kindergarten Mathematics, Kindergarten Science, Grade 1 Mathematics, Grade 1 Science, through Grade 12, then repeat. One lesson at a time, with final owner approval before advancement.
+Development follows a 26-lesson cycle: Kindergarten Mathematics, Kindergarten Science, Grade 1 Mathematics, Grade 1 Science, through Grade 12, then repeat. The first pass has three phases: Kindergarten–Grade 8, Grades 9–10, and Grades 11–12. See the [Master Skill](MASTER-SKILL.md#production-phases) for the roadmap and approval process.
 
 ## Current development
 
