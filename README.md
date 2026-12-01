@@ -22,3 +22,7 @@ Migrated from `ramandahal/billionprompts`, branch `my-teacher-v1`, retaining the
 The current K–12 curriculum and development records are at the repository root. The earlier PHP/JavaScript learning app is preserved in [legacy/my-teacher](legacy/my-teacher/), with its own README files and relative file structure intact. See [MERGE-NOTES.md](MERGE-NOTES.md) for the source repositories, merge layout, and handling of the README filename overlap.
 
 The legacy application remains a prototype. Review its security and child-safety limitations in its README before any deployment.
+
+### Grade 2 Science pilot
+
+The interactive lesson library includes **The Little Pollinator Engineers** (MT-2-SCI-002). Students model pollen transfer, compare designs, plan a garden patch, and use an offline My Prompt Lab with prepared replies. See the [pedagogy library](docs/my-teacher/pedagogy-library.md) and [AI literacy progression](docs/my-teacher/ai-literacy-progression.md) for reusable lesson design guidance.
