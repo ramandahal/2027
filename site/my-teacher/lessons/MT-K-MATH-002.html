@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5f0">
+  <title>The Little Story Makers | My Teacher</title>
+  <style>
+    :root{color-scheme:light;--ink:#183b39;--muted:#506b66;--paper:#fffefa;--canvas:#edf5f6;--green:#236b58;--green-dark:#174c42;--gold:#d89b3d;--line:#d5e2d9;--soft:#e6f1e9;--peach:#f8e8d6;--blue:#e4eef3;--shadow:0 14px 42px #183b3912}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--canvas);color:var(--ink);font:clamp(17px,1.6vw,21px)/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+    button,input{font:inherit}
+    button{min-height:48px;border:2px solid var(--green);border-radius:14px;background:#fff;color:var(--green-dark);padding:9px 16px;font-weight:700;cursor:pointer}
+    button:hover:not(:disabled){background:var(--soft)}
+    button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #bd7b17;outline-offset:3px}
+    button:disabled{opacity:.52;cursor:not-allowed}
+    [hidden]{display:none!important}
+    .skip{position:absolute;left:-9999px;top:8px;background:#fff;padding:10px;z-index:9}.skip:focus{left:8px}
+    .shell{max-width:1120px;margin:auto;padding:18px clamp(16px,4vw,42px) 60px}
+    .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:.75em;font-weight:800;letter-spacing:.09em;color:var(--green-dark)}
+    .brand span:last-child{font-weight:600;letter-spacing:0;color:var(--muted)}
+    .hero{margin:18px 0 22px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,46px);box-shadow:var(--shadow)}
+    .eyebrow{margin:0;color:var(--green);font-size:.78em;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+    h1{font-size:clamp(36px,6vw,62px);line-height:1.04;letter-spacing:-.035em;margin:10px 0 14px}
+    h2{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 12px}
+    h3{font-size:1.15em;line-height:1.25;margin:0 0 9px}
+    p{margin:8px 0 14px}
+    .muted{color:var(--muted)}
+    .hero-art{min-height:220px;border-radius:24px;background:linear-gradient(150deg,#dbece0 0%,#f2e9d4 100%);display:grid;place-items:center;position:relative;overflow:hidden}
+    .mat{width:min(88%,360px);min-height:160px;border:2px solid #789b7e;border-radius:28px;background:#f8f2df;padding:16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:center;box-shadow:0 12px 22px #1d523027;transform:rotate(-2deg)}
+    .mat-zone{height:105px;border:2px dashed #93a991;border-radius:20px;display:grid;place-items:center;position:relative;background:#fff9}
+    .mat-zone span{position:absolute;bottom:4px;color:#37594c;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+    .mat-zone .dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:8px}
+    .dot{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff7d7,#d9a85d 58%,#9c6631);border:1px solid #a17237;box-shadow:inset -2px -3px 4px #64421d33}
+    .arrow{font-size:26px;color:var(--green);font-weight:900;text-align:center}
+    .lesson-nav{display:flex;gap:9px;overflow:auto;padding:4px 2px 12px;scrollbar-width:thin}
+    .lesson-nav button{white-space:nowrap;min-height:44px;padding:8px 13px;font-size:.88em}
+    .lesson-nav button[aria-current="step"]{background:var(--green);color:white}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,3.8vw,38px);margin:16px 0;box-shadow:var(--shadow)}
+    .panel-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+    .callout{border-left:5px solid var(--gold);padding:12px 16px;background:#fff7e9;border-radius:0 14px 14px 0;margin:16px 0}
+    .script{font-size:1.05em}
+    .pill{display:inline-block;border-radius:999px;background:var(--soft);padding:5px 12px;color:var(--green-dark);font-size:.78em;font-weight:800}
+    .row,.toolbar,.choices,.quantity-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .toolbar{margin:16px 0}
+    .primary{background:var(--green);color:white}
+    .primary:hover:not(:disabled){background:var(--green-dark)}
+    .soft-button{background:var(--soft)}
+    .stage-card{border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;background:white}
+    .board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0;align-items:stretch}
+    .tray{min-height:150px;padding:12px;border:2px dashed #96af9c;border-radius:18px;background:#f5f8f3}
+    .tray h3{font-size:.92em}
+    .tray-meadow{background:#e8f2e6;border-style:solid}
+    .counter-bank{display:flex;gap:8px;flex-wrap:wrap;min-height:64px;align-content:flex-start}
+    .counter-item{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff7d7,#d9a85d 58%,#9c6631);border-color:#976938;color:#4d351b;box-shadow:inset -2px -3px 4px #64421d33;touch-action:manipulation}
+    .counter-item:disabled{opacity:.7}
+    .counter-item.moved{background:radial-gradient(circle at 32% 26%,#fff7d7,#9ec7a5 58%,#548b68);border-color:#417453}
+    .equation{background:#f5f1e6;border-radius:18px;padding:12px 18px;text-align:center;font-size:clamp(25px,4vw,38px);font-weight:850;letter-spacing:.04em}
+    .number-pick{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:16px;background:white;padding:7px}
+    .number-pick button{width:48px;height:48px;padding:0;font-size:1.2em}
+    .number-pick output{min-width:32px;text-align:center;font-size:1.25em;font-weight:850}
+    .predict-choice[aria-pressed="true"],.answer-choice[aria-pressed="true"],.split-choice[aria-pressed="true"]{outline:3px solid var(--gold);background:#fff2d5}
+    .status{min-height:2em;padding:8px 0;color:var(--green-dark);font-weight:700}
+    .sequence{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .sequence-card{background:#f8f6ee;border:1px solid var(--line);border-radius:16px;padding:14px}
+    .choice-grid{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .choice-grid button{min-width:70px}
+    .choice-grid .wide{min-width:min(100%,260px)}
+    .progress-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+    .progress-item{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;font-size:.83em;font-weight:750}
+    .progress-item.done{background:#e3f1e7;border-color:#78a981}
+    .split-preview{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+    .split-box{min-width:120px;min-height:76px;border:2px dashed #99ad9c;border-radius:15px;padding:9px;background:#f5f8f3}
+    .token-row{display:flex;gap:5px;flex-wrap:wrap}
+    .token-small{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff6d8,#d4a15d 60%,#9c6631);border:1px solid #956938}
+    .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+    .worksheet{border:2px solid var(--line);border-radius:18px;padding:20px}
+    .worksheet-item{min-height:82px;border-bottom:1px solid #9aaea3;padding:10px 0}
+    .footer{font-size:.8em;color:var(--muted);margin-top:25px}
+    .tv-mode{font-size:clamp(21px,2.2vw,28px)}
+    .tv-mode button{min-height:60px;padding:12px 20px}
+    @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{min-height:180px}.board{grid-template-columns:1fr}.tray{min-height:110px}.sequence{grid-template-columns:1fr}.progress-list{grid-template-columns:1fr 1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+    @media print{body{background:white;color:#111;font-size:14pt}.shell{padding:0;max-width:none}.brand,.hero,.lesson-nav,.panel:not(#worksheet),.footer,.screen-only{display:none!important}#worksheet{display:block!important;border:0;box-shadow:none;margin:0;padding:0}.worksheet-item{min-height:100px}}
+  </style>
+<link rel="stylesheet" href="kindergarten-math.css">
+</head>
+<body>
+  <a class="skip" href="#lesson-content">Skip to lesson</a>
+  <main class="shell" id="lesson-content">
+    <a class="library-link" href="../index.html">Back to lesson library</a>
+    <div class="brand"><span>BILLIONPROMPTS.AI · MY TEACHER</span><span>Kindergarten Mathematics · Lesson 027</span></div>
+    <section class="hero" aria-labelledby="lesson-title">
+      <div>
+        <p class="eyebrow">Cycle 2 · Story Meadow</p>
+        <h1 id="lesson-title">The Little Story Makers</h1>
+        <p class="script">A story can make a group grow or get smaller. Build it, act it out, and show what changed.</p>
+        <p><span class="pill">Join groups</span> <span class="pill">Take some away</span> <span class="pill">Numbers 0–5</span></p>
+        <div class="toolbar screen-only">
+          <button id="listen" type="button">Listen to this lesson</button>
+          <button id="stop-listen" type="button" hidden>Stop listening</button>
+          <button id="tv-mode" type="button" aria-pressed="false">TV view</button>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="A story mat with two starting areas and a meadow for counters">
+        <div class="mat" aria-hidden="true">
+          <div class="mat-zone"><div class="dots"><i class="dot"></i><i class="dot"></i></div><span>Start</span></div>
+          <div class="arrow">→</div>
+          <div class="mat-zone"><div class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><span>Meadow</span></div>
+        </div>
+      </div>
+    </section>
+    <nav class="lesson-nav" aria-label="Lesson steps">
+      <button type="button" data-view="learn" aria-current="step">Learn</button>
+      <button type="button" data-view="discover">Discover</button>
+      <button type="button" data-view="build">Build</button>
+      <button type="button" data-view="practice">Practice</button>
+      <button type="button" data-view="master">Show what you know</button>
+    </nav>
+
+    <section class="panel lesson-view" id="view-learn" aria-labelledby="learn-heading">
+      <p class="eyebrow">1 · Learn</p>
+      <h2 id="learn-heading">Stories can change a group</h2>
+      <div class="callout">
+        <p><strong>Teacher narration:</strong> “Two birds are on a branch. One more bird lands. We can bring the groups together and count: two, and one more, makes three.”</p>
+        <p>Show <span role="math" aria-label="two plus one equals three">2 + 1 = 3</span> with counters. Then start with four seeds. One seed is planted. Take one away and count three seeds left: <span role="math" aria-label="four minus one equals three">4 − 1 = 3</span>.</p>
+      </div>
+      <div class="stage-card">
+        <h3>What do the signs tell us?</h3>
+        <p><strong>+</strong> can show groups joining. <strong>−</strong> can show some being taken away. <strong>=</strong> means both sides show the same amount.</p>
+        <p class="muted">Zero means no counters in a group. We can act, build, draw, and then use a number sentence.</p>
+      </div>
+      <button class="primary" type="button" data-next="discover">Let’s discover</button>
+    </section>
+
+    <section class="panel lesson-view" id="view-discover" aria-labelledby="discover-heading" hidden>
+      <p class="eyebrow">2 · Discover</p>
+      <h2 id="discover-heading">How can we show the story?</h2>
+      <div class="stage-card">
+        <p><strong>Think first:</strong> “There are two toy animals in a small meadow. Two more join them. How could we show how many are there now?”</p>
+        <p>Choose a way to explore: act it out, use counters, or draw two groups. Make a prediction before you bring the groups together.</p>
+      </div>
+      <div class="sequence">
+        <div class="stage-card"><h3>Story</h3><p>Two animals are in the meadow. Two more join.</p></div>
+        <div class="stage-card"><h3>Model</h3><p>Make one group of 2 and another group of 2.</p></div>
+        <div class="stage-card"><h3>Action</h3><p>Move the counters together, one at a time.</p></div>
+        <div class="stage-card"><h3>Number sentence</h3><p aria-label="Two plus two equals four">2 + 2 = 4</p></div>
+      </div>
+      <p class="muted">Try another story with the interactive meadow. You can change the number of counters and start again.</p>
+      <div class="callout"><strong>Try it away from the screen:</strong> Use five large counters, two paper starting places, and a middle meadow. An adult can read the story while the learner predicts, moves counters, and counts.</div>
+      <button class="primary" type="button" data-next="build">Open the Story Meadow</button>
+    </section>
+
+    <section class="panel lesson-view" id="view-build" aria-labelledby="build-heading" hidden>
+      <p class="eyebrow">3 · Build</p>
+      <div class="panel-head">
+        <div><h2 id="build-heading">Interactive Story Meadow</h2><p>Change the counters, make a prediction, then move them to show the story.</p></div>
+        <button type="button" id="sim-reset">Reset this story</button>
+      </div>
+      <div class="toolbar" role="group" aria-label="Choose a story action">
+        <button type="button" id="mode-join" aria-pressed="true">Join groups</button>
+        <button type="button" id="mode-take" aria-pressed="false">Take some away</button>
+      </div>
+      <div class="stage-card">
+        <h3>Your story</h3>
+        <p id="story-text"></p>
+        <div id="join-config">
+          <div class="quantity-line">
+            <span>First group</span><div class="number-pick"><button type="button" data-step="a" data-delta="-1" aria-label="One fewer in the first group">−</button><output id="value-a">2</output><button type="button" data-step="a" data-delta="1" aria-label="One more in the first group">+</button></div>
+            <span>Second group</span><div class="number-pick"><button type="button" data-step="b" data-delta="-1" aria-label="One fewer in the second group">−</button><output id="value-b">1</output><button type="button" data-step="b" data-delta="1" aria-label="One more in the second group">+</button></div>
+          </div>
+          <p class="muted">The whole group stays at 5 or less.</p>
+        </div>
+        <div id="take-config" hidden>
+          <div class="quantity-line">
+            <span>Starting group</span><div class="number-pick"><button type="button" data-step="start" data-delta="-1" aria-label="One fewer in the starting group">−</button><output id="value-start">4</output><button type="button" data-step="start" data-delta="1" aria-label="One more in the starting group">+</button></div>
+            <span>Take away</span><div class="number-pick"><button type="button" data-step="take" data-delta="-1" aria-label="Take away one fewer">−</button><output id="value-take">1</output><button type="button" data-step="take" data-delta="1" aria-label="Take away one more">+</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="stage-card">
+        <h3>Make a prediction</h3>
+        <p id="predict-instruction">How many counters will there be altogether?</p>
+        <div class="choices" id="prediction-buttons" role="group" aria-label="Choose your prediction"></div>
+      </div>
+      <p class="equation" id="equation" aria-label="Two plus one equals an unknown amount">2 + 1 = ?</p>
+      <div id="join-board" class="board">
+        <div class="tray" id="tray-a" aria-label="First group"><h3>First group</h3><div class="counter-bank" id="bank-a"></div></div>
+        <div class="tray" id="tray-b" aria-label="Second group"><h3>Second group</h3><div class="counter-bank" id="bank-b"></div></div>
+        <div class="tray tray-meadow" id="meadow" aria-label="Meadow drop area"><h3>Meadow</h3><div class="counter-bank" id="bank-meadow"></div></div>
+      </div>
+      <div id="take-board" class="board" hidden>
+        <div class="tray" id="tray-start" aria-label="Starting counters"><h3>Starting group</h3><div class="counter-bank" id="bank-start"></div></div>
+        <div class="tray tray-meadow" id="tray-left" aria-label="Counters left"><h3>Still here</h3><div class="counter-bank" id="bank-left"></div></div>
+        <div class="tray" id="gone" aria-label="Counters taken away"><h3>Taken away</h3><div class="counter-bank" id="bank-gone"></div></div>
+      </div>
+      <div class="toolbar">
+        <button type="button" id="undo-move">Undo one move</button>
+        <button type="button" id="zero-action" hidden>There are no counters to move</button>
+      </div>
+      <p class="status" id="sim-feedback" role="status" aria-live="polite"></p>
+      <p class="muted">Tap a counter or drag it to the meadow. Keyboard users can focus a counter and press Enter or Space. When you are finished, count the counters together.</p>
+      <div class="toolbar"><button class="primary" type="button" data-next="practice">Try guided stories</button></div>
+    </section>
+
+    <section class="panel lesson-view" id="view-practice" aria-labelledby="practice-heading" hidden>
+      <p class="eyebrow">4 · Enjoy</p>
+      <h2 id="practice-heading">Choose a story to practice</h2>
+      <p>Use the meadow to act it out. If it feels tricky, reset and try again. There is no timer.</p>
+      <div class="choices" id="practice-cards"></div>
+      <div class="stage-card">
+        <h3>Talk about the model</h3>
+        <p>“What changed in the story?” “How can you check?” “Can you show the same story with a drawing?”</p>
+        <p class="muted">Try 1 bird joining 2 birds; 4 seeds with 1 planted; 2 shells joining 0 shells; or 3 leaves with all 3 taken away.</p>
+      </div>
+      <button class="primary" type="button" data-next="master">Show what you know</button>
+    </section>
+
+    <section class="panel lesson-view" id="view-master" aria-labelledby="master-heading" hidden>
+      <p class="eyebrow">5 · Master</p>
+      <h2 id="master-heading">Show what you know</h2>
+      <p>Four small challenges help show different ways you understand stories. You can try again whenever you like.</p>
+      <div class="progress-list" id="competency-list" aria-label="Mastery progress"></div>
+
+      <div class="stage-card" id="knowledge-card">
+        <h3>Knowledge · Read the number story</h3>
+        <div id="knowledge-questions"></div>
+        <button class="primary" type="button" id="check-knowledge">Check these stories</button>
+        <p class="status" id="knowledge-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="stage-card" id="application-card">
+        <h3>Application · Follow the story one step at a time</h3>
+        <p id="application-story">Three butterflies rest on flowers. One flies away.</p>
+        <p id="application-step-one">First: how many butterflies are still here?</p>
+        <div class="choices" id="application-first"></div>
+        <div id="application-second-wrap" hidden>
+          <p id="application-step-two">Now two more butterflies arrive. How many are there?</p>
+          <div class="choices" id="application-second"></div>
+        </div>
+        <button class="primary" type="button" id="check-application">Check this story</button>
+        <p class="status" id="application-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="stage-card" id="problem-card">
+        <h3>Problem solving · Show 5 in two ways</h3>
+        <p>Choose how many counters go in the first group. The rest go in the second group.</p>
+        <div class="choices" id="split-buttons" role="group" aria-label="Choose the first part of five"></div>
+        <div class="split-preview">
+          <div class="split-box"><strong>First group</strong><div class="token-row" id="split-first"></div><span id="split-first-count">0</span></div>
+          <span aria-hidden="true">+</span>
+          <div class="split-box"><strong>Second group</strong><div class="token-row" id="split-second"></div><span id="split-second-count">5</span></div>
+        </div>
+        <p id="saved-splits" aria-live="polite">Ways saved: 0</p>
+        <button type="button" id="save-split">Save this way</button>
+        <button class="primary" type="button" id="check-problem">Check my two ways</button>
+        <p class="muted">Both forms are accepted: <strong>5 = 2 + 3</strong> and <strong>2 + 3 = 5</strong>.</p>
+        <p class="status" id="problem-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="stage-card" id="reflection-card">
+        <h3>Reflection · Think about your strategy</h3>
+        <p>What can tell you that a group is getting bigger?</p>
+        <div class="choices" id="reflection-change"></div>
+        <p>How could you show a story?</p>
+        <div class="choices" id="reflection-show"></div>
+        <button class="primary" type="button" id="check-reflection">Check my reflection</button>
+        <p class="status" id="reflection-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="stage-card" id="mastery-result" hidden>
+        <h3>You are a Little Story Maker!</h3>
+        <p>You showed what you know, used it in a story, solved a problem, and reflected on your strategy.</p>
+        <p class="equation" aria-label="Five equals two plus three; two plus three equals five">5 = 2 + 3 · 2 + 3 = 5</p>
+        <div class="toolbar"><button class="primary" type="button" id="certificate">Download anonymous certificate</button></div>
+        <p><span class="pill">Museum Exhibit 027 · The Story Meadow</span></p>
+      </div>
+    </section>
+
+    <section class="panel" id="passport" aria-labelledby="passport-heading">
+      <p class="eyebrow">Your learning stays here</p>
+      <h2 id="passport-heading">Learning Passport</h2>
+      <p>No account or name is needed. This lesson stores only its ID, version, four mastery outcomes, and a few number choices on this device.</p>
+      <div class="toolbar">
+        <button type="button" id="export-passport">Export lesson passport</button>
+        <label class="number-pick">Import lesson passport <input id="import-passport" type="file" accept=".json,application/json"></label>
+        <button type="button" id="reset-passport">Reset this lesson’s progress</button>
+      </div>
+      <p class="status" id="passport-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="worksheet" aria-labelledby="worksheet-heading">
+      <p class="eyebrow">Print · Practice at home</p>
+      <h2 id="worksheet-heading">Little Story Maker practice</h2>
+      <p>Use counters, draw, or act out each story. An adult can read the words aloud.</p>
+      <div class="worksheet">
+        <div class="worksheet-item">1. Two birds are here. One more joins. Draw or show how many there are now.</div>
+        <div class="worksheet-item">2. Four seeds are in the soil. One is planted. Show how many are still waiting.</div>
+        <div class="worksheet-item">3. Show 5 in two different groups. Try a different way each time.</div>
+        <div class="worksheet-item">4. Tell or show one thing that helps you check your answer.</div>
+      </div>
+      <div class="toolbar screen-only"><button type="button" id="print-worksheet">Print practice page</button></div>
+    </section>
+    <p class="footer">Learn · Build · Discover · Enjoy · Master · Count at your own pace.</p>
+  </main>
+  <script src="../shared/learning-engine.js"></script>
+  <script>
+  "use strict";
+  const $=id=>document.getElementById(id);
+  const lessonId="MT-K-MATH-002";
+  const lessonVersion="0.1.0";
+  const localKey="my-teacher-passport-MT-K-MATH-002-v1";
+  const competencyNames={knowledge:"Knowledge",application:"Application",problemSolving:"Problem solving",reflection:"Reflection"};
+  const allCompetencies=Object.keys(competencyNames);
+  const blankRecord=()=>({schemaVersion:1,lessonId,lessonVersion,competencies:{knowledge:false,application:false,problemSolving:false,reflection:false},modelChoices:{joinFirst:2,joinSecond:1,takeStart:4,takeAway:1,splitFirst:2},rubricResults:{knowledgeModelled:false,applicationSequenced:false,twoDecompositions:false,strategyReflected:false}});
+  function validRecord(value){
+    if(!value||value.schemaVersion!==1||value.lessonId!==lessonId||value.lessonVersion!==lessonVersion||!value.competencies||!value.modelChoices||!value.rubricResults)throw Error("This is not a Story Makers passport.");
+    const out=blankRecord();
+    for(const name of allCompetencies)out.competencies[name]=value.competencies[name]===true;
+    for(const key of Object.keys(out.modelChoices)){const n=value.modelChoices[key];if(!Number.isInteger(n)||n<0||n>5)throw Error("A number choice is outside this lesson’s range.");out.modelChoices[key]=n}
+    for(const key of Object.keys(out.rubricResults))out.rubricResults[key]=value.rubricResults[key]===true;
+    if(out.modelChoices.joinFirst+out.modelChoices.joinSecond>5||out.modelChoices.takeAway>out.modelChoices.takeStart)throw Error("This passport has an impossible counter model.");
+    return out;
+  }
+  function readRecord(){try{const raw=localStorage.getItem(localKey);return raw?validRecord(JSON.parse(raw)):blankRecord()}catch{return blankRecord()}}
+  let record=readRecord();
+  function mastered(){return allCompetencies.every(k=>record.competencies[k]===true)}
+  function saveRecord(){
+    try{localStorage.setItem(localKey,JSON.stringify(record));$("passport-status").textContent="Progress saved on this device."}
+    catch{$("passport-status").textContent="Device storage is unavailable. You can still download a passport copy."}
+    updateMastery();
+  }
+  function setCompetency(name,passed,rubricKey){
+    if(passed){record.competencies[name]=true;record.rubricResults[rubricKey]=true;saveRecord()}
+    renderCompetencies();
+  }
+  function renderCompetencies(){
+    const host=$("competency-list");host.replaceChildren();
+    for(const key of allCompetencies){const d=document.createElement("div");d.className="progress-item"+(record.competencies[key]?" done":"");d.textContent=(record.competencies[key]?"✓ ":"○ ")+competencyNames[key];host.append(d)}
+  }
+  function updateMastery(){
+    const done=mastered();
+    $("mastery-result").hidden=!done;
+    if(done&&window.MyTeacher){try{window.MyTeacher.master(lessonId)}catch{}}
+  }
+  function showView(name){
+    document.querySelectorAll(".lesson-view").forEach(v=>v.hidden=v.id!=="view-"+name);
+    document.querySelectorAll(".lesson-nav [data-view]").forEach(b=>{if(b.dataset.view===name)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")});
+    $("view-"+name).scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  }
+  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+  document.querySelectorAll("[data-next]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.next)));
+
+  let narration=null;
+  $("listen").addEventListener("click",()=>{
+    if(!("speechSynthesis" in window)){ $("passport-status").textContent="Read the lesson text above. Narration is unavailable on this device.";return}
+    speechSynthesis.cancel();narration=new SpeechSynthesisUtterance(document.querySelector(".lesson-view:not([hidden])").innerText);
+    narration.lang="en-US";$("stop-listen").hidden=false;
+    narration.onend=()=>{$("stop-listen").hidden=true};
+    speechSynthesis.speak(narration);
+  });
+  $("stop-listen").addEventListener("click",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();$("stop-listen").hidden=true});
+  $("tv-mode").addEventListener("click",e=>{document.body.classList.toggle("tv-mode");e.currentTarget.setAttribute("aria-pressed",document.body.classList.contains("tv-mode")?"true":"false")});
+  $("print-worksheet").addEventListener("click",()=>window.print());
+
+  const sim={mode:"join",a:2,b:1,start:4,take:1,prediction:null,movedA:[],movedB:[],removed:[],revealed:false};
+  function resetMoves(){sim.movedA=Array(sim.a).fill(false);sim.movedB=Array(sim.b).fill(false);sim.removed=Array(sim.start).fill(false);sim.prediction=null;sim.revealed=false}
+  function modelTotal(){return sim.mode==="join"?sim.a+sim.b:sim.start-sim.take}
+  function setEquation(){
+    let visual="",spoken="";
+    if(sim.mode==="join"){visual=sim.a+" + "+sim.b+" = "+(sim.revealed?modelTotal():"?");spoken=sim.a+" plus "+sim.b+" equals "+(sim.revealed?modelTotal():"an unknown amount")}
+    else{visual=sim.start+" − "+sim.take+" = "+(sim.revealed?modelTotal():"?");spoken=sim.start+" minus "+sim.take+" equals "+(sim.revealed?modelTotal():"an unknown amount")}
+    $("equation").textContent=visual;$("equation").setAttribute("aria-label",spoken);
+  }
+  function tokenButton(id,label,moved,fn){
+    const b=document.createElement("button");b.type="button";b.className="counter-item"+(moved?" moved":"");b.textContent="";b.setAttribute("aria-label",label);b.draggable=!moved&&sim.prediction!==null&&!sim.revealed&&(id.startsWith("a:")||id.startsWith("b:")||id.startsWith("s:"));
+    b.addEventListener("click",fn);
+    b.addEventListener("dragstart",e=>{e.dataTransfer.setData("text/plain",id);e.dataTransfer.effectAllowed="move"});
+    return b;
+  }
+  function renderJoin(){
+    const ba=$("bank-a"),bb=$("bank-b"),bm=$("bank-meadow");ba.replaceChildren();bb.replaceChildren();bm.replaceChildren();
+    sim.movedA.forEach((m,i)=>{if(!m)ba.append(tokenButton("a:"+i,"Move counter "+(i+1)+" from first group to meadow",false,()=>moveCounter("a",i)));else bm.append(tokenButton("m:a:"+i,"Counter "+(i+1)+" from first group, now in meadow",true,()=>{}))});
+    sim.movedB.forEach((m,i)=>{if(!m)bb.append(tokenButton("b:"+i,"Move counter "+(i+1)+" from second group to meadow",false,()=>moveCounter("b",i)));else bm.append(tokenButton("m:b:"+i,"Counter "+(i+1)+" from second group, now in meadow",true,()=>{}))});
+  }
+  function renderTake(){
+    const bs=$("bank-start"),bl=$("bank-left"),bg=$("bank-gone");bs.replaceChildren();bl.replaceChildren();bg.replaceChildren();
+    sim.removed.forEach((m,i)=>{if(m)bg.append(tokenButton("g:"+i,"Counter "+(i+1)+" taken away",true,()=>{}));else if(sim.removed.filter(Boolean).length<sim.take&&sim.prediction!==null)bs.append(tokenButton("s:"+i,"Take away counter "+(i+1),false,()=>moveCounter("take",i)));else bl.append(tokenButton("l:"+i,"Counter "+(i+1)+" still here",false,()=>{}))});
+  }
+  function wireDrop(zone,accept){
+    zone.ondragover=e=>{if(sim.prediction!==null&&!sim.revealed){e.preventDefault();e.dataTransfer.dropEffect="move"}};
+    zone.ondrop=e=>{e.preventDefault();const id=e.dataTransfer.getData("text/plain");accept(id)};
+  }
+  function updateSimulator(){
+    const join=sim.mode==="join";
+    $("mode-join").setAttribute("aria-pressed",join?"true":"false");$("mode-take").setAttribute("aria-pressed",join?"false":"true");
+    $("join-config").hidden=!join;$("take-config").hidden=join;$("join-board").hidden=!join;$("take-board").hidden=join;
+    $("value-a").textContent=sim.a;$("value-b").textContent=sim.b;$("value-start").textContent=sim.start;$("value-take").textContent=sim.take;
+    $("story-text").textContent=join?("There are "+sim.a+" birds in one group. "+sim.b+" more join. How many are there altogether?"):("There are "+sim.start+" seeds. "+sim.take+" are planted. How many are still here?");
+    $("predict-instruction").textContent=join?"How many counters will there be altogether?":"How many counters will still be here?";
+    const pred=$("prediction-buttons");pred.replaceChildren();
+    for(let n=0;n<=5;n++){const b=document.createElement("button");b.type="button";b.className="predict-choice";b.textContent=n;b.setAttribute("aria-pressed",sim.prediction===n?"true":"false");b.setAttribute("aria-label","Predict "+n);b.addEventListener("click",()=>{if(sim.movedA.some(Boolean)||sim.movedB.some(Boolean)||sim.removed.some(Boolean))return;sim.prediction=n;$("sim-feedback").textContent="Prediction saved. Now move the counters to show the story.";updateSimulator()});pred.append(b)}
+    setEquation();
+    $("undo-move").disabled=sim.prediction===null||!(sim.movedA.some(Boolean)||sim.movedB.some(Boolean)||sim.removed.some(Boolean));
+    $("zero-action").hidden=sim.prediction===null||(join?sim.a+sim.b!==0:sim.take!==0)||sim.revealed;
+    $("sim-feedback").textContent=sim.revealed?(sim.prediction===modelTotal()?"Your prediction matches the story. Count the counters to check.":"You predicted "+sim.prediction+". The model shows "+modelTotal()+". Try another story when you are ready."):sim.prediction===null?"Choose a prediction before moving counters.":"Move the counters one at a time. You can tap, drag, or use the keyboard.";
+    if(join){renderJoin();wireDrop($("meadow"),id=>{const p=id.split(":");if(p.length===2&&(p[0]==="a"||p[0]==="b"))moveCounter(p[0],Number(p[1]))});}
+    else{renderTake();wireDrop($("gone"),id=>{const p=id.split(":");if(p[0]==="s")moveCounter("take",Number(p[1]))});}
+  }
+  function moveCounter(kind,index){
+    if(sim.prediction===null||sim.revealed)return;
+    if(kind==="a"&&sim.movedA[index]===false)sim.movedA[index]=true;
+    if(kind==="b"&&sim.movedB[index]===false)sim.movedB[index]=true;
+    if(kind==="take"&&sim.removed[index]===false&&sim.removed.filter(Boolean).length<sim.take)sim.removed[index]=true;
+    const finished=sim.mode==="join"?sim.movedA.every(Boolean)&&sim.movedB.every(Boolean):sim.removed.filter(Boolean).length===sim.take;
+    if(finished){sim.revealed=true;record.modelChoices.joinFirst=sim.a;record.modelChoices.joinSecond=sim.b;record.modelChoices.takeStart=sim.start;record.modelChoices.takeAway=sim.take;saveRecord()}
+    updateSimulator();
+  }
+  function changeCount(field,delta){
+    if(sim.prediction!==null&&(sim.movedA.some(Boolean)||sim.movedB.some(Boolean)||sim.removed.some(Boolean)))return;
+    if(field==="a")sim.a=Math.max(0,Math.min(5-sim.b,sim.a+delta));
+    if(field==="b")sim.b=Math.max(0,Math.min(5-sim.a,sim.b+delta));
+    if(field==="start"){sim.start=Math.max(0,Math.min(5,sim.start+delta));sim.take=Math.min(sim.take,sim.start)}
+    if(field==="take")sim.take=Math.max(0,Math.min(sim.start,sim.take+delta));
+    resetMoves();updateSimulator();
+  }
+  document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>changeCount(b.dataset.step,Number(b.dataset.delta))));
+  $("mode-join").addEventListener("click",()=>{sim.mode="join";resetMoves();updateSimulator()});
+  $("mode-take").addEventListener("click",()=>{sim.mode="take";resetMoves();updateSimulator()});
+  $("sim-reset").addEventListener("click",()=>{resetMoves();updateSimulator()});
+  $("undo-move").addEventListener("click",()=>{
+    sim.revealed=false;
+    if(sim.mode==="join"){const b=sim.movedB.lastIndexOf(true);if(b>=0)sim.movedB[b]=false;else{const a=sim.movedA.lastIndexOf(true);if(a>=0)sim.movedA[a]=false}}
+    else{const i=sim.removed.lastIndexOf(true);if(i>=0)sim.removed[i]=false}
+    updateSimulator();
+  });
+  $("zero-action").addEventListener("click",()=>{if(sim.prediction!==null&&((sim.mode==="join"&&sim.a+sim.b===0)||(sim.mode==="take"&&sim.take===0))){sim.revealed=true;updateSimulator()}});
+  const practice=[
+    {label:"1 bird joins 2 birds",mode:"join",a:1,b:2},
+    {label:"4 seeds; 1 is planted",mode:"take",start:4,take:1},
+    {label:"2 shells join 0 shells",mode:"join",a:2,b:0},
+    {label:"3 leaves; all 3 float away",mode:"take",start:3,take:3}
+  ];
+  practice.forEach(item=>{const b=document.createElement("button");b.type="button";b.className="soft-button";b.textContent=item.label;b.addEventListener("click",()=>{sim.mode=item.mode;if(item.mode==="join"){sim.a=item.a;sim.b=item.b}else{sim.start=item.start;sim.take=item.take}resetMoves();updateSimulator();showView("build")});$("practice-cards").append(b)});
+  resetMoves();updateSimulator();
+
+  function renderQuestion(hostId,id,prompt,options,correct,spokenOptions){
+    const host=$(hostId);const box=document.createElement("div");box.className="stage-card";const p=document.createElement("p");p.textContent=prompt;box.append(p);const group=document.createElement("div");group.className="choice-grid";group.setAttribute("role","group");group.setAttribute("aria-label",prompt);
+    options.forEach((text,i)=>{const b=document.createElement("button");b.type="button";b.className="answer-choice wide";b.textContent=text;b.setAttribute("aria-pressed","false");if(spokenOptions&&spokenOptions[i])b.setAttribute("aria-label",spokenOptions[i]);b.addEventListener("click",()=>{group.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");masterAnswers[id]=i});group.append(b)});
+    box.append(group);host.append(box);return correct;
+  }
+  const knowledgeSets=[
+    [{id:"join",a:1,b:2,correct:"1 + 2 = 3"},{id:"take",a:4,b:1,correct:"4 − 1 = 3"}],
+    [{id:"join",a:2,b:2,correct:"2 + 2 = 4"},{id:"take",a:5,b:2,correct:"5 − 2 = 3"}],
+    [{id:"join",a:0,b:3,correct:"0 + 3 = 3"},{id:"take",a:3,b:3,correct:"3 − 3 = 0"}]
+  ];
+  let knowledgeVariant=0,applicationVariant=0,masterAnswers={},applicationAnswers={first:null,second:null},firstSplit=record.modelChoices.splitFirst,savedSplits=[];
+  function speakEquation(text){
+    return text.replaceAll("−"," minus ").replaceAll("+"," plus ").replaceAll("="," equals ");
+  }
+  function buildKnowledge(){
+    masterAnswers={};$("knowledge-questions").replaceChildren();
+    const set=knowledgeSets[knowledgeVariant];
+    for(const item of set){
+      const prompt=item.id==="join"?"There are "+item.a+" birds here. "+item.b+" more join. Choose the matching number sentence.":"There are "+item.a+" seeds. "+item.b+" are planted. Choose the number sentence for the seeds still here.";
+      const total=item.id==="join"?item.a+item.b:item.a-item.b;
+      const wrongs=[total===0?1:total-1,total===5?4:total+1].filter((n,i,a)=>n>=0&&n<=5&&n!==total&&a.indexOf(n)===i);
+      while(wrongs.length<2){const candidate=wrongs.includes(1)?2:1;if(candidate!==total&&!wrongs.includes(candidate))wrongs.push(candidate)}
+      const options=item.id==="join"?[item.correct,item.a+" + "+item.b+" = "+wrongs[0],item.a+" + "+item.b+" = "+wrongs[1]]:[item.correct,item.a+" − "+item.b+" = "+wrongs[0],item.a+" − "+item.b+" = "+wrongs[1]];
+      const spoken=options.map(speakEquation);
+      renderQuestion("knowledge-questions",item.id,prompt,options,0,spoken);
+    }
+    const equalsPrompt="What does the equals sign mean?";
+    renderQuestion("knowledge-questions","equals",equalsPrompt,["Both sides show the same amount","It means the answer comes next","It means take one away"],0);
+  }
+  buildKnowledge();
+  $("check-knowledge").addEventListener("click",()=>{
+    const ok=["join","take","equals"].every(id=>masterAnswers[id]===0);
+    if(ok){$("knowledge-feedback").textContent="You matched the stories and explained what equals means.";record.modelChoices.joinFirst=knowledgeSets[knowledgeVariant][0].a;record.modelChoices.joinSecond=knowledgeSets[knowledgeVariant][0].b;record.modelChoices.takeStart=knowledgeSets[knowledgeVariant][1].a;record.modelChoices.takeAway=knowledgeSets[knowledgeVariant][1].b;setCompetency("knowledge",true,"knowledgeModelled")}
+    else{knowledgeVariant=(knowledgeVariant+1)%knowledgeSets.length;buildKnowledge();$("knowledge-feedback").textContent="Good try. Here is a fresh pair of stories. Look at what changes.";setCompetency("knowledge",false,"knowledgeModelled")}
+  });
+
+  const appSets=[
+    {start:3,leave:1,arrive:2,first:2,second:4},
+    {start:4,leave:2,arrive:1,first:2,second:3},
+    {start:2,leave:0,arrive:2,first:2,second:4}
+  ];
+  function buildApplication(){
+    applicationAnswers={first:null,second:null};$("application-second-wrap").hidden=true;
+    $("check-application").hidden=true;
+    const d=appSets[applicationVariant];
+    $("application-story").textContent="There are "+d.start+" butterflies on flowers.";
+    $("application-step-one").textContent="First, "+d.leave+" of the butterflies fly away. How many are still here?";
+    $("application-step-two").textContent="Now "+d.arrive+" more arrive. How many butterflies are there?";
+    for(const id of ["application-first","application-second"])$(id).replaceChildren();
+    [0,1,2,3,4,5].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Choose "+n+" butterflies");b.addEventListener("click",()=>{applicationAnswers.first=n;applicationAnswers.second=null;document.querySelectorAll("#application-first button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("application-second-wrap").hidden=n!==d.first;$("check-application").hidden=true});$("application-first").append(b)});
+    [0,1,2,3,4,5].forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.setAttribute("aria-label","Choose "+n+" butterflies");b.addEventListener("click",()=>{applicationAnswers.second=n;document.querySelectorAll("#application-second button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");$("check-application").hidden=false});$("application-second").append(b)});
+  }
+  buildApplication();
+  $("check-application").addEventListener("click",()=>{
+    const d=appSets[applicationVariant],ok=applicationAnswers.first===d.first&&applicationAnswers.second===d.second;
+    if(ok){$("application-feedback").textContent="You solved the first part, then listened for what happened next.";record.modelChoices.joinFirst=d.start-d.leave;record.modelChoices.joinSecond=d.arrive;setCompetency("application",true,"applicationSequenced")}
+    else{applicationVariant=(applicationVariant+1)%appSets.length;buildApplication();$("application-feedback").textContent="Let’s try a fresh story. Solve the first part before the next part appears.";setCompetency("application",false,"applicationSequenced")}
+  });
+
+  function drawSplit(){
+    const first=firstSplit===null?0:firstSplit,second=5-first;
+    $("split-first-count").textContent=first;$("split-second-count").textContent=second;
+    $("split-first").replaceChildren();$("split-second").replaceChildren();
+    for(let i=0;i<first;i++){const s=document.createElement("span");s.className="token-small";s.setAttribute("aria-hidden","true");$("split-first").append(s)}
+    for(let i=0;i<second;i++){const s=document.createElement("span");s.className="token-small";s.setAttribute("aria-hidden","true");$("split-second").append(s)}
+    document.querySelectorAll("#split-buttons button").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.value)===firstSplit?"true":"false"));
+  }
+  for(let n=0;n<=5;n++){const b=document.createElement("button");b.type="button";b.className="split-choice";b.dataset.value=n;b.textContent=n+" and "+(5-n);b.setAttribute("aria-label",n+" plus "+(5-n)+" makes five");b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{firstSplit=n;record.modelChoices.splitFirst=n;drawSplit()});$("split-buttons").append(b)}
+  drawSplit();
+  $("save-split").addEventListener("click",()=>{if(firstSplit===null){$("problem-feedback").textContent="Choose a way to split five first.";return}if(!savedSplits.includes(firstSplit)){savedSplits.push(firstSplit);$("saved-splits").textContent="Ways saved: "+savedSplits.length+" · "+savedSplits.map(n=>n+" + "+(5-n)).join(" and ");$("problem-feedback").textContent="Way saved. Choose a different first group to make another way."}else{$("problem-feedback").textContent="That way is already saved. Try a different split."}});
+  $("check-problem").addEventListener("click",()=>{const ok=savedSplits.length>=2&&new Set(savedSplits).size>=2; if(ok){$("problem-feedback").textContent="You found two different ways to make five. Both equation forms are correct.";setCompetency("problemSolving",true,"twoDecompositions")}else $("problem-feedback").textContent="Save two different ways to split five. The second group changes to keep the total at five."});
+
+  let reflectionChange=null,reflectionShow=null;
+  function addOptions(id,choices,onChoose){choices.forEach((text,i)=>{const b=document.createElement("button");b.type="button";b.className="answer-choice wide";b.textContent=text;b.setAttribute("aria-pressed","false");b.addEventListener("click",()=>{document.querySelectorAll("#"+id+" button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");onChoose(i)});$(id).append(b)})}
+  addOptions("reflection-change",["More counters join the group","Some counters leave the group","The group did not change"],i=>reflectionChange=i);
+  addOptions("reflection-show",["Move counters or draw a picture","Act out the story and count","I need another try"],i=>reflectionShow=i);
+  $("check-reflection").addEventListener("click",()=>{const ok=reflectionChange===0&&(reflectionShow===0||reflectionShow===1);if(ok){$("reflection-feedback").textContent="You chose a useful way to notice change and show your thinking.";setCompetency("reflection",true,"strategyReflected")}else $("reflection-feedback").textContent="Think about what happened to the group, then choose a way to show it."});
+
+  function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+  $("certificate").addEventListener("click",()=>{
+    if(!mastered())return;
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700"><rect width="1000" height="700" fill="#f8f4e8"/><rect x="28" y="28" width="944" height="644" rx="26" fill="none" stroke="#236b58" stroke-width="6"/><g text-anchor="middle" fill="#183b39" font-family="sans-serif"><text x="500" y="145" font-size="30">BillionPrompts.ai · My Teacher</text><text x="500" y="265" font-size="54">Little Story Maker</text><text x="500" y="355" font-size="34">Joining and Separating Groups</text><text x="500" y="435" font-size="24">Kindergarten Mathematics · Lesson 027</text><text x="500" y="535" font-size="23">Learn · Build · Discover · Enjoy · Master</text><text x="500" y="600" font-size="18">Anonymous learning achievement</text></g></svg>';
+    download("little-story-maker-certificate.svg",svg,"image/svg+xml");
+  });
+  $("export-passport").addEventListener("click",()=>download("my-teacher-MT-K-MATH-002-passport.json",JSON.stringify(record,null,2),"application/json"));
+  $("import-passport").addEventListener("change",async e=>{
+    const file=e.target.files&&e.target.files[0];
+    try{if(!file||file.size>65536)throw Error("The file is too large or missing.");const imported=validRecord(JSON.parse(await file.text()));for(const name of allCompetencies)record.competencies[name]=record.competencies[name]||imported.competencies[name];for(const key of Object.keys(record.rubricResults))record.rubricResults[key]=record.competencies[({knowledge:"knowledgeModelled",application:"applicationSequenced",problemSolving:"twoDecompositions",reflection:"strategyReflected"})[key]];record.modelChoices=imported.modelChoices;saveRecord();renderCompetencies();$("passport-status").textContent="Lesson passport imported and checked."}
+    catch{$("passport-status").textContent="That file could not be imported. Choose a Story Makers passport."}
+    e.target.value="";
+  });
+  $("reset-passport").addEventListener("click",()=>{if(!confirm("Reset this lesson’s saved progress on this device?"))return;record=blankRecord();try{localStorage.removeItem(localKey)}catch{}if(window.MyTeacher&&window.MyTeacher.unmaster){try{window.MyTeacher.unmaster(lessonId)}catch{}}savedSplits=[];renderCompetencies();$("saved-splits").textContent="Ways saved: 0";$("passport-status").textContent="This lesson’s saved progress was reset.";updateMastery()});
+  renderCompetencies();updateMastery();
+  </script>
+</body>
+</html>
