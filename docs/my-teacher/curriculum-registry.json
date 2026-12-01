@@ -715,7 +715,8 @@
       "implementationFile": "site/my-teacher/lessons/MT-2-SCI-002.html",
       "standardsSource": "https://www.nextgenscience.org/pe/2-ls2-2-ecosystems-interactions-energy-and-dynamics",
       "aiLiteracy": "Grade 2 offline Prompt Lab",
-      "testing": "not-tested"
+      "testing": "passed desktop Chromium and emulated mobile touch activity checks; independent review pending",
+      "testReport": "docs/my-teacher/pollinator-pilot-report.md"
     },
     {
       "id": "MT-3-MATH-002",
