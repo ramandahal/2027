@@ -53,3 +53,6 @@ button[aria-pressed="true"] { background: #def0d8; box-shadow: inset 0 0 0 1px #
 .model-parts { display: flex; flex-wrap: wrap; gap: 1rem; list-style: none; padding: 0; }
 .model-parts li { flex: 1 1 10rem; border: 1px solid #38674c; background: #eef1dd; border-radius: .6rem; padding: .7rem; }
 .model-parts span { display: block; }
+.mind-map > p { width: fit-content; margin-inline: auto; background: #28523b; color: white; padding: .55rem .9rem; border-radius: .6rem; }
+.mind-map ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .5rem; list-style: none; padding: 0; }
+.mind-map li { background: #eef1dd; border-block-start: 3px solid #38674c; border-radius: .5rem; padding: .7rem; }
