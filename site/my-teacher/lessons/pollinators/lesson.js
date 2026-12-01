@@ -18,6 +18,9 @@ function render() {
   el("carrier-pad").textContent = trial ? trial.pad + " pad" : "Carrier pad";
   el("pickup").disabled = !trial || trial.touches >= trial.contacts;
   el("deliver").disabled = !trial || trial.touches !== trial.contacts || trial.delivered;
+  const movable = !el("pickup").disabled || !el("deliver").disabled;
+  el("move-carrier").disabled = !movable;
+  el("move-carrier").draggable = movable;
   el("undo").disabled = !history.length;
   el("reset").disabled = !trial;
   el("lab-status").textContent = trial
@@ -46,6 +49,7 @@ function render() {
   el("mission").textContent = trials.some(result => result.contacts === 1 && result.count >= 2)
     ? "You delivered at least two grains in one pickup touch. Which pad did you use?"
     : "";
+  renderPassport();
 }
 
 function remember() {
@@ -126,7 +130,177 @@ el("knowledge").addEventListener("submit", event => {
     && answers.get("fair") === "pad" && answers.get("limits") === "model";
   el("knowledge-status").textContent = correct
     ? "You used the model to explain pollination and compare two designs fairly."
-    : "Take another look at how pollen moves, what your notebook shows, and what the model can tell you.";
+    : Object.entries(practiceFeedback).filter(([key, [answer]]) => answers.get(key) !== answer)
+      .map(([, [, hint]]) => hint).join(" ");
+  practiced ||= correct;
+  renderPassport();
 });
 
+const mover = el("move-carrier");
+mover.addEventListener("click", () => {
+  const action = el("pickup").disabled ? el("deliver") : el("pickup");
+  if (!action.disabled) action.click();
+});
+let dragging = false;
+mover.addEventListener("dragstart", event => {
+  dragging = true;
+  event.dataTransfer.setData("text/plain", "carrier");
+  event.dataTransfer.effectAllowed = "move";
+});
+const dropZones = document.querySelectorAll("[data-drop]");
+mover.addEventListener("dragend", () => {
+  dragging = false;
+  dropZones.forEach(zone => zone.classList.remove("drop-ready"));
+});
+for (const zone of dropZones) {
+  const action = el(zone.dataset.drop);
+  zone.addEventListener("dragover", event => {
+    if (!dragging || action.disabled) return;
+    event.preventDefault();
+    zone.classList.add("drop-ready");
+  });
+  zone.addEventListener("dragleave", () => zone.classList.remove("drop-ready"));
+  zone.addEventListener("drop", event => {
+    event.preventDefault();
+    zone.classList.remove("drop-ready");
+    if (dragging && !action.disabled) action.click();
+    dragging = false;
+  });
+}
+
+const practiceFeedback = {
+  transfer: ["pollen", "Follow the pollen grain from the anther to the stigma."],
+  evidence: ["textured", "Compare the Delivered column for the two one-touch trials."],
+  fair: ["pad", "Change the pad and keep the touches the same to compare fairly."],
+  limits: ["model", "Read the counts as results for this model."],
+};
+const quizzes = [
+  [
+    ["A bee leaves pollen on a second flower’s stigma. What happened?", ["A seed traveled.", "Pollination happened.", "Nectar turned into pollen."], 1, "Pollination happens when pollen reaches a stigma."],
+    ["Which one-touch trial delivered more grains?", ["The textured pad trial", "The smooth pad trial", "Both delivered the same amount"], 0, "With one touch, the textured pad delivered two grains and the smooth pad delivered one."],
+    ["How could you test whether pad texture makes a difference?", ["Use more touches for the textured pad.", "Use only one pad.", "Use the same number of touches for both pads."], 2, "Keep the number of touches the same so you can compare the pads fairly."],
+    ["What can your trial counts explain?", ["How much pollen moved in this model", "How many seeds will grow", "How much pollen every bee carries"], 0, "The counts describe what happened in our model."],
+  ],
+  [
+    ["A butterfly has pollen on its body. Which part can receive it at the next flower?", ["Petal", "Stigma", "Leaf"], 1, "A stigma can receive pollen."],
+    ["A smooth pad delivered one grain. A textured pad delivered two with the same touches. Which would you use to deliver more?", ["Smooth", "Either pad", "Textured"], 2, "Under the same conditions the textured pad delivered more model pollen."],
+    ["A friend changes the pad and adds a touch. What should they do to compare pads fairly?", ["Repeat both trials with equal touches.", "Remove the second flower.", "Change the starting amount for one pad."], 0, "Change only the pad so you can tell what made a difference."],
+    ["Why might a real butterfly deliver a different amount of pollen?", ["The model counts are true for every animal.", "Real flowers and animals vary.", "Butterflies carry model tokens."], 1, "Real flowers and animals vary. The token counts follow rules we set for the model."],
+  ],
+];
+let formIndex = 0;
+let practiced = false;
+let matchedPrompt = false;
+let plannedGarden = false;
+const lessonId = "MT-2-SCI-002";
+const mastery = el("mastery");
+const passport = window.MyTeacher;
+
+function renderPassport() {
+  const tested = new Set(trials.filter(result => result.contacts === 1).map(result => result.pad)).size;
+  el("progress").textContent = "One-touch designs tested: " + tested + " of 2. "
+    + "Garden plan: " + (plannedGarden ? "ready" : "to try")
+    + ". Practice: " + (practiced ? "complete" : "to try")
+    + ". Prompt match: " + (matchedPrompt ? "complete." : "to try.");
+  const earned = passport.has(lessonId);
+  el("badge").textContent = earned ? "Achievement earned: Little Pollinator Engineer" : "Complete Master to earn Little Pollinator Engineer.";
+  el("certificate").disabled = !earned;
+}
+
+function renderQuiz() {
+  mastery.replaceChildren(...quizzes[formIndex].map(([question, options], index) => {
+    const fieldset = document.createElement("fieldset");
+    const legend = document.createElement("legend");
+    legend.textContent = question;
+    fieldset.append(legend);
+    options.forEach((option, choice) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "q" + index;
+      input.value = choice;
+      input.required = true;
+      label.append(input, option);
+      fieldset.append(label);
+    });
+    return fieldset;
+  }));
+  const submit = document.createElement("button");
+  submit.className = "primary";
+  submit.textContent = "Submit mastery quiz";
+  mastery.append(submit);
+}
+mastery.addEventListener("submit", event => {
+  event.preventDefault();
+  const status = el("mastery-status");
+  if (!["smooth", "textured"].every(pad => trials.some(result => result.contacts === 1 && result.pad === pad))) {
+    status.textContent = "Finish the smooth and textured one-touch trials, then come back.";
+    return;
+  }
+  const answers = new FormData(mastery);
+  const missed = quizzes[formIndex].filter(([, , correct], index) => Number(answers.get("q" + index)) !== correct);
+  for (const control of mastery.querySelectorAll("input, button")) control.disabled = true;
+  if (!missed.length) {
+    const saved = passport.master(lessonId);
+    status.textContent = saved ? "You earned Little Pollinator Engineer!" : "You earned Little Pollinator Engineer for this session. Browser storage is unavailable.";
+    renderPassport();
+    el("certificate").focus();
+    return;
+  }
+  status.textContent = (4 - missed.length) + " of 4. Review the ideas below and practice before trying again.";
+  el("remediation").hidden = false;
+  el("reteach").textContent = missed.map(question => question[3]).join(" ");
+  el("extra-practice").textContent = "Trace a grain through the model";
+  el("extra-practice").focus();
+});
+el("extra-practice").addEventListener("click", () => {
+  el("extra-feedback").textContent = "First, the anther holds pollen. Next, the carrier picks some up. Finally, some pollen reaches the stigma of the second flower.";
+  el("retry-mastery").disabled = false;
+});
+el("retry-mastery").addEventListener("click", () => {
+  formIndex = 1 - formIndex;
+  el("remediation").hidden = true;
+  el("extra-feedback").textContent = "";
+  el("retry-mastery").disabled = true;
+  el("mastery-status").textContent = "Use this quiz for another independent try. After two tries the forms repeat.";
+  renderQuiz();
+  mastery.querySelector("input").focus();
+});
+for (const button of document.querySelectorAll("[data-garden]")) {
+  button.addEventListener("click", () => {
+    const mixed = button.dataset.garden === "mixed";
+    el("garden-feedback").textContent = mixed
+      ? "Yes. Different bloom times give pollinators more chances to find food. With an adult, plan three local native flowers that bloom at different times."
+      : "All those flowers bloom together. What would visiting pollinators find later in the year? Try the other patch.";
+    plannedGarden ||= mixed;
+    renderPassport();
+  });
+}
+document.addEventListener("prompt-match", () => {
+  matchedPrompt = true;
+  renderPassport();
+});
+el("certificate").addEventListener("click", () => passport.certificate(lessonId));
+el("export-passport").addEventListener("click", () => passport.export());
+el("import-passport").addEventListener("click", () => el("passport-file").click());
+el("passport-file").addEventListener("change", async event => {
+  try {
+    const saved = await passport.import(event.target.files[0]);
+    el("passport-status").textContent = saved ? "Passport imported." : "Passport imported for this session.";
+    renderPassport();
+  } catch {
+    el("passport-status").textContent = "Choose a valid My Teacher Passport file.";
+  } finally {
+    event.target.value = "";
+  }
+});
+el("reset-passport").addEventListener("click", () => {
+  if (!confirm("Clear all My Teacher achievements from this browser?")) return;
+  const saved = passport.reset();
+  el("passport-status").textContent = saved ? "Passport cleared." : "Passport cleared for this session.";
+  renderPassport();
+});
+el("replay").addEventListener("click", () => window.location.reload());
+
+renderQuiz();
 render();
