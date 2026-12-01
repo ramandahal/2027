@@ -654,7 +654,7 @@
       "grade": 1,
       "subject": "Science",
       "cycle": 2,
-      "status": "drafted",
+      "status": "coded",
       "approval": "pending",
       "release": "unpublished",
       "title": "The Little Light and Sound Laboratory",
@@ -667,9 +667,27 @@
         "1-PS4-3",
         "1-PS4-1"
       ],
-      "standardsVerification": "pending authoritative review; 1-PS4-1 partial; physical observation evidence required",
-      "implementationStatus": "not-implemented",
-      "testing": "not-tested"
+      "standardsVerification": "Official NGSS wording checked; 1-PS4-2 and 1-PS4-3 primary targets; 1-PS4-1 partial (vibrating material makes sound only). Physical observation evidence required; independent instructional review pending.",
+      "implementationStatus": "coded in review branch; lesson-specific Passport; shared Learning Passport integration pending",
+      "testing": "Gemini-reported static checks; browser, screen-reader, and real-device QA pending",
+      "file": "site/my-teacher/lessons/MT-1-SCI-002.html",
+      "version": "0.1.0",
+      "interactiveActivities": [
+        "Viewing box: lamp on/off and toy/self-lit object",
+        "Light-beam material comparison",
+        "Interactive shadow-size model",
+        "Gentle vibration model",
+        "Physical observation log and print sheet"
+      ],
+      "implementedFeatures": [
+        "Offline local lesson assets",
+        "Anonymous local assessment and Passport export/import",
+        "Four competency checks and local certificate",
+        "Museum exhibit card",
+        "Printable observation sheet"
+      ],
+      "handoff": "docs/my-teacher/handoffs/MT-1-SCI-002/",
+      "testingReport": "docs/my-teacher/handoffs/MT-1-SCI-002/TEST-RESULTS.md"
     },
     {
       "id": "MT-2-MATH-002",

@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MT-1-SCI-002 · The Little Light and Sound Laboratory (Grade 1 Science)</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-alt: #eef2f6;
+    --ink: #16202a;
+    --ink-muted: #425263;
+    --primary: #145388;
+    --primary-dark: #0d3a61;
+    --accent: #b45309;
+    --accent-bg: #fef3c7;
+    --ok: #146c43;
+    --ok-bg: #e6f4ea;
+    --warn: #8a3b08;
+    --warn-bg: #fff4e5;
+    --border: #cbd5e1;
+    --focus: #d97706;
+    --radius: 14px;
+    --shadow: 0 3px 12px rgba(22, 32, 42, 0.08);
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-size: 18px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  body.high-contrast {
+    --bg: #000000;
+    --surface: #11161d;
+    --surface-alt: #1b2430;
+    --ink: #ffffff;
+    --ink-muted: #e2e8f0;
+    --primary: #60a5fa;
+    --primary-dark: #93c5fd;
+    --accent: #fbbf24;
+    --accent-bg: #292008;
+    --ok: #4ade80;
+    --ok-bg: #0c2918;
+    --warn: #fdba74;
+    --warn-bg: #2c1608;
+    --border: #64748b;
+    --focus: #fde047;
+  }
+
+  body.reduced-motion *,
+  body.reduced-motion *::before,
+  body.reduced-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    z-index: 1000;
+  }
+  .skip-link:focus { left: 12px; }
+
+  /* Header & Navigation */
+  header.site-header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border);
+    padding: 14px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .header-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .brand-block {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-kicker {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--primary);
+  }
+
+  .brand-title {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .utility-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  button, .btn {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  button:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: var(--surface-alt);
+  }
+
+  button[aria-pressed="true"],
+  button.active-tab,
+  button.primary {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  body.high-contrast button[aria-pressed="true"],
+  body.high-contrast button.active-tab,
+  body.high-contrast button.primary {
+    color: #000000;
+  }
+
+  button:disabled {
+    opacity: 0.52;
+    cursor: not-allowed;
+  }
+
+  /* Main Container */
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 18px 60px;
+  }
+
+  .draft-banner {
+    background: var(--warn-bg);
+    border: 2px solid var(--accent);
+    color: var(--ink);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 0.88rem;
+  }
+
+  /* Lesson Flow Stepper */
+  nav.stage-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .stage-btn {
+    flex-direction: column;
+    padding: 10px 10px;
+    line-height: 1.25;
+  }
+
+  .stage-time {
+    font-size: 0.74rem;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  /* Cards & Layout */
+  .panel {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 22px;
+  }
+
+  .panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px solid var(--surface-alt);
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+  }
+
+  .panel-header h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1.5px solid var(--border);
+    background: var(--surface-alt);
+  }
+
+  .badge.sim { border-color: #2563eb; color: #1d4ed8; background: #eff6ff; }
+  .badge.adult { border-color: #b45309; color: #92400e; background: #fef3c7; }
+  .badge.phys { border-color: #15803d; color: #166534; background: #f0fdf4; }
+
+  body.high-contrast .badge.sim,
+  body.high-contrast .badge.adult,
+  body.high-contrast .badge.phys {
+    background: var(--surface-alt);
+    color: var(--ink);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  figure.photo-card {
+    margin: 0;
+    background: var(--surface-alt);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  figure.photo-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    background: #1e293b;
+  }
+
+  figure.photo-card figcaption {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+
+  .speech-box {
+    background: var(--surface-alt);
+    border-left: 6px solid var(--primary);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 14px 0;
+    font-size: 1.05rem;
+  }
+
+  /* Interactive Bench */
+  .bench-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+
+  .control-group {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .control-label {
+    font-weight: 800;
+    font-size: 0.88rem;
+    margin-right: 4px;
+  }
+
+  .bench-stage-wrap {
+    background: #0f172a;
+    border: 3px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    color: #f8fafc;
+  }
+
+  .bench-svg {
+    width: 100%;
+    max-height: 360px;
+    display: block;
+    border-radius: 10px;
+    background: #111827;
+  }
+
+  .drag-slot {
+    cursor: grab;
+  }
+  .drag-slot:active {
+    cursor: grabbing;
+  }
+
+  .result-banner {
+    margin-top: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--primary);
+    background: var(--surface-alt);
+    font-weight: 700;
+  }
+
+  .trial-list {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .trial-item {
+    background: var(--surface-alt);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  /* Picture Choice Cards */
+  .choice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .choice-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px;
+    text-align: left;
+    background: var(--surface);
+  }
+
+  .choice-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+
+  .choice-card[aria-checked="true"],
+  .choice-card.selected {
+    border-color: var(--primary);
+    background: var(--surface-alt);
+    box-shadow: 0 0 0 3px var(--primary);
+  }
+
+  /* Bansho Board */
+  .bansho-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  .bansho-table th,
+  .bansho-table td {
+    border: 2px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 0.92rem;
+  }
+
+  .bansho-table th {
+    background: var(--surface-alt);
+  }
+
+  /* Assessment */
+  .quiz-item {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: var(--surface);
+  }
+
+  .mastery-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .mastery-pill {
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: var(--surface-alt);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .mastery-pill.passed {
+    border-color: var(--ok);
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+
+  /* Print View */
+  .print-sheet {
+    background: #ffffff;
+    color: #000000;
+    border: 2px solid #000000;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .print-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+  }
+
+  .print-table th,
+  .print-table td {
+    border: 2px solid #000000;
+    padding: 12px;
+    vertical-align: middle;
+  }
+
+  .print-thumb {
+    width: 110px;
+    height: 82px;
+    object-fit: cover;
+    border: 1px solid #333;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .circle-choice {
+    display: inline-block;
+    border: 2px dashed #333;
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin: 4px;
+    font-weight: 700;
+  }
+
+  /* Break Overlay */
+  .break-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.92);
+    color: #ffffff;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 200;
+  }
+
+  .break-modal.open {
+    display: flex;
+  }
+
+  .break-card {
+    background: #1e293b;
+    border: 3px solid #94a3b8;
+    border-radius: 18px;
+    max-width: 560px;
+    padding: 28px;
+    text-align: center;
+  }
+
+  .hidden { display: none !important; }
+
+  @media print {
+    header.site-header, nav.stage-nav, .no-print, .draft-banner {
+      display: none !important;
+    }
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    #stage-print {
+      display: block !important;
+    }
+    .panel {
+      box-shadow: none !important;
+      border: none !important;
+      padding: 0 !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to lesson content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-block">
+      <span class="brand-kicker">My Teacher · Grade 1 Science (Ages 6–7) · Lesson 030 (MT-1-SCI-002 · Cycle 002)</span>
+      <h1 class="brand-title">The Little Light and Sound Laboratory</h1>
+    </div>
+    <div class="utility-bar no-print" role="toolbar" aria-label="Accessibility and session controls">
+      <button type="button" id="btn-pathway" aria-pressed="false" title="Switch between Guided two-choice pathway and Core four-material pathway">Pathway: Core</button>
+      <button type="button" id="btn-contrast" aria-pressed="false">High Contrast</button>
+      <button type="button" id="btn-motion" aria-pressed="false">Reduced Motion</button>
+      <button type="button" id="btn-narrate" aria-pressed="false">Read Aloud: Off</button>
+      <button type="button" id="btn-break">Take a Break</button>
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <div class="draft-banner" role="note">
+    <strong>Draft v0.1.0 (Implementation for Review):</strong> Not founder-approved, tested, or published. Philosophy: <em>Learn · Build · Discover · Enjoy · Master</em>.
+    <br><strong>NGSS Alignment Note:</strong> Primary alignment to <strong>1-PS4-2</strong> (objects in darkness seen only when illuminated) and <strong>1-PS4-3</strong> (effect of placing different materials in a light beam); supplementary partial alignment to <strong>1-PS4-1</strong> (vibrating materials make sound; this lesson does not assess sound making materials vibrate). Full standards mastery requires physical observation evidence labeled separately from digital simulation.
+  </div>
+
+  <!-- Stage Navigation -->
+  <nav class="stage-nav no-print" aria-label="Lesson stages">
+    <button type="button" class="stage-btn active-tab" data-stage="learn" aria-current="step">
+      <span>1. Learn</span>
+      <span class="stage-time">~4 min</span>
+    </button>
+    <button type="button" class="stage-btn" data-stage="hatsumon">
+      <span>2. Hatsumon</span>
+      <span class="stage-time">~3 min</span>
+    </button>
+    <button type="button" class="stage-btn" data-stage="build">
+      <span>3. Build Lab</span>
+      <span class="stage-time">~7 min</span>
+    </button>
+    <button type="button" class="stage-btn" data-stage="discover">
+      <span>4. Discover</span>
+      <span class="stage-time">~5 min</span>
+    </button>
+    <button type="button" class="stage-btn" data-stage="enjoy">
+      <span>5. Enjoy</span>
+      <span class="stage-time">~5 min</span>
+    </button>
+    <button type="button" class="stage-btn" data-stage="master">
+      <span>6. Master &amp; Gallery</span>
+      <span class="stage-time">~8 min</span>
+    </button>
+    <button type="button" class="stage-btn" data-stage="print">
+      <span>7. Print Sheet</span>
+      <span class="stage-time">Offline Key</span>
+    </button>
+  </nav>
+
+  <!-- Live Screen-Reader Region -->
+  <div id="sr-live" class="sr-only" aria-live="polite" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+
+  <!-- =========================================================
+       STAGE 1: LEARN (~4 minutes)
+       ========================================================= -->
+  <section id="stage-learn" class="panel" aria-labelledby="h-learn">
+    <div class="panel-header">
+      <h2 id="h-learn">1. Learn — How Light Helps Us See</h2>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge">~4 minutes</span>
+        <button type="button" class="narrate-section-btn" data-text="Light from a lamp can bounce off a toy and travel into our eyes. Some objects, like a lit lamp, make their own light. A mirror redirects light; it does not make light. Clear plastic lets most light pass through. Wax paper lets some light pass through and scatters it. Cardboard blocks most light. A mirror redirects light.">Listen</button>
+      </div>
+    </div>
+
+    <div class="speech-box">
+      <p style="margin:0;"><strong>Teacher Script:</strong> “Light from a lamp can bounce off a toy and travel into our eyes. Some objects, like a lit lamp, make their own light. A mirror redirects light; it does not make light.”</p>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <figure class="photo-card">
+        <img src="assets/MT-1-SCI-002/toy-lit-room.jpg" alt="A wooden toy bear sitting on a wooden desk in a sunlit room, clearly visible because daylight illuminates it.">
+        <figcaption><strong>Lit Room:</strong> Daylight illuminates the wooden toy bear. Light bounces off the bear into our eyes so we can see it.</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/MT-1-SCI-002/toy-dark-box.jpg" alt="Looking into the viewing opening of a closed cardboard box with a pitch-dark interior where the toy cannot be seen.">
+        <figcaption><strong>Dark Viewing Box:</strong> With no light entering the box, the non-luminous toy cannot be seen in the dark.</figcaption>
+      </figure>
+    </div>
+
+    <h3>Four Materials in a Beam of Light</h3>
+    <p>Compare what happens when we place four different materials in the path of a flashlight beam:</p>
+
+    <div class="grid-4">
+      <figure class="photo-card">
+        <img src="assets/MT-1-SCI-002/beam-clear-plastic.jpg" alt="Flashlight beam passing straight through a clear plastic sheet onto a white card, making a bright spot.">
+        <figcaption><strong>Clear Plastic:</strong> Lets most light pass through.</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/MT-1-SCI-002/beam-wax-paper.jpg" alt="Flashlight beam hitting translucent wax paper and spreading out into a soft, dim glow on the white card behind it.">
+        <figcaption><strong>Wax Paper:</strong> Lets some light pass through and scatters it.</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/MT-1-SCI-002/beam-cardboard.jpg" alt="Brown corrugated cardboard standing in a flashlight beam, blocking the light and casting a dark shadow on the card behind it.">
+        <figcaption><strong>Cardboard:</strong> Blocks most light.</figcaption>
+      </figure>
+      <figure class="photo-card">
+        <img src="assets/MT-1-SCI-002/beam-mirror.jpg" alt="An angled unbreakable mirror placed in a flashlight beam, redirecting the light beam at an angle onto a white card on the table.">
+        <figcaption><strong>Mirror:</strong> Redirects light in a new direction (it does not make light).</figcaption>
+      </figure>
+    </div>
+
+    <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+      <button type="button" class="primary next-stage-btn" data-next="hatsumon">Next: 2. Hatsumon Question →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: HATSUMON (~3 minutes)
+       ========================================================= -->
+  <section id="stage-hatsumon" class="panel hidden" aria-labelledby="h-hatsumon">
+    <div class="panel-header">
+      <h2 id="h-hatsumon">2. Hatsumon — Big Question &amp; Picture Prediction</h2>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="badge">~3 minutes</span>
+        <button type="button" class="narrate-section-btn" data-text="How can we make a shadow puppet show and a gentle sound without speaking? First, choose which material will block the most light to make the clearest shadow.">Listen</button>
+      </div>
+    </div>
+
+    <div class="speech-box">
+      <p style="margin:0;"><strong>Hatsumon:</strong> “How can we make a shadow puppet show and a gentle sound without speaking?”</p>
+    </div>
+
+    <p><strong>Step 1 — Make a Picture Prediction:</strong> Which material will block most of the flashlight beam and make the clearest dark shadow?</p>
+
+    <div class="choice-grid" role="radiogroup" aria-label="Predict which material makes the clearest shadow" id="hatsumon-choices">
+      <button type="button" class="choice-card" role="radio" aria-checked="false" data-val="clear">
+        <img src="assets/MT-1-SCI-002/beam-clear-plastic.jpg" alt="Clear plastic sheet in flashlight beam">
+        <span><strong>Clear Plastic</strong><br>Lets most light pass through</span>
+      </button>
+      <button type="button" class="choice-card" role="radio" aria-checked="false" data-val="wax">
+        <img src="assets/MT-1-SCI-002/beam-wax-paper.jpg" alt="Wax paper sheet in flashlight beam">
+        <span><strong>Wax Paper</strong><br>Scatters dim light</span>
+      </button>
+      <button type="button" class="choice-card" role="radio" aria-checked="false" data-val="card">
+        <img src="assets/MT-1-SCI-002/beam-cardboard.jpg" alt="Cardboard piece in flashlight beam">
+        <span><strong>Cardboard</strong><br>Blocks most light</span>
+      </button>
+    </div>
+
+    <div class="bench-controls">
+      <button type="button" id="btn-hatsumon-reveal" class="primary" disabled>Reveal Model Result</button>
+    </div>
+
+    <div id="hatsumon-feedback" class="result-banner hidden" role="status"></div>
+
+    <div style="margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <button type="button" class="next-stage-btn" data-next="learn">← Back: Learn</button>
+      <button type="button" class="primary next-stage-btn" data-next="build">Next: 3. Build Light &amp; Sound Lab →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: BUILD (~7 minutes)
+       ========================================================= -->
+  <section id="stage-build" class="panel hidden" aria-labelledby="h-build">
+    <div class="panel-header">
+      <h2 id="h-build">3. Build — Interactive Light &amp; Sound Bench</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge sim">Evidence Type: Digital Simulation Model</span>
+        <span class="badge">~7 minutes</span>
+      </div>
+    </div>
+
+    <p style="margin-top:0;">Explore each station mode using tap, keyboard, or drag-and-drop. <strong>Note:</strong> Outcomes below are idealized qualitative lesson models (not real lux measurements); real materials vary.</p>
+
+    <!-- Station / Mode Selector -->
+    <div class="bench-controls" role="tablist" aria-label="Laboratory bench modes">
+      <button type="button" role="tab" id="tab-box" aria-selected="true" class="active-tab" data-mode="box">Mode 1: Viewing Box</button>
+      <button type="button" role="tab" id="tab-beam" aria-selected="false" data-mode="beam">Mode 2: Light Beam</button>
+      <button type="button" role="tab" id="tab-shadow" aria-selected="false" data-mode="shadow">Mode 3: Shadow Size</button>
+      <button type="button" role="tab" id="tab-sound" aria-selected="false" data-mode="sound">Mode 4: Gentle Vibration</button>
+    </div>
+
+    <!-- Dynamic Controls per Mode -->
+    <div class="bench-controls" id="bench-mode-controls">
+      <!-- Lamp toggle (shown for light modes) -->
+      <div class="control-group" id="ctrl-lamp-group">
+        <span class="control-label">Lamp:</span>
+        <button type="button" id="btn-lamp-off" aria-pressed="false">Lamp Off</button>
+        <button type="button" id="btn-lamp-on" aria-pressed="true">Lamp On</button>
+      </div>
+
+      <!-- Viewing Box Object -->
+      <div class="control-group" id="ctrl-object-group">
+        <span class="control-label">Inside Box:</span>
+        <button type="button" id="btn-obj-toy" aria-pressed="true">Wooden Toy (Non-Luminous)</button>
+        <button type="button" id="btn-obj-selfLit" aria-pressed="false">Lit Mini-Lamp (Light Source)</button>
+      </div>
+
+      <!-- Beam Material Selector -->
+      <div class="control-group hidden" id="ctrl-material-group">
+        <span class="control-label">Material in Beam:</span>
+        <button type="button" class="mat-btn" data-mat="none" aria-pressed="true">None</button>
+        <button type="button" class="mat-btn" data-mat="clear" aria-pressed="false">Clear Plastic</button>
+        <button type="button" class="mat-btn" data-mat="wax" aria-pressed="false">Wax Paper</button>
+        <button type="button" class="mat-btn" data-mat="card" aria-pressed="false">Cardboard</button>
+        <button type="button" class="mat-btn" data-mat="mirror" aria-pressed="false">Mirror</button>
+      </div>
+
+      <!-- Shadow Puppet Position -->
+      <div class="control-group hidden" id="ctrl-puppet-group">
+        <span class="control-label">Puppet Position (Screen at x = 60 model units):</span>
+        <button type="button" class="pos-btn" data-pos="near" aria-pressed="true">Near Lamp (x = 15)</button>
+        <button type="button" class="pos-btn" data-pos="middle" aria-pressed="false">Middle (x = 30)</button>
+        <button type="button" class="pos-btn" data-pos="far" aria-pressed="false">Far from Lamp (x = 45)</button>
+      </div>
+
+      <!-- Sound Vibration Control -->
+      <div class="control-group hidden" id="ctrl-sound-group">
+        <span class="control-label">Secured Ruler / Wide Band:</span>
+        <button type="button" id="btn-vib-rest" aria-pressed="true">At Rest (Still)</button>
+        <button type="button" id="btn-vib-pluck" aria-pressed="false">Gentle Pluck (Vibrate)</button>
+      </div>
+    </div>
+
+    <!-- Prediction Step before Running Test -->
+    <div class="control-group" style="margin-bottom:14px;width:100%;justify-content:space-between;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+        <span class="control-label">Predict Outcome First:</span>
+        <div id="prediction-buttons" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" id="btn-run-test" class="primary">Run Test</button>
+        <button type="button" id="btn-undo-trial" disabled>Undo</button>
+        <button type="button" id="btn-reset-bench">Reset</button>
+      </div>
+    </div>
+
+    <!-- Accessible Interactive SVG Diagram -->
+    <div class="bench-stage-wrap">
+      <svg id="bench-svg" class="bench-svg" viewBox="0 0 800 320" role="img" aria-labelledby="svg-title svg-desc">
+        <title id="svg-title">Interactive Light and Sound Bench Model</title>
+        <desc id="svg-desc">Diagram showing the selected science setup, rays, and qualitative outcome.</desc>
+        <g id="svg-scene"></g>
+      </svg>
+      <p id="diagram-caption" style="margin:8px 0 0;font-size:0.88rem;color:#cbd5e1;"></p>
+    </div>
+
+    <div id="bench-result" class="result-banner" role="status">
+      Choose a prediction above and press <strong>Run Test</strong> (or drag the material/puppet in the diagram) to observe the model outcome.
+    </div>
+
+    <!-- Trial History (Bansho digital record) -->
+    <div style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:1.05rem;">Recent Model Trials (Bounded History, Max 12)</h3>
+        <button type="button" id="btn-replay-last" disabled>Replay Last Test</button>
+      </div>
+      <ul id="trial-history" class="trial-list" aria-label="Recorded simulation trials"></ul>
+    </div>
+
+    <div style="margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <button type="button" class="next-stage-btn" data-next="hatsumon">← Back: Hatsumon</button>
+      <button type="button" class="primary next-stage-btn" data-next="discover">Next: 4. Hands-On Discover →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 4: DISCOVER (~5 minutes)
+       ========================================================= -->
+  <section id="stage-discover" class="panel hidden" aria-labelledby="h-discover">
+    <div class="panel-header">
+      <h2 id="h-discover">4. Discover — Safe Hands-On Observations</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge phys">Evidence Type: Physical Observation</span>
+        <span class="badge adult">Adult Supervised</span>
+        <span class="badge">~5 minutes</span>
+      </div>
+    </div>
+
+    <div class="draft-banner" role="region" aria-label="Safety rules">
+      <strong>Safety Rules (Adult Supervision Required):</strong>
+      <ul style="margin:6px 0 0;padding-left:20px;">
+        <li>Use a low-power LED flashlight directed at a tabletop, <strong>never into eyes</strong>.</li>
+        <li>Never cover anyone’s face with a box, cloth, or plastic.</li>
+        <li>No lasers, candles, glass mirrors, loud sounds, snapping elastic, or small choking parts.</li>
+        <li>Only an adult may hold an unbreakable acrylic mirror, aiming reflected light onto a tabletop card away from everyone’s eyes.</li>
+      </ul>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <figure class="photo-card">
+        <img src="assets/MT-1-SCI-002/flashlight-mug.jpg" alt="Low-power LED flashlight on a wooden table illuminating a ceramic mug in a dimly lit room.">
+        <figcaption><strong>Tabletop Light Check:</strong> Shine a low-power flashlight onto a tabletop object. Notice how light illuminates the side facing the beam.</figcaption>
+      </figure>
+      <div class="panel" style="margin:0;box-shadow:none;">
+        <h3 style="margin-top:0;">Shoebox &amp; Material Check Steps</h3>
+        <ol style="padding-left:20px;margin-bottom:0;">
+          <li><strong>Shoebox Viewing Box:</strong> Place a large toy inside a shoebox with a small viewing hole and a separate light flap. Look inside with the light flap closed, then with the flashlight shining into the light flap. <em>If stray light leaks in and makes the toy visible, tape the seams or record that limitation below!</em></li>
+          <li><strong>Material Beam Test:</strong> Place clear plastic, wax paper, and cardboard one at a time between the flashlight and a white index card.</li>
+          <li><strong>Adult Mirror Demonstration:</strong> An adult holds an unbreakable mirror in the beam and aims the redirected light spot onto a card on the table.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Record Physical Observation Cards (Neriage & Bansho) -->
+    <h3>Record Your Real Physical Observations (Neriage &amp; Bansho Board)</h3>
+    <p>Tap what you <strong>actually saw</strong> in your real test—even if stray light or room brightness made your observation differ from the idealized computer model.</p>
+
+    <div class="grid-2">
+      <div class="control-group" style="flex-direction:column;align-items:stretch;">
+        <span class="control-label">1. Real Viewing Box Observation:</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="obs-btn" data-obs-key="box" data-val="Dark when blocked; visible when lit" aria-pressed="false">Dark when blocked; visible when lit</button>
+          <button type="button" class="obs-btn" data-obs-key="box" data-val="Dimly visible when blocked (stray light leak)" aria-pressed="false">Dimly visible (stray light leak)</button>
+          <button type="button" class="obs-btn" data-obs-key="box" data-val="Adult demonstration observed" aria-pressed="false">Adult demonstration observed</button>
+        </div>
+      </div>
+
+      <div class="control-group" style="flex-direction:column;align-items:stretch;">
+        <span class="control-label">2. Real Beam Materials Observation:</span>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" class="obs-btn" data-obs-key="beam" data-val="Clear bright, wax dim, cardboard blocked" aria-pressed="false">Clear bright, wax dim, cardboard blocked</button>
+          <button type="button" class="obs-btn" data-obs-key="beam" data-val="Room light made differences harder to see" aria-pressed="false">Room light made differences subtle</button>
+          <button type="button" class="obs-btn" data-obs-key="beam" data-val="Adult mirror redirection observed" aria-pressed="false">Adult mirror redirection observed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live Bansho Comparison Board -->
+    <div style="margin-top:16px;">
+      <h3 style="margin-bottom:6px;">Bansho Board — Comparing Model &amp; Physical Evidence</h3>
+      <table class="bansho-table" aria-label="Bansho comparison board">
+        <thead>
+          <tr>
+            <th>Investigation</th>
+            <th>Ideal Model Outcome</th>
+            <th>Recorded Observation</th>
+            <th>Evidence Label</th>
+          </tr>
+        </thead>
+        <tbody id="bansho-tbody"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <button type="button" class="next-stage-btn" data-next="build">← Back: Build Lab</button>
+      <button type="button" class="primary next-stage-btn" data-next="enjoy">Next: 5. Enjoy Monozukuri →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 5: ENJOY (~5 minutes)
+       ========================================================= -->
+  <section id="stage-enjoy" class="panel hidden" aria-labelledby="h-enjoy">
+    <div class="panel-header">
+      <h2 id="h-enjoy">5. Enjoy — Monozukuri Shadow Puppet &amp; Gentle Vibration</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge phys">Physical &amp; Adult Demo</span>
+        <span class="badge">~5 minutes</span>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:18px;">
+      <div class="panel" style="margin:0;box-shadow:none;">
+        <h3 style="margin-top:0;">Part A: Make &amp; Kaizen a Paper Shadow Puppet</h3>
+        <ol style="padding-left:20px;">
+          <li><strong>Monozukuri (Make):</strong> Tape a large pre-cut cardboard shape onto a craft stick with adult help.</li>
+          <li><strong>Test Near vs. Far:</strong> Hold the puppet near the flashlight, in the middle, and far from the flashlight (close to the screen).</li>
+          <li><strong>Kaizen (Improve):</strong> Adjust the puppet’s distance to make the shadow larger, then test again!</li>
+        </ol>
+        <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;">
+          <figure class="photo-card">
+            <img src="assets/MT-1-SCI-002/puppet-near.jpg" alt="Paper bird puppet close to flashlight casting a large shadow on the white screen.">
+            <figcaption style="padding:6px;font-size:0.78rem;"><strong>Near Lamp:</strong> Large shadow</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="assets/MT-1-SCI-002/puppet-middle.jpg" alt="Paper bird puppet halfway between flashlight and screen casting a medium shadow.">
+            <figcaption style="padding:6px;font-size:0.78rem;"><strong>Middle:</strong> Medium shadow</figcaption>
+          </figure>
+          <figure class="photo-card">
+            <img src="assets/MT-1-SCI-002/puppet-far.jpg" alt="Paper bird puppet far from flashlight and near screen casting a small shadow.">
+            <figcaption style="padding:6px;font-size:0.78rem;"><strong>Far (Near Screen):</strong> Small shadow</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="panel" style="margin:0;box-shadow:none;">
+        <h3 style="margin-top:0;">Part B: Gentle Sound from Vibrating Material (1-PS4-1 Partial)</h3>
+        <figure class="photo-card" style="margin-bottom:10px;">
+          <img src="assets/MT-1-SCI-002/ruler-vibration-adult.jpg" alt="An adult hand holding a wooden ruler firmly against a desk edge while the overhanging tip vibrates gently.">
+          <figcaption><strong>Adult-Supervised Vibration:</strong> An adult holds a wooden ruler firmly on a desk edge (or secures a wide latex-free elastic band around a sturdy container) and gives a gentle pluck.</figcaption>
+        </figure>
+        <ul style="padding-left:20px;margin:0;font-size:0.9rem;">
+          <li><strong>Latex-Allergy Safe Option:</strong> Use the wooden ruler held firmly on a desk edge by an adult, or a latex-free silicone band.</li>
+          <li><strong>Silent Visual Alternative:</strong> Watch the ruler tip blur back and forth while vibrating, then stop moving when the sound stops.</li>
+          <li><strong>Scope Note:</strong> This shows vibrating materials make sound (1-PS4-1). It does not test sound making other objects vibrate.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="control-group" style="justify-content:space-between;width:100%;">
+      <span class="control-label">Record Hands-On Evidence:</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="obs-btn" data-obs-key="puppet" data-val="Child tested puppet near & far" aria-pressed="false">Child tested puppet near &amp; far</button>
+        <button type="button" class="obs-btn" data-obs-key="sound" data-val="Child observed gentle vibration" aria-pressed="false">Child observed gentle vibration</button>
+        <button type="button" class="obs-btn" data-obs-key="sound" data-val="Adult ruler demonstration observed" aria-pressed="false">Adult ruler demo observed</button>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <button type="button" class="next-stage-btn" data-next="discover">← Back: Discover</button>
+      <button type="button" class="primary next-stage-btn" data-next="master">Next: 6. Mastery Check &amp; Gallery →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 6: MASTER & GALLERY (~8 minutes)
+       ========================================================= -->
+  <section id="stage-master" class="panel hidden" aria-labelledby="h-master">
+    <div class="panel-header">
+      <h2 id="h-master">6. Master — Independent Competency Check &amp; Museum Gallery</h2>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="badge">~8 minutes</span>
+        <span class="badge" id="active-form-badge">Assessment Form A</span>
+      </div>
+    </div>
+
+    <p>Pass all <strong>four independent competencies</strong> (Knowledge, Application, Problem Solving, Reflection) to earn the anonymous <strong>Little Light and Sound Scientist</strong> certificate. No timers, scores, or personal names are used.</p>
+
+    <div class="mastery-pills" id="mastery-status-grid">
+      <div class="mastery-pill" id="pill-knowledge">1. Knowledge: Pending</div>
+      <div class="mastery-pill" id="pill-application">2. Application: Pending</div>
+      <div class="mastery-pill" id="pill-problemSolving">3. Problem Solving: Pending</div>
+      <div class="mastery-pill" id="pill-reflection">4. Reflection: Pending</div>
+    </div>
+
+    <div id="assessment-container"></div>
+
+    <div class="bench-controls">
+      <button type="button" id="btn-submit-assessment" class="primary">Submit Answers</button>
+      <button type="button" id="btn-switch-form" class="hidden">Try Fresh Form B After Review</button>
+    </div>
+
+    <div id="assessment-feedback" class="result-banner hidden" role="status"></div>
+
+    <!-- Standards Evidence Status -->
+    <div id="standards-evidence-box" class="speech-box" style="margin-top:16px;"></div>
+
+    <!-- Certificate & Museum Exhibit -->
+    <div id="certificate-section" class="panel hidden" style="border-color:var(--ok);background:var(--ok-bg);margin-top:18px;">
+      <h3 style="margin-top:0;color:var(--ok);">Certificate Earned: Little Light and Sound Scientist</h3>
+      <p>Issued anonymously and stored locally on this device. No personal names or identifiers are collected.</p>
+      <div class="bench-controls">
+        <button type="button" id="btn-download-cert" class="primary">Download Anonymous Certificate (SVG)</button>
+        <button type="button" id="btn-download-exhibit">Download Museum Exhibit Card (SVG)</button>
+      </div>
+    </div>
+
+    <!-- Museum Exhibit: The Gallery of Light and Sound -->
+    <div class="panel" style="margin-top:20px;background:var(--surface-alt);">
+      <div class="panel-header">
+        <h3 style="margin:0;">Museum Exhibit: The Gallery of Light and Sound (Local Only)</h3>
+        <span class="badge">Private · Anonymous · Local</span>
+      </div>
+      <p style="margin-top:0;font-size:0.9rem;">Anonymous paired observation cards and shadow scale diagram. Every artifact is labeled by evidence source.</p>
+      <div id="gallery-cards" class="grid-2"></div>
+
+      <!-- Anonymous Learning Passport Export / Import -->
+      <details style="margin-top:16px;">
+        <summary style="font-weight:700;cursor:pointer;min-height:48px;display:flex;align-items:center;">Anonymous Local Learning Passport (Optional Backup / Validation)</summary>
+        <div style="padding-top:10px;font-size:0.88rem;">
+          <p>Stores only bounded enumerated competency flags and lesson ID (<code>MT-1-SCI-002</code>) in <code>localStorage</code>. Imported files are schema-validated, size-capped (&le; 8 KB), reject unknown fields, and mark imported records as <em>unverified self-reported evidence</em>.</p>
+          <div class="bench-controls">
+            <button type="button" id="btn-export-passport">Export Anonymous Passport JSON</button>
+            <label for="import-passport-file" class="btn" style="cursor:pointer;">Import Passport JSON</label>
+            <input type="file" id="import-passport-file" accept=".json,application/json" class="hidden">
+            <button type="button" id="btn-clear-passport">Clear Local Data</button>
+          </div>
+          <div id="passport-msg" role="status" style="font-weight:700;margin-top:6px;"></div>
+        </div>
+      </details>
+    </div>
+
+    <div style="margin-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <button type="button" class="next-stage-btn" data-next="enjoy">← Back: Enjoy</button>
+      <button type="button" class="primary next-stage-btn" data-next="print">Next: 7. Printable Activity Sheet →</button>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 7: PRINTABLE ACTIVITY & TEACHER KEY
+       ========================================================= -->
+  <section id="stage-print" class="panel hidden" aria-labelledby="h-print">
+    <div class="panel-header no-print">
+      <h2 id="h-print">7. Printable Student Observation Sheet &amp; Teacher Key</h2>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="btn-print-now" class="primary">Print Sheet</button>
+        <button type="button" class="next-stage-btn" data-next="learn">← Back to Start</button>
+      </div>
+    </div>
+
+    <div class="print-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #000;padding-bottom:8px;">
+        <h3 style="margin:0;">My Teacher · Grade 1 Science Observation Sheet</h3>
+        <span style="font-size:0.85rem;">Lesson MT-1-SCI-002 (Anonymous · No Name Needed)</span>
+      </div>
+      <p style="font-size:0.9rem;margin:8px 0 12px;"><strong>Directions (Adult may read aloud without giving answers):</strong> Test each setup and circle the picture words that match what you observe.</p>
+
+      <table class="print-table">
+        <thead>
+          <tr>
+            <th style="width:28%;">What We Tested</th>
+            <th style="width:44%;">Circle What You Observed</th>
+            <th style="width:28%;">Evidence Source (Check One)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <img src="assets/MT-1-SCI-002/toy-dark-box.jpg" alt="Dark viewing box" class="print-thumb">
+              <strong>Row 1: Viewing Box</strong><br>Lamp Off vs. Lamp On
+            </td>
+            <td>
+              <div><strong>When Lamp is OFF:</strong><br>
+                <span class="circle-choice">Visible</span> <span class="circle-choice">Not Visible</span>
+              </div>
+              <div style="margin-top:6px;"><strong>When Lamp is ON:</strong><br>
+                <span class="circle-choice">Visible</span> <span class="circle-choice">Not Visible</span>
+              </div>
+            </td>
+            <td>
+              [ ] Child Physical Test<br>
+              [ ] Adult Demo<br>
+              [ ] Computer Model
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img src="assets/MT-1-SCI-002/beam-cardboard.jpg" alt="Materials in light beam" class="print-thumb">
+              <strong>Row 2: Light Beam Materials</strong><br>Clear Plastic · Wax Paper · Cardboard
+            </td>
+            <td>
+              <div><strong>Clear Plastic:</strong> <span class="circle-choice">Bright</span> <span class="circle-choice">Dim</span> <span class="circle-choice">Dark</span></div>
+              <div><strong>Wax Paper:</strong> <span class="circle-choice">Bright</span> <span class="circle-choice">Dim</span> <span class="circle-choice">Dark</span></div>
+              <div><strong>Cardboard:</strong> <span class="circle-choice">Bright</span> <span class="circle-choice">Dim</span> <span class="circle-choice">Dark</span></div>
+            </td>
+            <td>
+              [ ] Child Physical Test<br>
+              [ ] Adult Demo<br>
+              [ ] Computer Model
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img src="assets/MT-1-SCI-002/puppet-near.jpg" alt="Shadow puppet near and far" class="print-thumb">
+              <strong>Row 3: Shadow Puppet</strong><br>Near Lamp vs. Far from Lamp
+            </td>
+            <td>
+              <div><strong>Puppet NEAR Lamp:</strong><br>
+                <span class="circle-choice">Larger Shadow</span> <span class="circle-choice">Smaller Shadow</span>
+              </div>
+              <div style="margin-top:6px;"><strong>Puppet FAR from Lamp:</strong><br>
+                <span class="circle-choice">Larger Shadow</span> <span class="circle-choice">Smaller Shadow</span>
+              </div>
+            </td>
+            <td>
+              [ ] Child Physical Test<br>
+              [ ] Adult Demo<br>
+              [ ] Computer Model
+            </td>
+          </tr>
+          <tr>
+            <td>
+              <img src="assets/MT-1-SCI-002/ruler-vibration-adult.jpg" alt="Ruler held on desk vibrating" class="print-thumb">
+              <strong>Row 4: Ruler or Wide Band</strong><br>Still vs. Gently Plucked
+            </td>
+            <td>
+              <div><strong>Before Plucking:</strong><br>
+                <span class="circle-choice">Moving</span> <span class="circle-choice">Still</span>
+              </div>
+              <div style="margin-top:6px;"><strong>Right After Gentle Pluck:</strong><br>
+                <span class="circle-choice">Moving</span> <span class="circle-choice">Still</span>
+              </div>
+            </td>
+            <td>
+              [ ] Child Physical Test<br>
+              [ ] Adult Demo<br>
+              [ ] Computer Model
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="border-top:2px dashed #000;padding-top:10px;font-size:0.85rem;">
+        <strong>Teacher &amp; Family Key (Ideal Model Outcomes — Accept Accurate Real Observations):</strong>
+        <ul style="margin:6px 0 0;padding-left:20px;">
+          <li><strong>Row 1:</strong> Lamp Off = <em>Not Visible</em> (ideal dark box); Lamp On = <em>Visible</em>. Accept <em>Visible</em> when off if stray room light leaked into the shoebox and note the box limitation.</li>
+          <li><strong>Row 2:</strong> Clear Plastic = <em>Bright</em>; Wax Paper = <em>Dim</em> (scattered); Cardboard = <em>Dark</em> (shadow).</li>
+          <li><strong>Row 3:</strong> Puppet Near Lamp = <em>Larger Shadow</em>; Puppet Far from Lamp = <em>Smaller Shadow</em>.</li>
+          <li><strong>Row 4:</strong> Before Plucking = <em>Still</em>; Right After Gentle Pluck = <em>Moving</em> (vibrating while making sound, then returning to <em>Still</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Break Modal -->
+<div id="break-modal" class="break-modal" role="dialog" aria-modal="true" aria-labelledby="break-title">
+  <div class="break-card">
+    <h2 id="break-title" style="margin-top:0;">Lab Paused — Take a Rest</h2>
+    <p>You can rest your eyes, stretch, or finish the second half of the lesson in another session. Your progress on this device is kept locally without any personal information.</p>
+    <button type="button" id="btn-resume" class="primary" style="margin-top:12px;">Resume Lesson</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Bounded Enumerated State matching prompt specification
+  const state = {
+    station: "light", // "light" | "sound"
+    mode: "box",      // "box" | "beam" | "shadow" | "sound"
+    lamp: true,       // boolean
+    object: "toy",    // "toy" | "selfLit"
+    material: "none", // "none" | "clear" | "wax" | "card" | "mirror"
+    puppetPosition: "near", // "near" | "middle" | "far"
+    prediction: null, // null | enum string
+    result: null,     // null | enum string
+    vibration: "rest",// "rest" | "gentlePluck"
+    trials: [],       // bounded array max 12
+    pathway: "core",  // "core" | "guided"
+    narrate: false,
+    physicalObs: {
+      box: null,
+      beam: null,
+      puppet: null,
+      sound: null
+    },
+    assessmentForm: "A", // "A" | "B"
+    competencies: {
+      knowledge: false,
+      application: false,
+      problemSolving: false,
+      reflection: false
+    },
+    importedUnverified: false
+  };
+
+  const MAX_TRIALS = 12;
+  const STORAGE_KEY = "mt_1_sci_002_passport_v1";
+
+  const VALID_ENUMS = {
+    station: ["light", "sound"],
+    object: ["toy", "selfLit"],
+    material: ["none", "clear", "wax", "card", "mirror"],
+    puppetPosition: ["near", "middle", "far"],
+    vibration: ["rest", "gentlePluck"]
+  };
+
+  // Safe localStorage wrapper
+  function safeStorageGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+  function safeStorageSet(key, val) {
+    try {
+      window.localStorage.setItem(key, val);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function safeStorageRemove(key) {
+    try {
+      window.localStorage.removeItem(key);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Screen-reader announcements and strictly on-device narration only.
+  const srLive = document.getElementById("sr-live");
+  function localSpeechVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    try {
+      return window.speechSynthesis.getVoices().find(voice => voice && voice.localService === true) || null;
+    } catch (e) {
+      return null;
+    }
+  }
+  function speakLocally(text) {
+    const voice = localSpeechVoice();
+    if (!voice) return false;
+    try {
+      const synth = window.speechSynthesis;
+      synth.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.voice = voice;
+      utter.rate = 0.92;
+      synth.speak(utter);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+  function announce(text) {
+    if (srLive) {
+      srLive.textContent = "";
+      window.setTimeout(() => { srLive.textContent = text; }, 30);
+    }
+    if (state.narrate) speakLocally(text);
+  }
+
+  // Utility toggles: Pathway, Contrast, Reduced Motion, Narration, Break
+  const btnPathway = document.getElementById("btn-pathway");
+  btnPathway.addEventListener("click", () => {
+    state.pathway = state.pathway === "core" ? "guided" : "core";
+    const isGuided = state.pathway === "guided";
+    btnPathway.setAttribute("aria-pressed", String(isGuided));
+    btnPathway.textContent = isGuided ? "Pathway: Guided (2 Choices)" : "Pathway: Core";
+    applyPathwayFilter();
+    announce("Switched to " + (isGuided ? "Guided two-choice pathway" : "Core pathway"));
+  });
+
+  function applyPathwayFilter() {
+    const isGuided = state.pathway === "guided";
+    // In guided pathway, simplify material buttons to Clear Plastic vs Cardboard
+    document.querySelectorAll(".mat-btn").forEach(btn => {
+      const m = btn.dataset.mat;
+      if (isGuided && (m === "wax" || m === "mirror" || m === "none")) {
+        btn.classList.add("hidden");
+      } else {
+        btn.classList.remove("hidden");
+      }
+    });
+    if (isGuided && (state.material === "wax" || state.material === "mirror" || state.material === "none")) {
+      state.material = "clear";
+      syncControlButtons();
+    }
+    // In guided pathway, simplify puppet positions to Near vs Far
+    document.querySelectorAll(".pos-btn").forEach(btn => {
+      const p = btn.dataset.pos;
+      if (isGuided && p === "middle") {
+        btn.classList.add("hidden");
+      } else {
+        btn.classList.remove("hidden");
+      }
+    });
+    if (isGuided && state.puppetPosition === "middle") {
+      state.puppetPosition = "near";
+      syncControlButtons();
+    }
+    renderPredictionOptions();
+    renderBenchSVG();
+  }
+
+  document.getElementById("btn-contrast").addEventListener("click", function () {
+    const active = document.body.classList.toggle("high-contrast");
+    this.setAttribute("aria-pressed", String(active));
+    announce(active ? "High contrast enabled" : "High contrast disabled");
+  });
+
+  document.getElementById("btn-motion").addEventListener("click", function () {
+    const active = document.body.classList.toggle("reduced-motion");
+    this.setAttribute("aria-pressed", String(active));
+    announce(active ? "Reduced motion enabled" : "Reduced motion disabled");
+  });
+
+  document.getElementById("btn-narrate").addEventListener("click", function () {
+    state.narrate = !state.narrate;
+    this.setAttribute("aria-pressed", String(state.narrate));
+    this.textContent = state.narrate ? "Read Aloud: On" : "Read Aloud: Off";
+    if (!state.narrate && "speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+    }
+    announce(state.narrate ? "Local read aloud turned on" : "Local read aloud turned off");
+  });
+
+  document.querySelectorAll(".narrate-section-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const txt = btn.dataset.text || "";
+      speakLocally(txt);
+      if (srLive) srLive.textContent = txt;
+    });
+  });
+
+  const breakModal = document.getElementById("break-modal");
+  document.getElementById("btn-break").addEventListener("click", () => {
+    breakModal.classList.add("open");
+    document.getElementById("btn-resume").focus();
+  });
+  document.getElementById("btn-resume").addEventListener("click", () => {
+    breakModal.classList.remove("open");
+    document.getElementById("btn-break").focus();
+  });
+
+  // Stage Navigation
+  const stages = ["learn", "hatsumon", "build", "discover", "enjoy", "master", "print"];
+  function showStage(stageName) {
+    stages.forEach(s => {
+      const sec = document.getElementById("stage-" + s);
+      if (sec) sec.classList.toggle("hidden", s !== stageName);
+    });
+    document.querySelectorAll(".stage-btn").forEach(b => {
+      const isCurrent = b.dataset.stage === stageName;
+      b.classList.toggle("active-tab", isCurrent);
+      if (isCurrent) b.setAttribute("aria-current", "step");
+      else b.removeAttribute("aria-current");
+    });
+    if (stageName === "discover") renderBanshoBoard();
+    if (stageName === "master") {
+      renderAssessment();
+      renderGallery();
+      updateStandardsBox();
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  document.querySelectorAll(".stage-btn").forEach(btn => {
+    btn.addEventListener("click", () => showStage(btn.dataset.stage));
+  });
+  document.querySelectorAll(".next-stage-btn").forEach(btn => {
+    btn.addEventListener("click", () => showStage(btn.dataset.next));
+  });
+
+  // Stage 2: Hatsumon Picture Prediction
+  let hatsumonChoice = null;
+  const hatsumonCards = document.querySelectorAll("#hatsumon-choices .choice-card");
+  const btnHatsumonReveal = document.getElementById("btn-hatsumon-reveal");
+  const hatsumonFeedback = document.getElementById("hatsumon-feedback");
+
+  hatsumonCards.forEach(card => {
+    card.addEventListener("click", () => {
+      hatsumonChoice = card.dataset.val;
+      hatsumonCards.forEach(c => c.setAttribute("aria-checked", String(c === card)));
+      btnHatsumonReveal.disabled = false;
+      hatsumonFeedback.classList.add("hidden");
+    });
+  });
+
+  btnHatsumonReveal.addEventListener("click", () => {
+    if (!hatsumonChoice) return;
+    let msg = "";
+    if (hatsumonChoice === "card") {
+      msg = "Model Result: Cardboard blocks most light, forming the darkest, clearest shadow! Next, test how moving a puppet changes shadow size, and how gentle vibration makes sound without speaking.";
+    } else if (hatsumonChoice === "wax") {
+      msg = "Model Result: You predicted Wax Paper. In the model, wax paper lets some light pass through and scatters it (making a dim patch), while Cardboard blocks most light to form the clearest shadow.";
+    } else {
+      msg = "Model Result: You predicted Clear Plastic. In the model, clear plastic lets most light pass right through, while Cardboard blocks most light to form the clearest shadow.";
+    }
+    hatsumonFeedback.textContent = msg;
+    hatsumonFeedback.classList.remove("hidden");
+    announce(msg);
+  });
+
+  // =========================================================
+  // STAGE 3: INTERACTIVE LIGHT & SOUND BENCH
+  // =========================================================
+  function resetPredictionAndResult() {
+    state.prediction = null;
+    state.result = null;
+    renderPredictionOptions();
+    const resBox = document.getElementById("bench-result");
+    resBox.innerHTML = "Conditions updated. Choose a prediction above and press <strong>Run Test</strong>.";
+  }
+
+  function setBenchMode(mode) {
+    state.mode = mode;
+    state.station = mode === "sound" ? "sound" : "light";
+    document.querySelectorAll('[role="tab"]').forEach(t => {
+      const sel = t.dataset.mode === mode;
+      t.setAttribute("aria-selected", String(sel));
+      t.classList.toggle("active-tab", sel);
+    });
+    document.getElementById("ctrl-lamp-group").classList.toggle("hidden", mode === "sound");
+    document.getElementById("ctrl-object-group").classList.toggle("hidden", mode !== "box");
+    document.getElementById("ctrl-material-group").classList.toggle("hidden", mode !== "beam");
+    document.getElementById("ctrl-puppet-group").classList.toggle("hidden", mode !== "shadow");
+    document.getElementById("ctrl-sound-group").classList.toggle("hidden", mode !== "sound");
+    resetPredictionAndResult();
+    renderBenchSVG();
+  }
+
+  document.querySelectorAll('[role="tab"]').forEach(tab => {
+    tab.addEventListener("click", () => setBenchMode(tab.dataset.mode));
+  });
+
+  function syncControlButtons() {
+    document.getElementById("btn-lamp-off").setAttribute("aria-pressed", String(!state.lamp));
+    document.getElementById("btn-lamp-on").setAttribute("aria-pressed", String(state.lamp));
+    document.getElementById("btn-obj-toy").setAttribute("aria-pressed", String(state.object === "toy"));
+    document.getElementById("btn-obj-selfLit").setAttribute("aria-pressed", String(state.object === "selfLit"));
+    document.querySelectorAll(".mat-btn").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.mat === state.material));
+    });
+    document.querySelectorAll(".pos-btn").forEach(b => {
+      b.setAttribute("aria-pressed", String(b.dataset.pos === state.puppetPosition));
+    });
+    document.getElementById("btn-vib-rest").setAttribute("aria-pressed", String(state.vibration === "rest"));
+    document.getElementById("btn-vib-pluck").setAttribute("aria-pressed", String(state.vibration === "gentlePluck"));
+  }
+
+  document.getElementById("btn-lamp-off").addEventListener("click", () => {
+    state.lamp = false; syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+  });
+  document.getElementById("btn-lamp-on").addEventListener("click", () => {
+    state.lamp = true; syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+  });
+  document.getElementById("btn-obj-toy").addEventListener("click", () => {
+    state.object = "toy"; syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+  });
+  document.getElementById("btn-obj-selfLit").addEventListener("click", () => {
+    state.object = "selfLit"; syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+  });
+  document.querySelectorAll(".mat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.material = btn.dataset.mat;
+      syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+    });
+  });
+  document.querySelectorAll(".pos-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.puppetPosition = btn.dataset.pos;
+      syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+    });
+  });
+  document.getElementById("btn-vib-rest").addEventListener("click", () => {
+    state.vibration = "rest"; syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+  });
+  document.getElementById("btn-vib-pluck").addEventListener("click", () => {
+    state.vibration = "gentlePluck"; syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+  });
+
+  function getPredictionChoicesForMode() {
+    if (state.mode === "box") {
+      return [
+        { id: "visible", label: "Visible" },
+        { id: "notVisible", label: "Not Visible" }
+      ];
+    }
+    if (state.mode === "beam") {
+      if (state.pathway === "guided") {
+        return [
+          { id: "bright", label: "Bright Light Passes Through" },
+          { id: "dark", label: "Blocked / Dark Shadow" }
+        ];
+      }
+      return [
+        { id: "noBeam", label: "No Incident Beam" },
+        { id: "bright", label: "Bright Transmitted Patch" },
+        { id: "dim", label: "Diffuse Dim Patch" },
+        { id: "dark", label: "Dark Shadow Behind" },
+        { id: "redirected", label: "Redirected Beam" }
+      ];
+    }
+    if (state.mode === "shadow") {
+      if (state.pathway === "guided") {
+        return [
+          { id: "largeShadow", label: "Larger Shadow (16 units)" },
+          { id: "smallShadow", label: "Smaller Shadow (5.33 units)" }
+        ];
+      }
+      return [
+        { id: "noShadow", label: "No Shadow (Lamp Off)" },
+        { id: "largeShadow", label: "Larger Shadow (16 model units)" },
+        { id: "mediumShadow", label: "Medium Shadow (8 model units)" },
+        { id: "smallShadow", label: "Smaller Shadow (5.33 model units)" }
+      ];
+    }
+    return [
+      { id: "silentStill", label: "Still & No Sound" },
+      { id: "vibrateSound", label: "Vibrates & Makes Gentle Sound" }
+    ];
+  }
+
+  function renderPredictionOptions() {
+    const container = document.getElementById("prediction-buttons");
+    container.innerHTML = "";
+    const choices = getPredictionChoicesForMode();
+    choices.forEach(ch => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = ch.label;
+      b.setAttribute("aria-pressed", String(state.prediction === ch.id));
+      b.addEventListener("click", () => {
+        state.prediction = ch.id;
+        renderPredictionOptions();
+      });
+      container.appendChild(b);
+    });
+  }
+
+  function computeModelOutcome() {
+    if (state.mode === "box") {
+      // Idealized no-stray-light box rules
+      if (state.object === "selfLit") {
+        return {
+          code: "visible",
+          summary: "Visible: The self-lit mini-lamp emits its own light, so it can be seen even when the room lamp is off."
+        };
+      }
+      if (state.lamp) {
+        return {
+          code: "visible",
+          summary: "Visible: Light from the lamp illuminates the non-luminous toy and bounces into our eyes."
+        };
+      }
+      return {
+        code: "notVisible",
+        summary: "Not Visible: Under the idealized no-stray-light box assumption, a non-luminous toy cannot be seen when the lamp is off."
+      };
+    }
+
+    if (state.mode === "beam") {
+      if (!state.lamp) {
+        return {
+          code: "noBeam",
+          summary: "No Incident Beam: With the lamp off, no light beam travels toward the material or screen."
+        };
+      }
+      const map = {
+        none: { code: "bright", summary: "Bright Transmitted Patch: With no material in the path, the full beam reaches the screen." },
+        clear: { code: "bright", summary: "Bright Transmitted Patch: Clear plastic lets most light pass straight through onto the screen." },
+        wax: { code: "dim", summary: "Diffuse, Dim Patch: Wax paper lets some light pass through and scatters it across a wider, dimmer patch." },
+        card: { code: "dark", summary: "Dark Region Behind It: Cardboard blocks most light, leaving a dark shadow region behind it." },
+        mirror: { code: "redirected", summary: "Redirected Beam & Reduced Transmitted Patch: The mirror redirects the beam to a new angle and blocks straight-through light." }
+      };
+      return map[state.material];
+    }
+
+    if (state.mode === "shadow") {
+      if (!state.lamp) {
+        return {
+          code: "noShadow",
+          summary: "No Shadow: With the lamp off, no light rays reach the puppet or screen."
+        };
+      }
+      // Point-source model: lamp x=0, screen x=60, puppet height=4
+      // x=15 -> 4*(60/15)=16; x=30 -> 4*(60/30)=8; x=45 -> 4*(60/45)=5.33
+      const posMap = {
+        near: {
+          code: "largeShadow",
+          units: "16",
+          summary: "Larger Shadow (16 model units): Puppet at x = 15 (near lamp at x = 0, screen at x = 60, puppet height 4 units). Real lamps have width and can produce softer shadow edges."
+        },
+        middle: {
+          code: "mediumShadow",
+          units: "8",
+          summary: "Medium Shadow (8 model units): Puppet at x = 30 (halfway between lamp x = 0 and screen x = 60, puppet height 4 units). Real lamps have width and can produce softer shadow edges."
+        },
+        far: {
+          code: "smallShadow",
+          units: "5.33",
+          summary: "Smaller Shadow (~5.33 model units): Puppet at x = 45 (far from lamp x = 0, close to screen x = 60, puppet height 4 units). Real lamps have width and can produce softer shadow edges."
+        }
+      };
+      return posMap[state.puppetPosition];
+    }
+
+    // Sound mode
+    if (state.vibration === "gentlePluck") {
+      return {
+        code: "vibrateSound",
+        summary: "Vibrating & Gentle Sound: Gently plucking the secured ruler or wide band makes it vibrate back and forth and produce a gentle sound, before coming back to rest."
+      };
+    }
+    return {
+      code: "silentStill",
+      summary: "At Rest (Still): When the ruler or wide band is still and not vibrating, it makes no sound."
+    };
+  }
+
+  function runBenchTest(isReplay) {
+    const outcome = computeModelOutcome();
+    state.result = outcome.code;
+
+    const predObj = getPredictionChoicesForMode().find(c => c.id === state.prediction);
+    const predText = predObj ? predObj.label : "No prediction selected";
+    const matchText = state.prediction
+      ? (state.prediction === outcome.code ? "Prediction matched the model!" : "Prediction differed from the model—compare why!")
+      : "Tip: Try picking a prediction first before testing.";
+
+    const resBox = document.getElementById("bench-result");
+    resBox.innerHTML = `<div>[Digital Model Result] ${outcome.summary}</div><div style="margin-top:4px;font-size:0.9rem;color:var(--primary);">Your Prediction: ${predText} · ${matchText}</div>`;
+
+    if (!isReplay) {
+      const record = {
+        mode: state.mode,
+        lamp: state.lamp,
+        object: state.object,
+        material: state.material,
+        puppetPosition: state.puppetPosition,
+        vibration: state.vibration,
+        prediction: predText,
+        resultSummary: outcome.summary
+      };
+      state.trials.unshift(record);
+      if (state.trials.length > MAX_TRIALS) state.trials.pop();
+      renderTrialHistory();
+    }
+    renderBenchSVG();
+    announce(outcome.summary + " " + matchText);
+  }
+
+  document.getElementById("btn-run-test").addEventListener("click", () => runBenchTest(false));
+
+  document.getElementById("btn-undo-trial").addEventListener("click", () => {
+    if (state.trials.length > 0) {
+      state.trials.shift();
+      renderTrialHistory();
+      announce("Removed last trial from history.");
+    }
+  });
+
+  document.getElementById("btn-replay-last").addEventListener("click", () => {
+    if (state.trials.length === 0) return;
+    const last = state.trials[0];
+    state.mode = last.mode;
+    state.lamp = last.lamp;
+    state.object = last.object;
+    state.material = last.material;
+    state.puppetPosition = last.puppetPosition;
+    state.vibration = last.vibration;
+    setBenchMode(last.mode);
+    syncControlButtons();
+    runBenchTest(true);
+  });
+
+  document.getElementById("btn-reset-bench").addEventListener("click", () => {
+    state.lamp = true;
+    state.object = "toy";
+    state.material = "none";
+    state.puppetPosition = "near";
+    state.vibration = "rest";
+    state.prediction = null;
+    state.result = null;
+    syncControlButtons();
+    resetPredictionAndResult();
+    renderBenchSVG();
+    announce("Bench reset to starting state.");
+  });
+
+  function renderTrialHistory() {
+    const ul = document.getElementById("trial-history");
+    ul.innerHTML = "";
+    document.getElementById("btn-undo-trial").disabled = state.trials.length === 0;
+    document.getElementById("btn-replay-last").disabled = state.trials.length === 0;
+
+    state.trials.forEach((t, idx) => {
+      const li = document.createElement("li");
+      li.className = "trial-item";
+      li.innerHTML = `<span><strong>#${state.trials.length - idx} [${t.mode.toUpperCase()}]</strong> Pred: ${t.prediction}</span><span>${t.resultSummary}</span>`;
+      ul.appendChild(li);
+    });
+  }
+
+  // Interactive SVG Rendering + Pointer Drag Support
+  function renderBenchSVG() {
+    const scene = document.getElementById("svg-scene");
+    const caption = document.getElementById("diagram-caption");
+    if (!scene) return;
+
+    if (state.mode === "box") {
+      const boxFill = state.lamp ? "#fef3c7" : "#090d16";
+      const showBear = state.lamp || state.object === "selfLit";
+      const objLabel = state.object === "toy" ? "Non-Luminous Toy Bear" : "Self-Lit Mini-Lamp";
+      scene.innerHTML = `
+        <rect x="40" y="30" width="720" height="260" rx="16" fill="#1e293b" stroke="#64748b" stroke-width="3"/>
+        <rect x="230" y="55" width="380" height="210" rx="12" fill="${boxFill}" stroke="#94a3b8" stroke-width="3"/>
+        <text x="420" y="46" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">Idealized Viewing Box (No Stray Light)</text>
+        <!-- Lamp on top -->
+        <rect x="380" y="55" width="80" height="22" rx="6" fill="${state.lamp ? "#facc15" : "#475569"}"/>
+        <text x="420" y="96" fill="${state.lamp ? "#78350f" : "#94a3b8"}" font-size="14" font-weight="bold" text-anchor="middle">Room Lamp: ${state.lamp ? "ON" : "OFF"}</text>
+        ${state.lamp ? '<polygon points="390,77 450,77 520,250 320,250" fill="rgba(250,204,21,0.28)"/>' : ''}
+        <!-- Object inside -->
+        ${showBear ? (
+          state.object === "toy"
+            ? '<circle cx="420" cy="175" r="24" fill="#b45309"/><circle cx="403" cy="156" r="9" fill="#b45309"/><circle cx="437" cy="156" r="9" fill="#b45309"/><ellipse cx="420" cy="222" rx="32" ry="34" fill="#92400e"/><text x="420" y="218" fill="#fff" font-size="13" font-weight="bold" text-anchor="middle">TOY</text>'
+            : '<circle cx="420" cy="195" r="36" fill="rgba(250,204,21,0.35)"/><circle cx="420" cy="195" r="20" fill="#fde047" stroke="#ca8a04" stroke-width="3"/><text x="420" y="242" fill="#facc15" font-size="14" font-weight="bold" text-anchor="middle">SELF-LIT LAMP</text>'
+        ) : '<text x="420" y="185" fill="#64748b" font-size="16" font-weight="bold" text-anchor="middle">Darkness — Toy Not Visible</text>'}
+        <!-- Eye / Viewing Port on Left -->
+        <rect x="130" y="142" width="100" height="36" fill="#334155"/>
+        <ellipse cx="110" cy="160" rx="26" ry="16" fill="#f8fafc" stroke="#38bdf8" stroke-width="3"/>
+        <circle cx="116" cy="160" r="8" fill="#0f172a"/>
+        <text x="110" y="198" fill="#e2e8f0" font-size="14" font-weight="bold" text-anchor="middle">Viewing Port</text>
+        ${showBear ? '<line x1="385" y1="180" x2="142" y2="160" stroke="#facc15" stroke-width="3" stroke-dasharray="7,5"/><text x="275" y="152" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">Light to Eye</text>' : ''}
+      `;
+      caption.textContent = `Viewing Box Mode · Lamp: ${state.lamp ? "ON" : "OFF"} · Object: ${objLabel}.`;
+      return;
+    }
+
+    if (state.mode === "beam") {
+      const matX = 390;
+      let matVisual = "";
+      let afterBeam = "";
+      let screenPatch = '<rect x="692" y="80" width="16" height="160" fill="#475569"/>';
+
+      if (state.material === "clear") {
+        matVisual = `<rect x="${matX}" y="85" width="12" height="150" fill="rgba(186,230,253,0.45)" stroke="#7dd3fc" stroke-width="3"/>`;
+        if (state.lamp) {
+          afterBeam = `<polygon points="${matX+12},125 692,105 692,215 ${matX+12},195" fill="rgba(253,224,71,0.48)"/>`;
+          screenPatch = `<rect x="692" y="105" width="16" height="110" fill="#fef08a"/>`;
+        }
+      } else if (state.material === "wax") {
+        matVisual = `<rect x="${matX}" y="85" width="14" height="150" fill="rgba(241,245,249,0.85)" stroke="#cbd5e1" stroke-width="3"/>`;
+        if (state.lamp) {
+          afterBeam = `<polygon points="${matX+14},125 692,75 692,245 ${matX+14},195" fill="rgba(253,224,71,0.20)"/>`;
+          screenPatch = `<rect x="692" y="85" width="16" height="150" fill="#94a3b8"/>`;
+        }
+      } else if (state.material === "card") {
+        matVisual = `<rect x="${matX}" y="85" width="18" height="150" fill="#b45309" stroke="#f59e0b" stroke-width="2"/>`;
+        if (state.lamp) {
+          afterBeam = `<polygon points="${matX+18},125 692,105 692,215 ${matX+18},195" fill="rgba(2,6,23,0.75)"/>`;
+          screenPatch = `<rect x="692" y="105" width="16" height="110" fill="#1e293b"/>`;
+        }
+      } else if (state.material === "mirror") {
+        matVisual = `<line x1="${matX-14}" y1="95" x2="${matX+24}" y2="225" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/>`;
+        if (state.lamp) {
+          afterBeam = `<polygon points="${matX+6},160 560,295 495,295" fill="rgba(253,224,71,0.48)"/>
+                       <rect x="485" y="292" width="85" height="12" fill="#fef08a"/>
+                       <text x="528" y="284" fill="#fde047" font-size="13" font-weight="bold" text-anchor="middle">Redirected Beam</text>`;
+          screenPatch = `<rect x="692" y="105" width="16" height="110" fill="#334155"/>`;
+        }
+      } else if (state.lamp) {
+        afterBeam = `<polygon points="${matX},125 692,105 692,215 ${matX},195" fill="rgba(253,224,71,0.52)"/>`;
+        screenPatch = `<rect x="692" y="105" width="16" height="110" fill="#fef08a"/>`;
+      }
+
+      const matLabels = { none: "No Material", clear: "Clear Plastic", wax: "Wax Paper", card: "Cardboard", mirror: "Mirror" };
+      scene.innerHTML = `
+        <!-- Flashlight at left -->
+        <rect x="45" y="142" width="90" height="36" rx="8" fill="#475569"/>
+        <polygon points="135,142 162,130 162,190 135,178" fill="#64748b"/>
+        <rect x="162" y="132" width="8" height="56" fill="${state.lamp ? "#fef08a" : "#1e293b"}"/>
+        <text x="102" y="212" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">Lamp: ${state.lamp ? "ON" : "OFF"}</text>
+        <!-- Incident beam -->
+        ${state.lamp ? `<polygon points="170,134 ${matX},125 ${matX},195 170,186" fill="rgba(253,224,71,0.52)"/>` : ''}
+        ${afterBeam}
+        <!-- Material Slot -->
+        <g id="drag-material" class="drag-slot" tabindex="0" role="slider" aria-label="Material in beam (press Left or Right arrow to cycle material)">
+          ${matVisual}
+          <text x="${matX+6}" y="72" fill="#f8fafc" font-size="15" font-weight="bold" text-anchor="middle">${matLabels[state.material]}</text>
+        </g>
+        <!-- Screen at right -->
+        <rect x="690" y="65" width="22" height="190" fill="#cbd5e1"/>
+        ${screenPatch}
+        <text x="701" y="278" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="middle">White Screen</text>
+      `;
+      caption.textContent = `Light Beam Mode · Lamp: ${state.lamp ? "ON" : "OFF"} · Material: ${matLabels[state.material]}. Tip: Use Left/Right arrow keys on the material or tap buttons above.`;
+      attachSvgKeyboardDrag();
+      return;
+    }
+
+    if (state.mode === "shadow") {
+      // Point source at x0 = 100 (model x=0), Screen at xS = 700 (model x=60)
+      // Scale: 10 px per model unit
+      const x0 = 100;
+      const xS = 700;
+      const yC = 160;
+      const posUnit = state.puppetPosition === "near" ? 15 : (state.puppetPosition === "middle" ? 30 : 45);
+      const px = x0 + posUnit * 10; // 250, 400, 550
+      // Puppet height = 4 model units -> 40 px half-height = 20 px
+      const halfPuppetPx = 20;
+      // Projected shadow height = 4 * (60 / posUnit) -> 16, 8, 5.33 model units -> half-height = 80, 40, 26.67 px
+      const shadowUnits = (4 * (60 / posUnit));
+      const halfShadowPx = halfPuppetPx * (60 / posUnit);
+
+      scene.innerHTML = `
+        <!-- Scale ruler along bottom -->
+        <line x1="${x0}" y1="285" x2="${xS}" y2="285" stroke="#94a3b8" stroke-width="2"/>
+        <text x="${x0}" y="305" fill="#cbd5e1" font-size="13" text-anchor="middle">x = 0 (Lamp)</text>
+        <text x="250" y="305" fill="#cbd5e1" font-size="13" text-anchor="middle">x = 15</text>
+        <text x="400" y="305" fill="#cbd5e1" font-size="13" text-anchor="middle">x = 30</text>
+        <text x="550" y="305" fill="#cbd5e1" font-size="13" text-anchor="middle">x = 45</text>
+        <text x="${xS}" y="305" fill="#cbd5e1" font-size="13" text-anchor="middle">x = 60 (Screen)</text>
+
+        <!-- Point-source Lamp -->
+        <circle cx="${x0}" cy="${yC}" r="14" fill="${state.lamp ? "#fde047" : "#475569"}" stroke="#f59e0b" stroke-width="3"/>
+        <text x="${x0}" y="132" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">Point Lamp</text>
+
+        <!-- Screen (Fixed Scale) -->
+        <rect x="${xS}" y="45" width="22" height="230" fill="${state.lamp ? "#f8fafc" : "#334155"}" stroke="#94a3b8" stroke-width="2"/>
+
+        ${state.lamp ? `
+          <!-- Light Cone & Bounding Rays -->
+          <polygon points="${x0},${yC} ${xS},${yC - halfShadowPx} ${xS},${yC + halfShadowPx}" fill="rgba(253,224,71,0.22)"/>
+          <line x1="${x0}" y1="${yC}" x2="${xS}" y2="${yC - halfShadowPx}" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <line x1="${x0}" y1="${yC}" x2="${xS}" y2="${yC + halfShadowPx}" stroke="#fde047" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <!-- Projected Shadow Bar -->
+          <rect x="${xS}" y="${yC - halfShadowPx}" width="22" height="${halfShadowPx * 2}" fill="#0f172a"/>
+          <text x="${xS - 14}" y="${yC - halfShadowPx - 8}" fill="#fde047" font-size="14" font-weight="bold" text-anchor="end">Shadow: ${shadowUnits.toFixed(posUnit === 45 ? 2 : 0)} model units</text>
+        ` : ''}
+
+        <!-- Draggable Puppet (height = 4 model units) -->
+        <g id="drag-puppet" class="drag-slot" tabindex="0" role="slider" aria-valuemin="15" aria-valuemax="45" aria-valuenow="${posUnit}" aria-label="Puppet position in model units (drag or press Left/Right arrow)">
+          <rect x="${px - 8}" y="${yC - halfPuppetPx}" width="16" height="${halfPuppetPx * 2}" rx="4" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+          <line x1="${px}" y1="${yC + halfPuppetPx}" x2="${px}" y2="275" stroke="#cbd5e1" stroke-width="4"/>
+          <text x="${px}" y="${yC - halfPuppetPx - 10}" fill="#fef3c7" font-size="14" font-weight="bold" text-anchor="middle">Puppet (4 units) at x=${posUnit}</text>
+        </g>
+      `;
+      caption.textContent = `Simplified Point-Source Model · Screen fixed at x = 60 model units · Puppet height = 4 model units · Shadow = ${state.lamp ? shadowUnits.toFixed(posUnit === 45 ? 2 : 0) + " model units" : "None (lamp off)"}.`;
+      attachSvgKeyboardDrag();
+      return;
+    }
+
+    // Sound mode
+    const vib = state.vibration === "gentlePluck";
+    scene.innerHTML = `
+      <rect x="60" y="175" width="340" height="110" rx="8" fill="#78350f" stroke="#b45309" stroke-width="3"/>
+      <text x="230" y="235" fill="#fef3c7" font-size="16" font-weight="bold" text-anchor="middle">Sturdy Desk Surface</text>
+      <!-- Adult Hand Clamp -->
+      <rect x="260" y="128" width="110" height="34" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <text x="315" y="118" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">Adult Hand Holds Firmly</text>
+      <!-- Wooden Ruler -->
+      <rect x="190" y="162" width="210" height="13" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+      ${vib ? `
+        <polygon points="400,162 660,126 660,139 400,175" fill="rgba(250,204,21,0.35)"/>
+        <polygon points="400,162 660,198 660,211 400,175" fill="rgba(250,204,21,0.35)"/>
+        <rect x="400" y="162" width="260" height="13" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+        <path d="M 680 130 Q 705 168 680 206" fill="none" stroke="#38bdf8" stroke-width="4"/>
+        <path d="M 702 118 Q 735 168 702 218" fill="none" stroke="#38bdf8" stroke-width="3"/>
+        <text x="540" y="95" fill="#fde047" font-size="17" font-weight="bold" text-anchor="middle">Vibrating Back &amp; Forth → Gentle Sound!</text>
+      ` : `
+        <rect x="400" y="162" width="260" height="13" fill="#eab308" stroke="#ca8a04" stroke-width="2"/>
+        <text x="540" y="135" fill="#cbd5e1" font-size="16" font-weight="bold" text-anchor="middle">At Rest (Still) — Silent</text>
+      `}
+    `;
+    caption.textContent = `Vibration Station · Ruler is ${vib ? "vibrating after a gentle pluck and making sound" : "still at rest"}.`;
+  }
+
+  function attachSvgKeyboardDrag() {
+    const svg = document.getElementById("bench-svg");
+    const dragPuppet = document.getElementById("drag-puppet");
+    const dragMat = document.getElementById("drag-material");
+
+    if (dragPuppet) {
+      dragPuppet.addEventListener("keydown", (e) => {
+        const order = state.pathway === "guided" ? ["near", "far"] : ["near", "middle", "far"];
+        const idx = order.indexOf(state.puppetPosition);
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          e.preventDefault();
+          state.puppetPosition = order[Math.min(order.length - 1, idx + 1)];
+          syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+          e.preventDefault();
+          state.puppetPosition = order[Math.max(0, idx - 1)];
+          syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+        }
+      });
+
+      let dragging = false;
+      dragPuppet.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        dragPuppet.setPointerCapture(e.pointerId);
+      });
+      dragPuppet.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const rect = svg.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / rect.width) * 800;
+        let nextPos = "middle";
+        if (state.pathway === "guided") {
+          nextPos = svgX < 400 ? "near" : "far";
+        } else {
+          if (svgX < 325) nextPos = "near";
+          else if (svgX < 475) nextPos = "middle";
+          else nextPos = "far";
+        }
+        if (nextPos !== state.puppetPosition) {
+          state.puppetPosition = nextPos;
+          syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+        }
+      });
+      dragPuppet.addEventListener("pointerup", () => { dragging = false; });
+    }
+
+    if (dragMat) {
+      dragMat.addEventListener("keydown", (e) => {
+        const order = state.pathway === "guided" ? ["clear", "card"] : ["none", "clear", "wax", "card", "mirror"];
+        const idx = order.indexOf(state.material);
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+          e.preventDefault();
+          state.material = order[(idx + 1) % order.length];
+          syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+        } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+          e.preventDefault();
+          state.material = order[(idx - 1 + order.length) % order.length];
+          syncControlButtons(); resetPredictionAndResult(); renderBenchSVG();
+        }
+      });
+    }
+  }
+
+  // =========================================================
+  // STAGE 4 & 5: PHYSICAL OBSERVATIONS & BANSHO BOARD
+  // =========================================================
+  document.querySelectorAll(".obs-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.obsKey;
+      const val = btn.dataset.val;
+      state.physicalObs[key] = val;
+      document.querySelectorAll(`.obs-btn[data-obs-key="${key}"]`).forEach(b => {
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
+      renderBanshoBoard();
+      savePassportToLocal();
+      announce("Recorded physical observation: " + val);
+    });
+  });
+
+  function getEvidenceLabel(obsText) {
+    if (!obsText) return '<span class="badge">Not Recorded Yet</span>';
+    if (obsText.toLowerCase().includes("adult")) {
+      return '<span class="badge adult">Adult Demonstration</span>';
+    }
+    return '<span class="badge phys">Child Physical Observation</span>';
+  }
+
+  function renderBanshoBoard() {
+    const tbody = document.getElementById("bansho-tbody");
+    if (!tbody) return;
+    const rows = [
+      {
+        inv: "Viewing Box (Dark vs. Lit)",
+        model: "Not visible when lamp off; visible when lamp on",
+        obs: state.physicalObs.box || "Pending physical check"
+      },
+      {
+        inv: "Materials in Light Beam",
+        model: "Clear: bright · Wax: dim · Cardboard: dark · Mirror: redirected",
+        obs: state.physicalObs.beam || "Pending physical check"
+      },
+      {
+        inv: "Shadow Puppet Distance",
+        model: "Near lamp: larger shadow · Far from lamp: smaller shadow",
+        obs: state.physicalObs.puppet || "Pending physical check"
+      },
+      {
+        inv: "Vibrating Ruler / Wide Band",
+        model: "Vibrates back and forth when plucked to make gentle sound",
+        obs: state.physicalObs.sound || "Pending physical check"
+      }
+    ];
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><strong>${r.inv}</strong></td>
+        <td>${r.model}</td>
+        <td>${r.obs}</td>
+        <td>${getEvidenceLabel(state.physicalObs.box && r.inv.includes("Viewing") ? state.physicalObs.box :
+               state.physicalObs.beam && r.inv.includes("Materials") ? state.physicalObs.beam :
+               state.physicalObs.puppet && r.inv.includes("Shadow") ? state.physicalObs.puppet :
+               state.physicalObs.sound && r.inv.includes("Vibrating") ? state.physicalObs.sound : null)}</td>
+      </tr>
+    `).join("");
+  }
+
+  // =========================================================
+  // STAGE 6: TWO FRESH ASSESSMENT FORMS & MASTERY TRACKING
+  // =========================================================
+  const ASSESSMENT_BANK = {
+    A: [
+      {
+        comp: "knowledge",
+        title: "1. Knowledge (Seeing in Darkness)",
+        prompt: "When is a wooden toy inside an ideal dark viewing box visible to our eyes?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/toy-lit-room.jpg", text: "When the lamp is ON so light illuminates the toy and reaches our eyes." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/toy-dark-box.jpg", text: "When the box is completely dark because our eyes send out light beams." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/ruler-vibration-adult.jpg", text: "Only when a wooden ruler is plucked on a desk." }
+        ]
+      },
+      {
+        comp: "application",
+        title: "2. Application (Blocking Light for a Shadow)",
+        prompt: "You want to block most of the flashlight beam to make a clear dark shadow. Which material should you choose?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/beam-cardboard.jpg", text: "Cardboard, because it blocks most of the light." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/beam-clear-plastic.jpg", text: "Clear plastic, because letting all light pass through makes the darkest shadow." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/flashlight-mug.jpg", text: "Turn the flashlight off so the room gets brighter." }
+        ]
+      },
+      {
+        comp: "problemSolving",
+        title: "3. Problem Solving (Fair Test Comparison)",
+        prompt: "How should we compare wax paper and clear plastic in a fair light beam test?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/beam-wax-paper.jpg", text: "Keep the lamp and white screen in the same place and change only the material." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/puppet-near.jpg", text: "Move the lamp, move the screen, and switch materials all at the same time." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/toy-dark-box.jpg", text: "Close the viewing box lid so no light reaches either material." }
+        ]
+      },
+      {
+        comp: "reflection",
+        title: "4. Reflection (Evidence-Based Claim)",
+        prompt: "Which observation statement best uses evidence from our investigation?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/beam-wax-paper.jpg", text: "I saw less light on the screen behind wax paper than behind clear plastic (or noted real room light limits)." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/beam-mirror.jpg", text: "Wax paper and mirrors make their own battery power inside the paper." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/puppet-far.jpg", text: "Shadows are made of heavy blue paint on the wall." }
+        ]
+      }
+    ],
+    B: [
+      {
+        comp: "knowledge",
+        title: "1. Knowledge (Light Sources vs. Non-Luminous Objects)",
+        prompt: "Why can a glowing mini-lamp model be seen inside an otherwise dark viewing box?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/flashlight-mug.jpg", text: "Because a lit lamp is a light source that emits its own light." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/toy-dark-box.jpg", text: "Because every object glows in total darkness without any light source." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/beam-cardboard.jpg", text: "Because cardboard makes light pass faster." }
+        ]
+      },
+      {
+        comp: "application",
+        title: "2. Application (Letting Light Pass Through)",
+        prompt: "You need a window cover for your viewing box that lets most light pass through onto the toy. Which should you pick?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/beam-clear-plastic.jpg", text: "Clear plastic, because it lets most light pass through." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/beam-cardboard.jpg", text: "Thick cardboard, because opaque paper lets all light pass through." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/ruler-vibration-adult.jpg", text: "A vibrating ruler held on the desk edge." }
+        ]
+      },
+      {
+        comp: "problemSolving",
+        title: "3. Problem Solving (Changing Shadow Size)",
+        prompt: "With the lamp and screen fixed in place, how do you make the shadow puppet’s shadow larger in our model?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/puppet-near.jpg", text: "Move the puppet nearer to the lamp while keeping the screen fixed." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/puppet-far.jpg", text: "Move the puppet far from the lamp and right against the screen." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/toy-lit-room.jpg", text: "Paint the puppet yellow so it stops blocking light." }
+        ]
+      },
+      {
+        comp: "reflection",
+        title: "4. Reflection (Vibrating Material Evidence)",
+        prompt: "What did our observation (or adult demonstration) show about the ruler or wide elastic band?",
+        options: [
+          { id: "correct", img: "assets/MT-1-SCI-002/ruler-vibration-adult.jpg", text: "It vibrated back and forth right after a gentle pluck while making sound, and later stopped." },
+          { id: "misconception", img: "assets/MT-1-SCI-002/beam-clear-plastic.jpg", text: "It stayed completely frozen and never moved while making sound." },
+          { id: "unrelated", img: "assets/MT-1-SCI-002/beam-mirror.jpg", text: "It redirected a flashlight beam into a dark box." }
+        ]
+      }
+    ]
+  };
+
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  let selectedAnswers = {};
+
+  function renderAssessment() {
+    const container = document.getElementById("assessment-container");
+    const badge = document.getElementById("active-form-badge");
+    badge.textContent = "Assessment Form " + state.assessmentForm;
+    selectedAnswers = {};
+    container.innerHTML = "";
+
+    const items = ASSESSMENT_BANK[state.assessmentForm];
+    items.forEach((item, idx) => {
+      const alreadyPassed = state.competencies[item.comp];
+      const div = document.createElement("div");
+      div.className = "quiz-item";
+      const shuffled = shuffleArray(item.options);
+
+      let optionsHtml = shuffled.map(opt => `
+        <button type="button" class="choice-card quiz-opt-btn" role="radio" aria-checked="false" data-comp="${item.comp}" data-opt="${opt.id}">
+          <img src="${opt.img}" alt="">
+          <span>${opt.text}</span>
+        </button>
+      `).join("");
+
+      div.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 style="margin:0 0 6px;font-size:1.1rem;">${item.title}</h3>
+          ${alreadyPassed ? '<span class="badge phys">Competency Passed</span>' : '<span class="badge">Needs Independent Pass</span>'}
+        </div>
+        <p style="margin:0 0 10px;">${item.prompt}</p>
+        <div class="choice-grid" role="radiogroup" aria-label="${item.title}">
+          ${optionsHtml}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+
+    container.querySelectorAll(".quiz-opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const comp = btn.dataset.comp;
+        const opt = btn.dataset.opt;
+        selectedAnswers[comp] = opt;
+        container.querySelectorAll(`.quiz-opt-btn[data-comp="${comp}"]`).forEach(b => {
+          b.setAttribute("aria-checked", String(b === btn));
+        });
+      });
+    });
+
+    updateMasteryPills();
+  }
+
+  function updateMasteryPills() {
+    const labels = {
+      knowledge: "1. Knowledge",
+      application: "2. Application",
+      problemSolving: "3. Problem Solving",
+      reflection: "4. Reflection"
+    };
+    Object.keys(labels).forEach(k => {
+      const el = document.getElementById("pill-" + k);
+      const passed = state.competencies[k];
+      el.classList.toggle("passed", passed);
+      el.textContent = labels[k] + (passed ? ": Passed" : ": Pending");
+    });
+
+    const allPassed = Object.values(state.competencies).every(Boolean);
+    document.getElementById("certificate-section").classList.toggle("hidden", !allPassed);
+    updateStandardsBox();
+  }
+
+  function updateStandardsBox() {
+    const box = document.getElementById("standards-evidence-box");
+    const hasPhysical = Boolean(state.physicalObs.box || state.physicalObs.beam || state.physicalObs.puppet || state.physicalObs.sound);
+    const allDigital = Object.values(state.competencies).every(Boolean);
+
+    if (allDigital && hasPhysical) {
+      box.innerHTML = `<strong>Standards Evidence Status (1-PS4-2, 1-PS4-3, partial 1-PS4-1):</strong> Digital competencies passed AND hands-on physical/adult observation evidence recorded. ${state.importedUnverified ? "<em>(Note: Imported passport records are marked unverified self-reported evidence.)</em>" : ""}`;
+    } else if (allDigital && !hasPhysical) {
+      box.innerHTML = `<strong>Standards Evidence Status — Full Physical Evidence Pending:</strong> All 4 digital competencies are passed! However, a digital quiz alone is not full performance-expectation proof. Please complete at least one hands-on physical observation (or adult demonstration) in <em>Discover</em> or <em>Enjoy</em>.`;
+    } else {
+      box.innerHTML = `<strong>Standards Evidence Status:</strong> Digital competency evidence in progress (${Object.values(state.competencies).filter(Boolean).length}/4 passed). Physical observation evidence: ${hasPhysical ? "Recorded" : "Pending (adult demonstration available)"}.`;
+    }
+  }
+
+  document.getElementById("btn-submit-assessment").addEventListener("click", () => {
+    const items = ASSESSMENT_BANK[state.assessmentForm];
+    const fb = document.getElementById("assessment-feedback");
+    const btnSwitch = document.getElementById("btn-switch-form");
+
+    let missed = [];
+    items.forEach(item => {
+      if (state.competencies[item.comp]) return;
+      const chosen = selectedAnswers[item.comp];
+      if (chosen === "correct") {
+        state.competencies[item.comp] = true;
+      } else {
+        missed.push(item.title);
+      }
+    });
+
+    updateMasteryPills();
+    savePassportToLocal();
+
+    if (missed.length === 0) {
+      fb.textContent = "All four competencies passed! Your anonymous Little Light and Sound Scientist certificate is ready below.";
+      fb.classList.remove("hidden");
+      btnSwitch.classList.add("hidden");
+      announce(fb.textContent);
+    } else {
+      fb.innerHTML = `Passed ${4 - missed.length} of 4 competencies. Needs review on: <strong>${missed.join(", ")}</strong>. Review the Learn or Build bench, then switch to a fresh alternate form (we never immediately repeat the missed item).`;
+      fb.classList.remove("hidden");
+      btnSwitch.classList.remove("hidden");
+      announce("Some competencies need review. Try the fresh alternate form after a quick replay.");
+    }
+  });
+
+  document.getElementById("btn-switch-form").addEventListener("click", () => {
+    state.assessmentForm = state.assessmentForm === "A" ? "B" : "A";
+    document.getElementById("assessment-feedback").classList.add("hidden");
+    document.getElementById("btn-switch-form").classList.add("hidden");
+    renderAssessment();
+    announce("Loaded fresh assessment Form " + state.assessmentForm);
+  });
+
+  // Museum Exhibit: The Gallery of Light and Sound
+  function renderGallery() {
+    const grid = document.getElementById("gallery-cards");
+    if (!grid) return;
+    const boxObs = state.physicalObs.box || "Not yet recorded (complete in Discover)";
+    const beamObs = state.physicalObs.beam || "Not yet recorded (complete in Discover)";
+    const soundObs = state.physicalObs.sound || "Not yet recorded (complete in Enjoy)";
+
+    grid.innerHTML = `
+      <div class="panel" style="margin:0;box-shadow:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong>Card 1: Light &amp; Materials Observation</strong>
+          ${getEvidenceLabel(state.physicalObs.beam || state.physicalObs.box)}
+        </div>
+        <p style="font-size:0.88rem;margin:8px 0;"><strong>Viewing Box:</strong> ${boxObs}</p>
+        <p style="font-size:0.88rem;margin:0;"><strong>Light Beam Materials:</strong> ${beamObs}</p>
+      </div>
+      <div class="panel" style="margin:0;box-shadow:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong>Card 2: Point-Source Shadow Scale &amp; Sound</strong>
+          <span class="badge sim">Simulation Diagram</span>
+        </div>
+        <svg viewBox="0 0 360 110" width="100%" role="img" aria-label="Shadow scale comparison diagram showing 16 units at x=15, 8 units at x=30, and 5.33 units at x=45" style="background:#0f172a;border-radius:8px;margin-top:8px;">
+          <circle cx="24" cy="55" r="8" fill="#fde047"/>
+          <line x1="24" y1="55" x2="320" y2="15" stroke="#fde047" stroke-dasharray="4,3"/>
+          <line x1="24" y1="55" x2="320" y2="95" stroke="#fde047" stroke-dasharray="4,3"/>
+          <rect x="98" y="45" width="6" height="20" fill="#f59e0b"/>
+          <rect x="172" y="45" width="6" height="20" fill="#f59e0b"/>
+          <rect x="246" y="45" width="6" height="20" fill="#f59e0b"/>
+          <rect x="320" y="10" width="10" height="90" fill="#f8fafc"/>
+          <rect x="320" y="15" width="10" height="80" fill="#1e293b"/>
+          <text x="180" y="104" fill="#cbd5e1" font-size="10" text-anchor="middle">x=15 → 16u · x=30 → 8u · x=45 → 5.33u (Model Units)</text>
+        </svg>
+        <p style="font-size:0.86rem;margin:6px 0 0;"><strong>Sound Observation:</strong> ${soundObs}</p>
+      </div>
+    `;
+  }
+
+  // Download Anonymous Certificate & Exhibit SVG
+  function triggerSvgDownload(filename, svgMarkup) {
+    const blob = new Blob([svgMarkup], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  document.getElementById("btn-download-cert").addEventListener("click", () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520">
+      <rect width="800" height="520" fill="#f6f4ef"/>
+      <rect x="24" y="24" width="752" height="472" rx="18" fill="#ffffff" stroke="#145388" stroke-width="6"/>
+      <text x="400" y="88" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" fill="#145388" text-anchor="middle">MY TEACHER · GRADE 1 SCIENCE (MT-1-SCI-002)</text>
+      <text x="400" y="155" font-family="system-ui, sans-serif" font-size="36" font-weight="bold" fill="#16202a" text-anchor="middle">Little Light and Sound Scientist</text>
+      <text x="400" y="210" font-family="system-ui, sans-serif" font-size="18" fill="#425263" text-anchor="middle">Anonymous Local Achievement Certificate · Learn · Build · Discover · Enjoy · Master</text>
+      <text x="400" y="275" font-family="system-ui, sans-serif" font-size="17" fill="#146c43" font-weight="bold" text-anchor="middle">Passed: Knowledge · Application · Problem Solving · Reflection</text>
+      <text x="400" y="330" font-family="system-ui, sans-serif" font-size="15" fill="#425263" text-anchor="middle">NGSS Alignment: 1-PS4-2, 1-PS4-3, and supplementary 1-PS4-1</text>
+      <text x="400" y="430" font-family="system-ui, sans-serif" font-size="14" fill="#64748b" text-anchor="middle">Issued locally without personal identifiers or network transmission.</text>
+    </svg>`;
+    triggerSvgDownload("MT-1-SCI-002-Certificate.svg", svg);
+  });
+
+  document.getElementById("btn-download-exhibit").addEventListener("click", () => {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="480" viewBox="0 0 800 480">
+      <rect width="800" height="480" fill="#0f172a"/>
+      <rect x="20" y="20" width="760" height="440" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="4"/>
+      <text x="400" y="68" font-family="system-ui, sans-serif" font-size="24" font-weight="bold" fill="#f8fafc" text-anchor="middle">The Gallery of Light and Sound · Exhibit Card</text>
+      <text x="400" y="102" font-family="system-ui, sans-serif" font-size="15" fill="#94a3b8" text-anchor="middle">Anonymous Local Artifact · Lesson MT-1-SCI-002</text>
+      <text x="60" y="160" font-family="system-ui, sans-serif" font-size="16" fill="#fde047">• Clear plastic transmits bright light; wax paper scatters dim light; cardboard blocks light.</text>
+      <text x="60" y="205" font-family="system-ui, sans-serif" font-size="16" fill="#fde047">• Mirror redirects light beam without making its own light.</text>
+      <text x="60" y="250" font-family="system-ui, sans-serif" font-size="16" fill="#fde047">• Point-source shadow model: x=15 (16u), x=30 (8u), x=45 (5.33u) on screen at x=60.</text>
+      <text x="60" y="295" font-family="system-ui, sans-serif" font-size="16" fill="#fde047">• Gently plucked ruler or band vibrates back and forth to make sound.</text>
+      <text x="400" y="415" font-family="system-ui, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">Local-only exhibit card · No personal data stored.</text>
+    </svg>`;
+    triggerSvgDownload("MT-1-SCI-002-Gallery-Card.svg", svg);
+  });
+
+  // =========================================================
+  // ANONYMOUS LOCAL LEARNING PASSPORT (Bounded, Validated, No PII)
+  // =========================================================
+  function buildPassportPayload() {
+    return {
+      schemaVersion: 1,
+      lessonId: "MT-1-SCI-002",
+      competencies: {
+        knowledge: Boolean(state.competencies.knowledge),
+        application: Boolean(state.competencies.application),
+        problemSolving: Boolean(state.competencies.problemSolving),
+        reflection: Boolean(state.competencies.reflection)
+      },
+      award: Object.values(state.competencies).every(Boolean) ? "Little Light and Sound Scientist" : null,
+      evidenceSummary: {
+        hasPhysicalObservation: Boolean(state.physicalObs.box || state.physicalObs.beam || state.physicalObs.puppet || state.physicalObs.sound),
+        unverifiedSelfReport: Boolean(state.importedUnverified)
+      }
+    };
+  }
+
+  function savePassportToLocal() {
+    const payload = JSON.stringify(buildPassportPayload());
+    if (payload.length <= 4096) {
+      safeStorageSet(STORAGE_KEY, payload);
+    }
+  }
+
+  function validateImportedPassport(rawText) {
+    if (typeof rawText !== "string" || rawText.length > 8192) {
+      return { ok: false, error: "Rejected: File exceeds 8 KB maximum size." };
+    }
+    let obj;
+    try {
+      obj = JSON.parse(rawText);
+    } catch (e) {
+      return { ok: false, error: "Rejected: Invalid JSON format." };
+    }
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+      return { ok: false, error: "Rejected: Root must be a JSON object." };
+    }
+    const allowedTop = ["schemaVersion", "lessonId", "competencies", "award", "evidenceSummary"];
+    for (const k of Object.keys(obj)) {
+      if (!allowedTop.includes(k)) {
+        return { ok: false, error: "Rejected: Unexpected field '" + k + "'." };
+      }
+    }
+    if (obj.schemaVersion !== 1 || obj.lessonId !== "MT-1-SCI-002") {
+      return { ok: false, error: "Rejected: Unsupported schemaVersion or lessonId." };
+    }
+    if (!obj.competencies || typeof obj.competencies !== "object" || Array.isArray(obj.competencies)) {
+      return { ok: false, error: "Rejected: Missing competencies object." };
+    }
+    const allowedComps = ["knowledge", "application", "problemSolving", "reflection"];
+    for (const ck of Object.keys(obj.competencies)) {
+      if (!allowedComps.includes(ck) || typeof obj.competencies[ck] !== "boolean") {
+        return { ok: false, error: "Rejected: Invalid competency entry '" + ck + "'." };
+      }
+    }
+    if (obj.award !== null && obj.award !== "Little Light and Sound Scientist") {
+      return { ok: false, error: "Rejected: Invalid award value." };
+    }
+    return { ok: true, data: obj };
+  }
+
+  document.getElementById("btn-export-passport").addEventListener("click", () => {
+    const json = JSON.stringify(buildPassportPayload(), null, 2);
+    const blob = new Blob([json], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "MT-1-SCI-002-Anonymous-Passport.json";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  document.getElementById("import-passport-file").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    const msgEl = document.getElementById("passport-msg");
+    if (!file) return;
+    if (file.size > 8192) {
+      msgEl.textContent = "Rejected: File exceeds 8 KB limit.";
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = validateImportedPassport(String(reader.result || ""));
+      if (!res.ok) {
+        msgEl.textContent = res.error;
+        return;
+      }
+      // Merge deduplicated boolean passes and mark as unverified self-reported evidence
+      ["knowledge", "application", "problemSolving", "reflection"].forEach(k => {
+        state.competencies[k] = Boolean(state.competencies[k] || res.data.competencies[k]);
+      });
+      state.importedUnverified = true;
+      savePassportToLocal();
+      updateMasteryPills();
+      msgEl.textContent = "Imported valid anonymous record (marked as unverified self-reported evidence).";
+    };
+    reader.readAsText(file);
+  });
+
+  document.getElementById("btn-clear-passport").addEventListener("click", () => {
+    safeStorageRemove(STORAGE_KEY);
+    state.competencies = { knowledge: false, application: false, problemSolving: false, reflection: false };
+    state.physicalObs = { box: null, beam: null, puppet: null, sound: null };
+    state.importedUnverified = false;
+    document.querySelectorAll(".obs-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+    updateMasteryPills();
+    renderBanshoBoard();
+    renderGallery();
+    document.getElementById("passport-msg").textContent = "Local anonymous data cleared.";
+  });
+
+  // Load any previously saved local anonymous passport safely
+  (function loadSavedPassport() {
+    const raw = safeStorageGet(STORAGE_KEY);
+    if (!raw) return;
+    const res = validateImportedPassport(raw);
+    if (res.ok) {
+      ["knowledge", "application", "problemSolving", "reflection"].forEach(k => {
+        state.competencies[k] = Boolean(res.data.competencies[k]);
+      });
+      if (res.data.evidenceSummary && res.data.evidenceSummary.unverifiedSelfReport) {
+        state.importedUnverified = true;
+      }
+    }
+  })();
+
+  // Print button
+  document.getElementById("btn-print-now").addEventListener("click", () => window.print());
+
+  // Initialize Bench & Controls
+  syncControlButtons();
+  renderPredictionOptions();
+  renderBenchSVG();
+  renderBanshoBoard();
+  renderGallery();
+})();
+</script>
+</body>
+</html>

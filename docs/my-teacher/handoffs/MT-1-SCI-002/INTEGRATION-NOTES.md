@@ -1,0 +1,8 @@
+# Integration Notes — MT-1-SCI-002
+
+- **Standards:** The official NGSS pages were checked. 1-PS4-2 and 1-PS4-3 are the primary targets. 1-PS4-1 remains partial: this lesson observes that vibration can make sound, but does not fully investigate sound making materials vibrate. The assessment evidence correctly separates physical observation from model-only evidence.
+- **Narration privacy fix:** The handoff described read-aloud as local, but the supplied code spoke with any browser speech voice. The integrated HTML now selects only a voice whose `localService` property is true; it keeps text/screen-reader announcements if no on-device voice is available. This change has not been browser-tested.
+- **Image review:** All 11 supplied JPEGs open at 960×720. Their handoff describes them as procedural NumPy/Pillow 3D renders. Visual inspection shows stylized instructional renders rather than hyper-realistic photography, so the requested visual direction still needs founder review before approval.
+- **Report discrepancy:** Gemini’s TEST-RESULTS lists several image sizes around 39.6–50.9 KB, but the ZIP entries are 65.6–68.5 KiB each. The dimensions match the report; size figures do not. The original report is retained with this discrepancy recorded.
+- **Testing:** Gemini reported static HTML/asset checks. No browser, interaction, screen-reader, or real-device tests were run during repository integration. The narration privacy fix also needs browser verification.
+- **Integration:** The lesson uses a lesson-specific local Passport key. Shared Learning Passport integration remains pending; no shared engine or homepage changes are included.

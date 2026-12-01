@@ -1,0 +1,22 @@
+# ASSET-SOURCES — MT-1-SCI-002
+
+All visual assets for **MT-1-SCI-002: The Little Light and Sound Laboratory** are stored locally in `site/my-teacher/lessons/assets/MT-1-SCI-002/` and loaded via relative paths with zero network dependency.
+
+## Asset Inventory, Provenance & License
+
+| Filename | Dimensions | Description & Lesson Usage | Source & Creation Method | License |
+| :--- | :--- | :--- | :--- | :--- |
+| `toy-lit-room.jpg` | 960×720 | Turned beechwood toy bear on an oak desk in a sunlit room (Learn stage & Form A/B assessment). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `toy-dark-box.jpg` | 960×720 | Viewing opening of a closed corrugated cardboard shoebox showing a dark interior with no light source (Learn, Form A/B, Print sheet). | Original procedural render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `flashlight-mug.jpg` | 960×720 | Low-power LED flashlight shining a beam onto a ceramic mug on a wooden tabletop (Discover stage & Form A/B). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `beam-clear-plastic.jpg` | 960×720 | Clear transparent acrylic/plastic sheet in a flashlight beam transmitting a bright spot onto a white card (Learn, Hatsumon, Form A/B). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `beam-wax-paper.jpg` | 960×720 | Translucent wax paper sheet in a flashlight beam scattering a wide, dim patch onto a white card (Learn, Hatsumon, Form A). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `beam-cardboard.jpg` | 960×720 | Corrugated brown cardboard piece blocking a flashlight beam and casting a dark shadow on a white card (Learn, Hatsumon, Form A/B, Print sheet). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `beam-mirror.jpg` | 960×720 | Angled unbreakable mirror redirecting a flashlight beam onto a white target card on the tabletop (Learn & Form A/B). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `puppet-near.jpg` | 960×720 | Cardboard bird shadow puppet positioned near the flashlight, casting a large shadow on the white screen (Enjoy, Form A/B, Print sheet). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `puppet-middle.jpg` | 960×720 | Cardboard bird shadow puppet positioned halfway between flashlight and screen, casting a medium shadow (Enjoy stage). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `puppet-far.jpg` | 960×720 | Cardboard bird shadow puppet positioned far from the flashlight and close to the screen, casting a small shadow (Enjoy & Form A/B). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+| `ruler-vibration-adult.jpg` | 960×720 | Adult hand holding a wooden ruler firmly flat on a desk edge while the overhanging end vibrates after a gentle pluck (Enjoy, Form A/B, Print sheet). | Original 3D-shaded procedural optical render created for My Teacher (`MT-1-SCI-002`) via Python NumPy/Pillow. | Original project asset — unrestricted project use / CC0-equivalent. |
+
+## Inline Vector Diagrams
+- Interactive Light & Sound Bench diagrams (`#bench-svg`), Gallery shadow scale comparison SVG, and downloadable certificate/exhibit SVGs are generated inline via local JavaScript/SVG without external dependencies.
