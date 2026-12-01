@@ -250,13 +250,17 @@ mastery.addEventListener("submit", event => {
   status.textContent = (4 - missed.length) + " of 4. Review the ideas below and practice before trying again.";
   el("remediation").hidden = false;
   el("reteach").textContent = missed.map(question => question[3]).join(" ");
-  el("extra-practice").textContent = "Trace a grain through the model";
-  el("extra-practice").focus();
+  document.querySelector("[data-remediation]").focus();
 });
-el("extra-practice").addEventListener("click", () => {
-  el("extra-feedback").textContent = "First, the anther holds pollen. Next, the carrier picks some up. Finally, some pollen reaches the stigma of the second flower.";
-  el("retry-mastery").disabled = false;
-});
+for (const button of document.querySelectorAll("[data-remediation]")) {
+  button.addEventListener("click", () => {
+    const correct = button.dataset.remediation === "stigma";
+    el("extra-feedback").textContent = correct
+      ? "Yes. The stigma can receive pollen from the carrier."
+      : "The anther is where this grain starts. Follow the carrier to the next flower and try again.";
+    if (correct) el("retry-mastery").disabled = false;
+  });
+}
 el("retry-mastery").addEventListener("click", () => {
   formIndex = 1 - formIndex;
   el("remediation").hidden = true;
