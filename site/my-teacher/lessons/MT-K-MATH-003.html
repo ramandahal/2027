@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shape Safari | My Teacher</title>
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #edf5f6; color: #15394e; font: 1.125rem/1.55 system-ui, sans-serif; }
+    main { width: min(100% - 2rem, 50rem); margin: 2rem auto; }
+    section { margin-block: 1rem; padding: clamp(1rem, 4vw, 2rem); background: white; border-radius: 1rem; }
+    h1, h2 { line-height: 1.15; }
+    button, select { min-height: 48px; padding: 0.5rem 1rem; font: inherit; color: inherit; background: white; border: 2px solid #176b70; border-radius: 0.65rem; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #995300; outline-offset: 3px; }
+    .choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    [aria-pressed="true"] { background: #d4ebe6; }
+    .picture { display: grid; place-items: center; height: 11rem; margin-block: 1rem; overflow: hidden; }
+    .shape { width: 6.5rem; height: 6.5rem; background: #176b70; }
+    .circle { border-radius: 50%; }
+    .triangle { clip-path: polygon(50% 4%, 96% 91%, 4% 91%); }
+    #explore-feedback, #quiz-feedback { min-height: 2em; }
+  </style>
+<link rel="stylesheet" href="kindergarten-math.css">
+  <script defer src="shape-safari.js"></script>
+</head>
+<body>
+  <main>
+    <nav><a class="library-link" href="../index.html">Back to lesson library</a></nav>
+    <header>
+      <p>Kindergarten Math</p>
+      <h1>Shape Safari</h1>
+      <p>Meet circles, triangles, and squares. Turn them and count their straight sides.</p>
+    </header>
+
+    <section aria-labelledby="explore-heading">
+      <h2 id="explore-heading">Explore the shapes</h2>
+      <div class="choices" id="shapes" role="group" aria-label="Choose a shape">
+        <button type="button" data-shape="circle" aria-pressed="true">Circle</button>
+        <button type="button" data-shape="triangle" aria-pressed="false">Triangle</button>
+        <button type="button" data-shape="square" aria-pressed="false">Square</button>
+      </div>
+      <div class="picture"><div id="explore-shape" class="shape circle" role="img" aria-label="Circle"></div></div>
+      <div class="choices">
+        <button type="button" id="turn">Turn the shape</button>
+        <button type="button" id="reset-shape">Reset shape</button>
+      </div>
+      <p id="explore-feedback" role="status">A circle is round. It has no straight sides and no corners.</p>
+      <p>Look around. Can you find something shaped like one of these? A wheel, a triangular sign, and a square tile are places to start.</p>
+    </section>
+
+    <section aria-labelledby="practice-heading">
+      <h2 id="practice-heading">Check what you know</h2>
+      <p id="question"></p>
+      <div class="picture" id="quiz-picture" hidden><div id="quiz-shape" class="shape" aria-hidden="true"></div></div>
+      <form id="quiz">
+        <label for="answer">Your answer</label>
+        <select id="answer" required></select>
+        <button type="submit" id="check">Check answer</button>
+      </form>
+      <p id="quiz-feedback" role="status"></p>
+      <button type="button" id="next-question" hidden>Next question</button>
+      <button type="button" id="restart" hidden>Try again</button>
+    </section>
+  </main>
+</body>
+</html>
