@@ -3,7 +3,21 @@ Repository specification reconstructed from the founder-approved project decisio
 ## Mission
 My Teacher, an educational initiative by BillionPrompts.ai: Learn · Build · Discover · Enjoy · Master. Universal access, AI-assisted development, US standards, Japanese-inspired pedagogy, joyful mastery without competitive pressure.
 ## Curriculum
-One master skill for K–12. Begin with mathematics (Common Core) and science (NGSS), using appropriate US frameworks for other subjects later. Verify standards from authoritative sources. Rotate K Math, K Science, Grade 1 Math, Grade 1 Science through Grade 12, then repeat: 26 lessons per cycle. Maintain unique IDs, objectives, prerequisites, versions, sources, test status and approval in the curriculum registry. Research, design, build, test and present one complete lesson for founder approval before advancing.
+One master skill for K–12. Begin with mathematics (Common Core) and science (NGSS), using appropriate US frameworks for other subjects later. Verify standards from authoritative sources. Rotate K Math, K Science, Grade 1 Math, Grade 1 Science through Grade 12, then repeat: 26 lessons per cycle. Maintain unique IDs, objectives, prerequisites, versions, sources, test status and approval in the curriculum registry. Research, design, build, and test each lesson. The founder approves lessons individually before publication.
+## Production phases
+
+The first pass covers one Mathematics lesson and one Science lesson per grade. Keep Mathematics before Science in the curriculum sequence and retain existing lesson IDs, drafts, prototypes, and later-cycle material.
+
+| Phase | Grades | First-pass lessons | Cumulative lessons |
+| --- | --- | ---: | ---: |
+| 1 | Kindergarten through Grade 8 | 18 | 18 |
+| 2 | Grades 9 and 10 | 4 | 22 |
+| 3 | Grades 11 and 12 | 4 | 26 |
+
+A phase may have several lessons in development at once. Start with the existing drafts and interactive prototypes, use the curriculum registry to identify gaps, and reuse the shared browser-based components. Treat a first pass as a usable interactive lesson with clear explanations, guided practice, and a separate assessment. Apply the quality gates to each lesson and record draft, coded, tested, approved, and published status separately. The founder reviews the phase before work advances to the next phase and authorizes publication or hosting separately. Keep the version prepared for hosting in this repository.
+
+Once the first pass through Grade 8 is approved for publication and the hosted versions are recorded in this repository, assign one lead to revise a representative lesson and use it as the reference for the broader revamp. The lead owns integration and verification. Other contributors can take scoped work on visuals, lesson content, standards alignment, or independent review. Lessons in later phases and cycles use the same Master Skill and build on the shared components and review evidence.
+
 ## Learning experience
 Learn → Observe → Explore → Practice → Demonstrate → Master. Age-adaptive narration, synchronized captions, text, realistic visuals and interactive demonstrations. No microphone/camera required. Five mastery levels: Discover, Understand, Apply, Create, Master. Assess practical application, problem-solving and reflection; offer hints, reteaching and fresh unassisted mastery challenges. No punitive timers or penalties. Suggested durations K–2 5–10 min; 3–5 10–20; 6–8 15–30; 9–12 20–40; never mandatory.
 ## Pedagogy

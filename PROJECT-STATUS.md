@@ -11,4 +11,4 @@ Standards verification pending. Browser desktop/mobile/keyboard/TV tests pending
 - site/my-teacher/shared/learning-engine.js
 ## Remaining
 Homepage and classroom navigation; complete first lesson; visual improvements; accessibility and independent testing; broader command engine, science labs, raisedbook, full museum and multi-lesson passport support are planned, not complete.
-Next lesson only after approval: MT-K-SCI-001. No Hostinger deployment. Update status from verified merged work, not intentions.
+For current production scope, see the [Master Skill phases](MASTER-SKILL.md#production-phases) and [task queue](TASK-QUEUE.md). Publication and Hostinger deployment require separate founder authorization. Update status from verified merged work.

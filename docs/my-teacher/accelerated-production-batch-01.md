@@ -1,5 +1,5 @@
 # Accelerated production — Batch 01
-Owner approval remains mandatory before publication. This development branch is isolated from main and hosting.
+This batch covers five lessons within [Phase 1](../../MASTER-SKILL.md#production-phases). Owner approval remains mandatory before publication. Implementation takes place on development branches, with hosting authorized separately.
 
 ## Scope
 Convert existing drafts, not create duplicate curricula.
