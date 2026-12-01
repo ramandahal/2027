@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Little Pollinator Engineers | My Teacher</title>
+<link rel="stylesheet" href="pollinators/lesson.css">
+<script defer src="pollinators/lesson.js"></script>
+</head>
+<body>
+<a class="skip" href="#lesson">Skip to lesson</a>
+<main id="lesson">
+<a href="../index.html">Back to lesson library</a>
+<header>
+<section>
+<p>Grade 2 Science</p>
+<h1>The Little Pollinator Engineers</h1>
+<p>Build a model that carries pollen from one flower to another.</p>
+<a class="primary" href="#lab">Start the model lab</a>
+</section>
+<figure><img src="pollinators/bee-and-flowers.webp" alt="A bumblebee visiting the yellow center of a pink flower"><figcaption>A bumblebee visits a flower. AI-generated illustration.</figcaption></figure>
+</header>
+<nav aria-label="Lesson sections"><a href="#learn">Learn</a><a href="#observe">Observe</a><a href="#lab">Explore</a><a href="#compare">Practice</a><a href="#challenge">Demonstrate</a><a href="#check">Check</a></nav>
+<section id="learn">
+<h2>How does pollen travel?</h2>
+<p>Pollen is made of tiny grains. A bee visiting a flower can brush against an <strong>anther</strong>, where pollen is made. Some grains stick to the bee. When it visits another flower of the same kind, some pollen can land on a part called the <strong>stigma</strong>.</p>
+<p>Moving pollen to a stigma is called <strong>pollination</strong>. It can help a plant make seeds. Wind and other animals can also move pollen.</p>
+</section>
+<section id="observe">
+<h2>Find the flower parts</h2>
+<figure class="diagram">
+<svg viewBox="0 0 380 170" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">Simple side view of a flower. Yellow anthers sit on short stalks around a taller green stalk with a stigma on top.</title>
+<path d="M190 155Q105 153 79 81Q134 85 159 125M190 155Q275 153 301 81Q246 85 221 125" fill="#f3a4b0" stroke="#a94b65" stroke-width="3"/>
+<path d="M190 157V54" stroke="#427444" stroke-width="12"/>
+<ellipse cx="190" cy="48" rx="20" ry="9" fill="#467b4c"/>
+<path d="M171 143l-28-52m66 52 28-52" stroke="#886942" stroke-width="5"/>
+<ellipse cx="139" cy="86" rx="15" ry="8" fill="#e4ad34"/>
+<ellipse cx="241" cy="86" rx="15" ry="8" fill="#e4ad34"/>
+<path d="M124 86H79M210 48h65" stroke="#243b2a" stroke-width="2"/>
+<text x="10" y="92">Anther</text><text x="281" y="54">Stigma</text>
+</svg>
+</figure>
+<div class="buttons"><button type="button" data-part="anther">Anther</button><button type="button" data-part="stigma">Stigma</button></div>
+<p id="part-detail" role="status">Choose a flower part to see what it does.</p>
+</section>
+<section id="lab">
+<h2>Build and test a pollen carrier</h2>
+<p>Choose a pad and predict how many grains will reach the second flower. The six numbered dots stand for pollen grains.</p>
+<p class="note">These counts are rules for our model. Real bees and flowers may transfer different amounts.</p>
+<form id="setup">
+<div class="controls">
+<label>Carrier pad <select name="pad"><option value="smooth">Smooth</option><option value="textured">Textured</option></select></label>
+<label>Pickup touches <select name="contacts"><option>1</option><option>2</option></select></label>
+<label>My prediction <select name="prediction" required><option value="">Choose a number</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+</div>
+<button class="primary">Attach pad and start</button>
+</form>
+<div class="board">
+<div><h3>First flower</h3><p>Anther</p><ol id="donor" aria-label="Pollen on first flower"></ol></div>
+<div><h3>Model animal</h3><p id="carrier-pad">Carrier pad</p><ol id="carrier" aria-label="Pollen on carrier"></ol></div>
+<div><h3>Second flower</h3><p>Stigma</p><ol id="receiver" aria-label="Pollen on second flower"></ol></div>
+</div>
+<div class="buttons"><button id="pickup" type="button" disabled>Touch first flower</button><button id="deliver" type="button" disabled>Touch second flower</button><button id="undo" type="button" disabled>Undo last touch</button><button id="reset" type="button" disabled>Reset trial</button></div>
+<p id="lab-status" role="status">Attach a pad to start.</p>
+</section>
+<section id="compare">
+<h2>Compare two trials</h2>
+<p>Change the pad. Keep the number of pickup touches the same for a fair comparison.</p>
+<div class="table-wrap"><table><caption>Completed model trials</caption><thead><tr><th scope="col">Pad</th><th scope="col">Touches</th><th scope="col">Predicted</th><th scope="col">Picked up</th><th scope="col">Delivered</th></tr></thead><tbody id="trials"></tbody></table></div>
+<p id="comparison" role="status">Try each pad with the same number of touches.</p>
+</section>
+<section id="challenge">
+<h2>Garden mission</h2>
+<p>Can you deliver at least two grains with one pickup touch? Build and test your design in the lab. Then explain which trial supports your choice.</p>
+<p id="mission" role="status"></p>
+<a href="#lab">Return to the model lab</a>
+<details><summary>Try it away from the screen</summary><p>With an adult, draw two flowers on paper. Use six large paper circles for pollen. Compare a plain paper strip with one that has a loop of low-tack tape. Touch the paper pollen the same number of times with each strip, then try to attach it to the second flower. Record what you actually observe. It can differ from the screen model.</p></details>
+</section>
+<section id="check">
+<h2>Show what you know</h2>
+<form id="knowledge">
+<fieldset><legend>What happens during pollination?</legend>
+<label><input type="radio" name="transfer" value="seed" required> A seed moves from flower to flower.</label>
+<label><input type="radio" name="transfer" value="pollen"> Pollen reaches a stigma.</label>
+<label><input type="radio" name="transfer" value="nectar"> Nectar turns into pollen.</label></fieldset>
+<fieldset><legend>Which evidence supports your design? Use the trials with one pickup touch.</legend>
+<label><input type="radio" name="evidence" value="smooth" required> The smooth pad delivered more grains.</label>
+<label><input type="radio" name="evidence" value="same"> Both pads delivered the same number.</label>
+<label><input type="radio" name="evidence" value="textured"> The textured pad delivered two grains, and the smooth pad delivered one.</label></fieldset>
+<fieldset><legend>Why keep the number of pickup touches the same?</legend>
+<label><input type="radio" name="fair" value="real" required> It makes the model behave exactly like a bee.</label>
+<label><input type="radio" name="fair" value="pad"> It helps us compare the pads fairly.</label>
+<label><input type="radio" name="fair" value="seeds"> It shows how many seeds will grow.</label></fieldset>
+<fieldset><legend>What can our model tell us?</legend>
+<label><input type="radio" name="limits" value="model" required> What happened in our model trials.</label>
+<label><input type="radio" name="limits" value="bees"> Exactly how much pollen every bee carries.</label>
+<label><input type="radio" name="limits" value="growth"> Whether a plant will make seeds.</label></fieldset>
+<button class="primary">Check my work</button></form>
+<p id="knowledge-status" role="status"></p>
+</section>
+<details class="teacher">
+<summary>Teacher-led AI prompts</summary>
+<p>Optional. An adult can copy these into a school-approved tool, check the response, then discuss it with the class. Use only the example numbers and avoid entering student information.</p>
+<blockquote>Act as a Grade 2 science discussion partner. In our pretend pollination model, the smooth pad delivered 1 grain and the textured pad delivered 2. Both touched the first flower once. Ask one question that helps students explain why this is a fair comparison. Wait for the teacher’s response before explaining.</blockquote>
+<blockquote>Tell a three-sentence story about a bee picking up pollen at one flower and leaving some on the stigma of another flower of the same kind. Ask children to point to where the pollen started and where it landed. Use short sentences and avoid saying pollination always makes seeds.</blockquote>
+</details>
+<footer><a href="https://www.nextgenscience.org/pe/2-ls2-2-ecosystems-interactions-energy-and-dynamics">For teachers: NGSS 2-LS2-2</a></footer>
+</main>
+</body>
+</html>
