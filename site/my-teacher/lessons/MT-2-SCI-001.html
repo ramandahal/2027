@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Amazing World of Matter | My Teacher</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef5f6;color:#12313d;font:1.125rem/1.55 system-ui,sans-serif}header{background:#123b49;color:white;padding:2.5rem max(1rem,calc((100% - 60rem)/2))}h1{font-size:clamp(2rem,6vw,3.75rem);line-height:1.05;margin:.5rem 0}h2,h3{line-height:1.2}main{max-width:62rem;margin:auto;padding:1rem}section,details{background:white;border:1px solid #b4cbd0;border-radius:1rem;padding:clamp(1rem,3vw,1.75rem);margin:1rem 0}a{color:#005b58}header a{color:#fff}nav,.controls{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}button,select,input{font:inherit;max-width:100%}button,select,nav a{min-height:48px;border:1px solid #52767b;border-radius:.6rem;padding:.45rem .8rem;background:white;color:#12313d}nav a{display:inline-flex;align-items:center}button{cursor:pointer}button.primary,button[aria-pressed=true]{background:#00635e;color:white}button:disabled{opacity:.65;cursor:default}:focus-visible{outline:3px solid #b34a00;outline-offset:3px}label{display:block;margin:.5rem 0}input[type=radio]{width:1.25rem;height:1.25rem;vertical-align:middle}fieldset{min-width:0;border:1px solid #b4cbd0;border-radius:.6rem;margin:1rem 0;padding:.75rem}legend{font-weight:700}output{display:block;background:#e3f3ef;border-radius:.5rem;padding:.65rem;margin:.7rem 0}output:empty{display:none}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.65rem}.swatch{width:6rem;height:4rem;border:2px solid #46626a;border-radius:.35rem;margin:.8rem 0;background:#eee}#sample-swatch[data-result=bends]{border-radius:55% 48% 10% 10%;transform:skewY(-12deg)}#sample-swatch[data-result=pulls]{transform:translateX(1rem)}#test-mark{font-weight:700}.paper{background:#f6eedc}.sheet{background:linear-gradient(130deg,#b2dce8,#fff,#b2dce8)}.cotton{background:repeating-linear-gradient(45deg,#6b3c48 0 2px,#a56a77 2px 4px)}.wood{background:repeating-linear-gradient(3deg,#965b32 0 2px,#c89567 2px 11px)}.steel{background:linear-gradient(145deg,#75868b,#e7eff1,#7c8a8e)}.acrylic{background:linear-gradient(130deg,#d9f4ff,#fff);border-width:5px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.5rem;border-bottom:1px solid #c5d7da}summary{cursor:pointer;font-weight:700;min-height:48px}small{font-size:.9rem}html{scroll-padding-top:1rem}@media print{body.print-worksheet header,body.print-worksheet main>*:not(#worksheet),body.print-certificate header,body.print-certificate main>*:not(#master),body.print-certificate #master>*:not(#certificate){display:none}button,nav,.screen-only{display:none!important}body,section,details{background:white;color:black;border:0}}
+</style>
+<header>
+<a href="../index.html">My Teacher</a> <span>· Grade 2 Science</span>
+<h1>The Amazing World of Matter</h1>
+<p>Which material can bend around a parcel and keep it dry?</p>
+</header>
+<main>
+<nav aria-label="Lesson stages">
+<a href="#learn">Learn</a><a href="#observe">Observe</a><a href="#explore">Explore</a><a href="#practice">Practice</a><a href="#demonstrate">Demonstrate</a><a href="#master">Master</a>
+</nav>
+<section id="learn">
+<h2>Learn about matter</h2>
+<p>Matter takes up space. A wooden block is a solid and holds its shape. Water is a liquid and takes the shape of its cup. Air is a gas and spreads to fill the space inside a balloon.</p>
+<p>A <strong>property</strong> tells us what a material is like. A flexible material bends. An absorbent material takes in water. You can see clearly through a transparent material.</p>
+<p>A cup is an object. Paper and plastic are materials you can use to make a cup.</p>
+<button id="read">Read aloud</button> <button id="stop">Stop reading</button><output id="narration-status" aria-live="polite"></output>
+</section>
+<section id="observe">
+<h2>Observe a familiar object</h2>
+<label>What is this cup made of? <select id="cup"><option>Paper</option><option>Clear plastic</option></select></label>
+<div class="swatch paper" id="cup-swatch" aria-hidden="true"></div>
+<output id="cup-result" aria-live="polite"></output>
+</section>
+<section id="explore">
+<h2>Explore the materials lab</h2>
+<p>Pick a sample and a test. Make a prediction, run the test, and compare two samples tested the same way.</p>
+<div class="grid">
+<label>Material <select id="sample"></select></label>
+<label>Test <select id="test"></select></label>
+<label>Prediction <select id="prediction"></select></label>
+</div>
+<div id="lab-visual" class="controls" aria-hidden="true"><div id="sample-swatch" class="swatch"></div><span id="test-mark"></span></div>
+<p id="procedure"></p>
+<button id="run" class="primary">Run test</button> <button id="reset-lab">Reset lab</button>
+<output id="observation" aria-live="polite"></output>
+<h3>Model notebook</h3>
+<div class="table-wrap"><table><thead><tr><th scope="col">Sample</th><th scope="col">Test</th><th scope="col">Prediction</th><th scope="col">Model result</th></tr></thead><tbody id="notebook"></tbody></table></div>
+<output id="compare" aria-live="polite"></output>
+<p><small>These observations come from a model of specific samples. Real materials can behave differently depending on their thickness, coating, or shape.</small></p>
+</section>
+<section id="practice">
+<h2>Practice sorting</h2>
+<p>Pick a rule. Put every sample into a group.</p>
+<label>Sorting rule <select id="rule"><option value="bend">How it bends</option><option value="light">How it lets light through</option></select></label>
+<div id="sort"></div>
+<button class="primary" id="check-sort">Check groups</button> <button id="reset-sort">Reset groups</button>
+<output id="sort-result" aria-live="polite"></output>
+</section>
+<section id="demonstrate">
+<h2>Build a raincoat for a parcel</h2>
+<p>Choose a cover that can wrap around a parcel and stop rain from reaching it. Try two covers under the same rain.</p>
+<label>Cover <select id="cover"></select></label>
+<label>Will it bend and keep the parcel dry? <select id="rain-prediction"><option value="">Choose a prediction</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<button id="rain" class="primary">Test cover</button> <button id="reset-rain">Reset covers</button>
+<output id="rain-result" aria-live="polite"></output>
+<div id="rain-trials"></div>
+<label>What did the tests show? <select id="reason"><option value="">Choose a reason</option><option value="dry-flex">The flexible plastic bent and kept the parcel dry.</option><option value="dry">Every dry cover could wrap around the parcel.</option><option value="wet">Every cover let water reach the parcel.</option></select></label>
+<button id="check-reason">Check my explanation</button>
+<output id="reason-result" aria-live="polite"></output>
+</section>
+<details id="worksheet">
+<summary>Hands-on investigation with an adult</summary>
+<p>On a tray, compare large samples of paper, cotton cloth, and flexible plastic sheet. Describe what you can see and feel, then sort the samples by whether they bend under the same gentle push. Use an equal number of water drops on each sample and observe them after the same amount of time.</p>
+<p>Place each sample over a fresh dry piece of paper to see whether water passes through. Record surface wetting and water passing through as different observations. Keep water away from electronics and use the samples only on the tray.</p>
+<div class="table-wrap"><table><thead><tr><th>Sample</th><th>Bends?</th><th>Surface observation</th><th>Paper underneath wet?</th></tr></thead><tbody><tr><td>Paper</td><td>________</td><td>________</td><td>________</td></tr><tr><td>Cotton</td><td>________</td><td>________</td><td>________</td></tr><tr><td>Flexible plastic</td><td>________</td><td>________</td><td>________</td></tr></tbody></table></div>
+<p>I would choose __________________ because I observed __________________.</p>
+<button id="print-worksheet">Print investigation sheet</button>
+</details>
+<section id="master">
+<h2>Master the materials challenge</h2>
+<p>Observe, sort, compare and explain on your own. The challenge shows feedback after you submit.</p>
+<button id="start" class="primary">Start challenge</button>
+<form id="master-form" hidden>
+<div id="questions"></div>
+<div id="challenge-sort"></div>
+<div id="challenge-lab"></div>
+<button class="primary">Submit challenge</button>
+</form>
+<output id="master-result" aria-live="polite"></output>
+<div id="certificate" hidden>
+<h3>Junior Materials Scientist</h3>
+<p>Certificate of Mastery · The Amazing World of Matter</p>
+<p>You identified properties, sorted materials, compared fair tests and explained your choice using evidence.</p>
+<button id="print-cert">Print certificate</button> <button id="exhibit">Download museum exhibit</button>
+</div>
+</section>
+<details>
+<summary>Learning Passport</summary>
+<p>Challenge evidence is stored on this device. Export or import a copy for this lesson. An imported result is a learner record.</p>
+<button id="export">Export progress</button> <button id="reset-passport">Reset lesson progress</button>
+<label>Import lesson progress <input id="import" type="file" accept=".json,application/json"></label>
+<output id="passport-status" aria-live="polite"></output>
+</details>
+</main>
+<script>
+'use strict';
+const samples = {
+  paper: {name:'Uncoated paper', water:'absorbs', light:'blocks', bend:'bends', magnet:'stays'},
+  sheet: {name:'Flexible clear plastic', water:'beads', light:'clear', bend:'bends', magnet:'stays'},
+  cotton: {name:'Cotton cloth', water:'absorbs', light:'blocks', bend:'bends', magnet:'stays'},
+  wood: {name:'Unfinished wood block', water:'wets', light:'blocks', bend:'rigid', magnet:'stays'},
+  steel: {name:'Thick steel plate', water:'surface', light:'blocks', bend:'rigid', magnet:'pulls'},
+  acrylic: {name:'Clear acrylic plate', water:'surface', light:'clear', bend:'rigid', magnet:'stays'}
+};
+const tests = {
+  water: {name:'Water', keeps:'Same number of drops and same waiting time. The wood surface wets first and can absorb slowly.', choices:['absorbs','beads','wets','surface']},
+  light: {name:'Light', keeps:'Keep the light and the symbol behind each sample the same.', choices:['clear','blocks']},
+  bend: {name:'Bend', keeps:'Use the same small push on each sample.', choices:['bends','rigid']},
+  magnet: {name:'Magnet', keeps:'Use the same magnet and start it at the same distance.', choices:['pulls','stays']}
+};
+const labels = {absorbs:'Takes in the water', beads:'Water forms beads', wets:'Surface wets, then absorbs slowly', surface:'Water stays on the surface', clear:'Symbol is clear', blocks:'Symbol is hidden', bends:'Bends', rigid:'Stays rigid', pulls:'Moves toward the magnet', stays:'Does not move toward the magnet'};
+const rainCovers = {paper:{wrap:true, dry:false}, cotton:{wrap:true, dry:false}, sheet:{wrap:true, dry:true}, acrylic:{wrap:false, dry:true}};
+const ids = Object.keys(samples);
+const $ = id => document.getElementById(id);
+const tell = (id, message) => { $(id).textContent = message; };
+const button = (id, handler) => { $(id).addEventListener('click', handler); };
+function options(select, values, label, placeholder) {
+  select.replaceChildren(...(placeholder ? [new Option(placeholder,'')] : []), ...values.map(value => new Option(label(value),value)));
+}
+function fillMaterials(select, values = ids) {
+  options(select, values, id => samples[id].name);
+}
+function updateCup() {
+  const paper = $('cup').selectedIndex === 0;
+  $('cup-swatch').className = 'swatch ' + (paper ? 'paper' : 'acrylic');
+  tell('cup-result', paper ? 'The paper cup holds water. You cannot see through its sides.' : 'The clear plastic cup holds water. You can see through its sides.');
+}
+$('cup').addEventListener('change', updateCup);
+updateCup();
+if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+  button('read', () => {
+    window.speechSynthesis.cancel();
+    const voice = window.speechSynthesis.getVoices().find(item => item.localService && /^en\b/i.test(item.lang));
+    if (!voice) {
+      tell('narration-status','Read-aloud is unavailable on this device. The lesson text is above.');
+      return;
+    }
+    const text = [...$('learn').querySelectorAll('p')].map(p => p.textContent).join(' ');
+    const narration = new SpeechSynthesisUtterance(text);
+    narration.voice = voice;
+    narration.lang = voice.lang;
+    narration.rate = .85;
+    window.speechSynthesis.speak(narration);
+  });
+  button('stop', () => window.speechSynthesis.cancel());
+} else {
+  $('read').hidden = $('stop').hidden = true;
+}
+let notebook = [];
+fillMaterials($('sample'));
+options($('test'), Object.keys(tests), id => tests[id].name);
+function updateLab() {
+  const test = tests[$('test').value];
+  options($('prediction'), test.choices, id => labels[id], 'Choose a prediction');
+  $('sample-swatch').className = 'swatch ' + $('sample').value;
+  delete $('sample-swatch').dataset.result;
+  tell('test-mark','');
+  tell('procedure', test.keeps);
+  tell('observation', '');
+}
+function renderNotebook() {
+  $('notebook').replaceChildren(...notebook.map(trial => {
+    const row = document.createElement('tr');
+    for (const text of [samples[trial.sample].name, tests[trial.test].name, labels[trial.prediction], labels[samples[trial.sample][trial.test]]]) {
+      row.insertCell().textContent = text;
+    }
+    return row;
+  }));
+  const latest = notebook.at(-1);
+  const earlier = latest && notebook.findLast(trial => trial.sample !== latest.sample && trial.test === latest.test);
+  tell('compare', earlier ? 'Same test, two samples. ' + samples[earlier.sample].name + ': ' + labels[samples[earlier.sample][earlier.test]] + '. ' + samples[latest.sample].name + ': ' + labels[samples[latest.sample][latest.test]] + '.' : '');
+}
+$('sample').addEventListener('change', updateLab);
+$('test').addEventListener('change', updateLab);
+button('run', () => {
+  const trial = {sample:$('sample').value, test:$('test').value, prediction:$('prediction').value};
+  if (!trial.prediction) {
+    tell('observation','Choose a prediction first.');
+    $('prediction').focus();
+    return;
+  }
+  const result = samples[trial.sample][trial.test];
+  $('sample-swatch').dataset.result = result;
+  if (trial.test === 'light') tell('test-mark', result === 'clear' ? '★' : 'Symbol covered');
+  if (trial.test === 'water') tell('test-mark', result === 'beads' ? '•••' : labels[result]);
+  if (trial.test === 'magnet') tell('test-mark','Magnet');
+  tell('observation','Model result: ' + labels[result] + '. ' + (result === trial.prediction ? 'Your prediction matched.' : 'Compare this result with your prediction.'));
+  notebook = notebook.filter(item => item.sample !== trial.sample || item.test !== trial.test);
+  notebook.push(trial);
+  notebook = notebook.slice(-20);
+  renderNotebook();
+});
+button('reset-lab', () => {
+  notebook = [];
+  $('sample').selectedIndex = $('test').selectedIndex = 0;
+  updateLab();
+  renderNotebook();
+});
+updateLab();
+function sorting(container, materials, test) {
+  const field = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = tests[test].name + ' groups';
+  field.append(legend);
+  const group = document.createElement('div');
+  group.className = 'grid';
+  field.append(group);
+  const selectors = materials.map(id => {
+    const label = document.createElement('label');
+    label.textContent = samples[id].name + ' ';
+    const select = document.createElement('select');
+    options(select, tests[test].choices, code => labels[code], 'Choose a group');
+    label.append(select);
+    group.append(label);
+    return select;
+  });
+  container.replaceChildren(field);
+  return selectors;
+}
+let practiceSort;
+function resetSort() {
+  practiceSort = sorting($('sort'), ids, $('rule').value);
+  tell('sort-result','');
+}
+$('rule').addEventListener('change', resetSort);
+button('reset-sort', resetSort);
+button('check-sort', () => {
+  const test = $('rule').value;
+  const count = practiceSort.filter((select, index) => select.value === samples[ids[index]][test]).length;
+  tell('sort-result', count === ids.length ? 'All six samples fit your rule.' : count + ' of 6 samples fit. Use the lab results to check your groups.');
+});
+resetSort();
+fillMaterials($('cover'), Object.keys(rainCovers));
+const rainTrials = new Set();
+$('cover').addEventListener('change', () => {
+  $('rain-prediction').selectedIndex = 0;
+  tell('rain-result','');
+});
+function rainDescription(id) {
+  const cover = rainCovers[id];
+  return (cover.wrap ? 'Bends around the parcel' : 'Stays flat') + '. ' + (cover.dry ? 'Water did not pass through the sample.' : 'Water passed through the sample.');
+}
+button('rain', () => {
+  if (!$('rain-prediction').value) {
+    tell('rain-result','Choose a prediction first.');
+    $('rain-prediction').focus();
+    return;
+  }
+  const id = $('cover').value;
+  rainTrials.add(id);
+  tell('rain-result',rainDescription(id));
+  const list = document.createElement('ul');
+  for (const cover of rainTrials) {
+    const item = document.createElement('li');
+    item.textContent = samples[cover].name + ': ' + rainDescription(cover);
+    list.append(item);
+  }
+  $('rain-trials').replaceChildren(list);
+});
+button('reset-rain', () => {
+  rainTrials.clear();
+  $('rain-trials').replaceChildren();
+  $('cover').selectedIndex = $('rain-prediction').selectedIndex = $('reason').selectedIndex = 0;
+  tell('rain-result','');
+  tell('reason-result','');
+});
+button('check-reason', () => {
+  const ready = rainTrials.size >= 2 && rainTrials.has('sheet');
+  tell('reason-result', !ready ? 'Test flexible clear plastic and another cover first.' : $('reason').value === 'dry-flex' ? 'Yes. It met both requirements.' : 'Look for a cover that both bends and keeps water out.');
+});
+const forms = [
+  {
+    rule:'bend', sort:['paper','cotton','acrylic','steel'],
+    materials:['cotton','sheet'], test:'bend', extra:'water', best:'sheet',
+    task:'Which material will make a cover that bends and keeps water out?',
+    questions:[
+      ['Which sample bends?', 'cotton', 'acrylic', 'steel'],
+      ['Which sample is clear and rigid?', 'acrylic', 'wood', 'paper'],
+      ['Which sample moves toward the magnet?', 'steel', 'cotton', 'acrylic'],
+      ['Which sample takes in water?', 'cotton', 'steel', 'acrylic'],
+      ['What shape does water take in a cup?', 'The shape of the cup', 'The shape of a block', 'The shape of a balloon']
+    ],
+    reflection:[
+      ['Why keep the rain the same for both covers?', 'It makes the test fair.', 'It makes both covers rigid.', 'It changes what the covers are made of.'],
+      ['Which evidence supports your choice?', 'The plastic bent and water did not pass through it.', 'The cotton bent and water passed through it.', 'Both samples were the same size.']
+    ]
+  },
+  {
+    rule:'light', sort:['sheet','acrylic','wood','steel'],
+    materials:['acrylic','cotton'], test:'light', extra:'bend', best:'acrylic',
+    task:'Which material will make a clear, rigid window?',
+    questions:[
+      ['Which sample is clear and flexible?', 'sheet', 'wood', 'steel'],
+      ['Which sample stays rigid?', 'wood', 'cotton', 'paper'],
+      ['Which sample moves toward the magnet?', 'steel', 'wood', 'sheet'],
+      ['Which sample takes in water?', 'paper', 'acrylic', 'steel'],
+      ['What happens to air in a balloon?', 'It takes up space inside.', 'It forms a solid block.', 'It becomes liquid water.']
+    ],
+    reflection:[
+      ['Why use the same light for both samples?', 'It makes the test fair.', 'It makes both samples bend.', 'It changes the material.'],
+      ['Which evidence supports your choice?', 'The acrylic was clear and stayed rigid.', 'The cotton bent and hid the symbol.', 'Both samples were the same size.']
+    ]
+  }
+];
+function shuffled(values) {
+  const result = [...values];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+const materialLabel = value => samples[value]?.name ?? value;
+function question(container, content, name) {
+  const [prompt, ...choices] = content;
+  const fieldset = document.createElement('fieldset');
+  const legend = document.createElement('legend');
+  legend.textContent = prompt;
+  fieldset.append(legend);
+  for (const [index, value] of shuffled(choices.entries())) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = name;
+    input.value = String(index);
+    input.required = true;
+    label.append(input, ' ', materialLabel(value));
+    fieldset.append(label);
+  }
+  container.append(fieldset);
+}
+const storageKey = 'my-teacher-passport-MT-2-SCI-001-v1';
+const properties = ['schemaVersion','lessonId','lessonVersion','seen','evidence'];
+let passport = blankPassport();
+function blankPassport() {
+  return {schemaVersion:1,lessonId:'MT-2-SCI-001',lessonVersion:'0.1.0',seen:[],evidence:null};
+}
+function evaluate(evidence) {
+  const form = forms[evidence.form];
+  const score = evidence.knowledge.filter(answer => answer === 0).length;
+  return {
+    knowledge: score >= 4 && evidence.knowledge.slice(0,3).every(answer => answer === 0),
+    sorting: evidence.groups.every((group,index) => group === samples[form.sort[index]][form.rule]),
+    application: evidence.trials.length === 4 && evidence.choice === form.best,
+    reflection: evidence.reflection.every(answer => answer === 0)
+  };
+}
+function validObject(value, keys) {
+  return value && typeof value === 'object' && !Array.isArray(value) &&
+    Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value,key));
+}
+function validAnswers(values,length) {
+  return Array.isArray(values) && values.length === length &&
+    values.every(value => Number.isInteger(value) && value >= 0 && value <= 2);
+}
+function expectedTrials(form) {
+  return form.materials.flatMap(id => [form.test,form.extra].map(test => id + ':' + test));
+}
+function validate(data) {
+  const invalid = () => { throw new Error('Invalid passport'); };
+  if (!validObject(data,properties) || data.schemaVersion !== 1 || data.lessonId !== 'MT-2-SCI-001' || data.lessonVersion !== '0.1.0' ||
+      !Array.isArray(data.seen) || data.seen.length > forms.length || new Set(data.seen).size !== data.seen.length ||
+      !data.seen.every(index => Number.isInteger(index) && Object.hasOwn(forms,index))) invalid();
+  const evidence = data.evidence;
+  if (evidence === null) return data;
+  if (!validObject(evidence,['form','knowledge','groups','trials','choice','reflection']) || !data.seen.includes(evidence.form)) invalid();
+  const form = forms[evidence.form];
+  if (!validAnswers(evidence.knowledge,5) || !validAnswers(evidence.reflection,2) ||
+      !Array.isArray(evidence.groups) || evidence.groups.length !== 4 || !evidence.groups.every(code => tests[form.rule].choices.includes(code)) ||
+      !Array.isArray(evidence.trials) || evidence.trials.length !== 4 || new Set(evidence.trials).size !== 4 ||
+      !evidence.trials.every(key => expectedTrials(form).includes(key)) || !form.materials.includes(evidence.choice) ||
+      !Object.values(evaluate(evidence)).every(Boolean)) invalid();
+  return data;
+}
+try {
+  const raw = localStorage.getItem(storageKey);
+  if (raw) passport = validate(JSON.parse(raw));
+} catch {}
+function showAward() {
+  $('certificate').hidden = !passport.evidence;
+  $('start').disabled = Boolean(passport.evidence) || activeForm !== null;
+}
+function save() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(passport));
+    return true;
+  } catch {
+    return false;
+  }
+}
+let activeForm = null;
+let challengeSelects = [];
+let challengeChoice;
+const challengeTrials = new Set();
+function makeChallengeLab(form) {
+  const title = document.createElement('h3');
+  title.textContent = 'Test both materials';
+  const results = document.createElement('ul');
+  results.setAttribute('aria-live','polite');
+  const controls = document.createElement('div');
+  controls.className = 'controls';
+  for (const key of expectedTrials(form)) {
+    const [id,test] = key.split(':');
+    const run = document.createElement('button');
+    run.type = 'button';
+    run.textContent = tests[test].name + ' test · ' + samples[id].name;
+    run.addEventListener('click', () => {
+      if (challengeTrials.has(key)) return;
+      challengeTrials.add(key);
+      const row = document.createElement('li');
+      const result = test === 'water' ? rainDescription(id).split('. ')[1] : labels[samples[id][test]];
+      row.textContent = samples[id].name + ' · ' + tests[test].name + ': ' + result;
+      results.append(row);
+      run.setAttribute('aria-pressed','true');
+    });
+    run.setAttribute('aria-pressed','false');
+    controls.append(run);
+  }
+  const label = document.createElement('label');
+  label.textContent = form.task + ' ';
+  challengeChoice = document.createElement('select');
+  options(challengeChoice, shuffled(form.materials), materialLabel,'Choose a material');
+  challengeChoice.required = true;
+  label.append(challengeChoice);
+  $('challenge-lab').replaceChildren(title,controls,results,label);
+  form.reflection.forEach((item,index) => question($('challenge-lab'),item,'reflection'+index));
+}
+button('start', () => {
+  const next = forms.findIndex((_,index) => !passport.seen.includes(index));
+  if (next < 0) {
+    tell('master-result','You have tried both challenges. Revisit the lab and the sorting activity. You can reset your lesson progress to practice these challenges again.');
+    return;
+  }
+  activeForm = next;
+  const form = forms[next];
+  challengeTrials.clear();
+  $('questions').replaceChildren();
+  form.questions.forEach((item,index) => question($('questions'),item,'knowledge'+index));
+  challengeSelects = sorting($('challenge-sort'),form.sort,form.rule);
+  challengeSelects.forEach(select => { select.required = true; });
+  makeChallengeLab(form);
+  $('master-form').hidden = false;
+  tell('master-result','');
+  $('master-form').querySelector('input').focus();
+  showAward();
+});
+$('master-form').addEventListener('submit', event => {
+  event.preventDefault();
+  if (activeForm === null) return;
+  if (challengeTrials.size < 4) {
+    tell('master-result','Run all four tests before submitting.');
+    return;
+  }
+  const data = new FormData(event.currentTarget);
+  const answers = (name,length) => Array.from({length},(_,i) => Number(data.get(name+i)));
+  const evidence = {form:activeForm,knowledge:answers('knowledge',5),groups:challengeSelects.map(select => select.value),trials:[...challengeTrials],choice:challengeChoice.value,reflection:answers('reflection',2)};
+  const misses = Object.entries(evaluate(evidence)).filter(([,passed]) => !passed).map(([skill]) => skill);
+  const guidance = {knowledge:'Review material properties in Learn.',sorting:'Try sorting by the same rule in Practice.',application:'Compare which material meets both requirements.',reflection:'Review what made the tests fair and which observations support your choice.'};
+  passport.seen.push(activeForm);
+  if (!misses.length) passport.evidence = evidence;
+  const saved = save();
+  tell('master-result', (misses.length ? misses.map(skill => guidance[skill]).join(' ') : 'You earned Junior Materials Scientist!') + (saved ? '' : ' Progress is available for this session. Export a copy to keep it.'));
+  activeForm = null;
+  $('master-form').hidden = true;
+  showAward();
+  $('master-result').tabIndex = -1;
+  $('master-result').focus();
+});
+function download(filename, contents, type) {
+  const url = URL.createObjectURL(new Blob([contents],{type}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+button('export', () => download('MT-2-SCI-001-passport.json',JSON.stringify(passport,null,2),'application/json'));
+$('import').addEventListener('change', async event => {
+  const input = event.currentTarget;
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (activeForm !== null) throw new Error('Challenge active');
+    if (file.size > 16384) throw new Error('File too large');
+    const incoming = validate(JSON.parse(await file.text()));
+    if (activeForm !== null) throw new Error('Challenge active');
+    passport = {...passport,seen:[...new Set([...passport.seen,...incoming.seen])],evidence:passport.evidence ?? incoming.evidence};
+    tell('passport-status',save() ? 'Lesson progress imported.' : 'Lesson progress imported for this session.');
+    showAward();
+  } catch {
+    tell('passport-status',activeForm !== null ? 'Finish the challenge before importing.' : 'Choose a valid progress file for this lesson.');
+  } finally {
+    input.value = '';
+  }
+});
+button('reset-passport', () => {
+  if (activeForm !== null) {
+    tell('passport-status','Finish the challenge before resetting progress.');
+    return;
+  }
+  if (!window.confirm('Reset your saved progress for this lesson?')) return;
+  passport = blankPassport();
+  tell('passport-status',save() ? 'Lesson progress reset.' : 'Session progress reset. The device copy could not be updated.');
+  tell('master-result','');
+  showAward();
+});
+function printPage(kind) {
+  document.body.classList.add(kind);
+  window.print();
+  document.body.classList.remove(kind);
+}
+button('print-worksheet', () => printPage('print-worksheet'));
+button('print-cert', () => { if (passport.evidence) printPage('print-certificate'); });
+button('exhibit', () => {
+  if (!passport.evidence) return;
+  const form = forms[passport.evidence.form];
+  const comparison = expectedTrials(form).map(key => {
+    const [id,test] = key.split(':');
+    return samples[id].name + ' · ' + tests[test].name + ': ' + (test === 'water' ? rainDescription(id) : labels[samples[id][test]]);
+  });
+  const chart = ids.map(id => samples[id].name + ' · ' + labels[samples[id][form.rule]]);
+  download('the-treasury-of-materials.txt',['The Treasury of Materials','My Teacher · Model observations','',...chart,'',...comparison,'',form.task,form.reflection[1][1]].join('\n'),'text/plain');
+});
+showAward();
+</script>
+</html>
