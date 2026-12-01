@@ -44,3 +44,21 @@ December 1, 2026. Cloud Linux with Chromium 156.0.8078.79 and Playwright. Tested
 ## Remaining
 
 Independent science and accessibility review, physical-device and TV checks, and founder approval. Grades 3–12 AI literacy activities are specified for future lessons.
+
+## Science and Grade 2 reading review · v0.2.1
+
+| Reviewed | Finding and revision |
+|---|---|
+| Flower anatomy, pollen and seeds | Anthers make pollen. A stigma can receive it. The lesson uses flowering plants and distinguishes pollen transfer from the later steps needed to form seeds. Simplified the core explanation and labeled the diagram as a simple side view. |
+| Three prepared replies | Checked the bee, butterfly, and bloom-time explanations. Bees can pick up pollen on their body hairs. Butterflies can accidentally move pollen while visiting flowers. Regional native flowers with varied bloom times provide more opportunities for pollinators to find food. Clarified how moving pollen can help a flower and described the seasons as examples. |
+| Image and model evidence | The bee image is a labeled AI-generated illustration suitable for discussing a flower visit. Use the diagram to teach anatomy. The numerical model rules are authored examples. The revised note tells students those numbers were made up for the model. The paper activity asks students to count their own results. |
+| Grade 2 and challenge | Shortened explanations and defined terms in context. The higher challenge uses two trial counts to support a choice and asks why the number of touches stays the same. |
+| Standards | NGSS 2-LS2-2 remains the science performance expectation. The guided explanation of connected scientific steps practices CCSS.ELA-LITERACY.RI.2.3. Asking a question, taking turns, and building on a partner’s explanation practices parts of SL.2.1. The partner activity gives practice in these skills. Classroom observation would be needed to assess them. |
+
+Science sources: [National Park Service pollinator overview](https://www.nps.gov/subjects/pollinators/what-is-a-pollinator.htm), [Britannica pollination and flower anatomy](https://www.britannica.com/science/pollination), and [Xerces regional plant lists](https://xerces.org/pollinator-conservation/pollinator-friendly-plant-lists).
+
+Standards sources: [NGSS 2-LS2-2](https://www.nextgenscience.org/pe/2-ls2-2-ecosystems-interactions-energy-and-dynamics) and [Common Core ELA standards, printed pages 13 and 23](https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf).
+
+Content and reading demand were reviewed against the cited sources and standards. Actual Grade 2 classroom comprehension and independent review are still pending.
+
+The v0.2.1 revision passed the same desktop and emulated mobile Chromium activity suite. JavaScript syntax, registry JSON and diff checks passed.

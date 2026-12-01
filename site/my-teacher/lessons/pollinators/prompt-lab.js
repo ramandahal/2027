@@ -3,7 +3,7 @@
   const get = id => document.getElementById(id);
   const replies = {
     butterfly: {
-      answer: "A butterfly may brush against an anther while sipping nectar. Pollen can stick to its body. On a visit to another flower of the same kind, some pollen may land on its stigma.",
+      answer: "A butterfly may pick up pollen as it sips nectar, a sweet liquid in some flowers. Pollen can stick to its body. At another flower of the same kind, some pollen may land on a part called the stigma. This can help the plant make seeds.",
       topic: "How a butterfly can move pollen",
     },
     bee: {
@@ -11,7 +11,7 @@
       topic: "How a bee picks up pollen",
     },
     garden: {
-      answer: "When different flowers bloom in spring, summer and fall, visiting pollinators can find food at more times of the year. Native flowers suited to your area can help.",
+      answer: "Different flowers can open at different times, such as spring, summer and fall. That gives visiting pollinators more chances to find food. With an adult, look for flowers native to your area.",
       topic: "Why flowers that bloom at different times help pollinators",
     },
   };
