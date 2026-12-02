@@ -1,0 +1,19 @@
+{
+  "lessonId": "MT-6-SCI-001",
+  "title": "The Invisible Universe Inside a Cell",
+  "grade": 6,
+  "subject": "Science",
+  "cycle": 1,
+  "version": "0.2.0",
+  "status": "coded",
+  "approval": "pending",
+  "published": false,
+  "entry": "site/my-teacher/lessons/MT-6-SCI-001.html",
+  "draft": "docs/my-teacher/drafts/MT-6-SCI-001.md",
+  "qa": "docs/my-teacher/qa/MT-6-SCI-001.md",
+  "standards": [{"code":"MS-LS1-2","scope":"Cell systems modeling; structure-function assessment emphasizes membrane and wall; no biochemical mechanisms."},{"code":"MS-LS1-1","scope":"Introduction only; specimen investigation remains separate."}],
+  "automatedLogicChecks": "passed",
+  "browserChecks": "not-tested",
+  "independentReview": "pending",
+  "integrationNote": "Proposed record for integrator; does not replace the central registry schema. Lesson-specific passport pending unification."
+}
