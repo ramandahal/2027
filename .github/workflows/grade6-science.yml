@@ -1,0 +1,23 @@
+name: Grade 6 Science regression
+on:
+  pull_request:
+  push:
+    branches:
+      - ai/codex/MT-6-SCI-001
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate JavaScript syntax
+        run: |
+          node --check site/my-teacher/lessons/mt-6-sci-001/core.js
+          node --check site/my-teacher/lessons/mt-6-sci-001/app.js
+      - name: Run lesson regression tests
+        run: node --test tests/mt-6-sci-001.test.cjs
